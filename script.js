@@ -287,35 +287,68 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalClose = document.getElementById('img-modal-close');
 
     const modalContent = document.getElementById('img-modal-content');
+    let currentOpenSrc = null;
     function openModal(src, title, desc) {
         if (!modal || !modalContent) return;
-        // set background image on the content so it fills the screen
+        // If same image is already open, toggle close
+        if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
+            closeModal();
+            return;
+        }
+
+        currentOpenSrc = src;
+        // set background image on the content so it fills the centered card
         modalContent.style.backgroundImage = src ? `url('${src}')` : '';
         // set hidden img src for accessibility
         if (modalImg) modalImg.src = src || '';
         if (modalTitle) modalTitle.textContent = title || '';
         if (modalDesc) modalDesc.textContent = desc || '';
         modal.removeAttribute('hidden');
+        // add class to animate
+        modal.classList.add('open');
         document.body.style.overflow = 'hidden';
     }
     function closeModal() {
         if (!modal) return;
-        modal.setAttribute('hidden', '');
-        document.body.style.overflow = '';
-        if (modalImg) modalImg.src = '';
-        if (modalTitle) modalTitle.textContent = '';
-        if (modalDesc) modalDesc.textContent = '';
-        if (modalContent) modalContent.style.backgroundImage = '';
+        // animate out
+        modal.classList.remove('open');
+        // small delay to allow CSS transition, then hide
+        setTimeout(() => {
+            modal.setAttribute('hidden', '');
+            document.body.style.overflow = '';
+            if (modalImg) modalImg.src = '';
+            if (modalTitle) modalTitle.textContent = '';
+            if (modalDesc) modalDesc.textContent = '';
+            if (modalContent) modalContent.style.backgroundImage = '';
+            currentOpenSrc = null;
+        }, 240);
     }
     thumbs.forEach(t => {
         const src = t.getAttribute('data-full');
         const title = t.dataset && t.dataset.title ? t.dataset.title : t.getAttribute('data-title');
         const desc = t.dataset && t.dataset.desc ? t.dataset.desc : t.getAttribute('data-desc');
-        t.addEventListener('click', () => openModal(src, title, desc));
-        t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(src, title, desc); } });
+        t.addEventListener('click', () => {
+            // toggle if same thumb clicked; open otherwise
+            if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
+                closeModal();
+            } else {
+                openModal(src, title, desc);
+            }
+        });
+        t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault();
+            if (!modal.hasAttribute('hidden') && currentOpenSrc === src) closeModal(); else openModal(src, title, desc);
+        } });
     });
     if (modalClose) modalClose.addEventListener('click', closeModal);
+    // clicking overlay (outside content) closes — existing behavior
     if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    // clicking the modal content itself toggles close (user asked clicking again minimizes)
+    if (modalContent) modalContent.addEventListener('click', (e) => {
+        // only close when clicking the content background/image area (not links)
+        if (e.target === modalContent || e.target === modalImg) {
+            closeModal();
+        }
+    });
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     // Intersection Observer for animations
