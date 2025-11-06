@@ -576,8 +576,9 @@ p {
   align-items: stretch;
 }
 .cert-card {
-  background: rgba(255,255,255,0.9);
-  border: 1px solid rgba(231,226,221,0.9);
+  /* make cards fully opaque so logos and text read cleanly */
+  background: #ffffff;
+  border: 1px solid #eee;
   border-radius: 12px;
   padding: 1rem 1.25rem;
   display: flex;
@@ -599,7 +600,9 @@ p {
   width: 100%;
   height: auto;
   object-fit: contain;
-  filter: saturate(0.95) contrast(0.98);
+  margin: 0 0 0.5rem 0;
+  /* make logos slightly more vivid */
+  filter: saturate(1.12) contrast(1.06);
 }
 .cert-status {
   display: inline-block;
