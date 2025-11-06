@@ -577,7 +577,8 @@ p {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(255,255,255,0.82) 0%, rgba(255,255,255,0.72) 100%);
+  /* reduced white overlay so background photo shows more clearly */
+  background: linear-gradient(135deg, rgba(255,255,255,0.36) 0%, rgba(255,255,255,0.28) 100%);
   pointer-events: none;
 }
 .quality-content h2 { color: #333; margin-bottom: 2rem; }
@@ -799,7 +800,8 @@ p {
 }
 /* Footer */
 .footer {
-  background-color: #333;
+  /* match the brown used by floating contact */
+  background-color: #8B4513;
   color: white;
   padding: 3rem 0 1rem;
 }
@@ -811,7 +813,7 @@ p {
   align-items: start;
 }
 .footer-section h4 {
-  color: white;
+  color: #fff;
   margin-bottom: 0.9rem;
   font-size: 1.06rem;
   letter-spacing: 0.06em; /* subtle editorial touch */
@@ -823,21 +825,21 @@ p {
   font-size: 0.98rem;
 }
 .footer-section ul li a {
-  color: #ccc;
+  color: rgba(255,255,255,0.9);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color 0.2s ease;
   line-height: 1.4;
 }
 .footer-section:last-child ul li a { font-weight: 600; }
-.footer-section:last-child ul li { color: #d6d6d6; }
+.footer-section:last-child ul li { color: rgba(255,255,255,0.95); }
 .footer-section:last-child ul li:nth-child(3) { line-height: 1.7; }
-.footer-section ul li a:hover { color: white; }
+.footer-section ul li a:hover { color: rgba(255,255,255,1); }
 .footer-bottom {
-  border-top: 1px solid #555;
+  border-top: 1px solid rgba(255,255,255,0.12);
   padding-top: 2rem;
   text-align: center;
 }
-.footer-bottom p { color: #ccc; margin: 0; }
+.footer-bottom p { color: rgba(255,255,255,0.9); margin: 0; }
 /* Floating contact badge */
 .floating-contact {
   position: fixed;
@@ -864,7 +866,8 @@ p {
 .floating-contact .phone-icon { color: #FFE6CC; }
 /* Responsive Design */
 @media (max-width: 768px) {
-  .quality-section::before { background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(255,255,255,0.82) 100%); }
+  /* slightly reduced overlay on small screens too for better imagery */
+  .quality-section::before { background: linear-gradient(135deg, rgba(255,255,255,0.48) 0%, rgba(255,255,255,0.38) 100%); }
   .logo-image { max-height: 72px; max-width: 240px; }
   .floating-contact {
     top: 78px;
