@@ -43,6 +43,7 @@
                 <a href="#values" class="nav-link">Values</a>
                 <a href="#growers" class="nav-link">Our Growers</a>
                 <a href="#quality" class="nav-link">Quality</a>
+                <a href="#team" class="nav-link">Team</a>
                 <a href="#contact" class="nav-link">Contact us</a>
             </div>
             <div class="nav-toggle" id="nav-toggle">
@@ -114,17 +115,31 @@
         <a href="#growers" class="section-arrow" aria-label="Next: Our Growers" title="Next"></a>
     </section>
 
-    <!-- Our Growers (Single section with layered imagery) -->
-    <section id="growers" class="growers-collage">
-        <div class="growers-overlay"></div>
+    <!-- Our Growers (Simple Section) -->
+    <section id="growers" class="growers-simple">
         <div class="container">
-            <div class="growers-content">
+            <div class="growers-header">
                 <h2>Our Growers — Rooted in India, Built for the World</h2>
                 <p>We work with smallholder communities and eco‑conscious estates across India to grow organic, traceable coffee with regenerative practices and long‑term stewardship.</p>
-                <p><strong>Coorg, Cumbour Plantation:</strong> shade‑grown Arabica and Robusta at 900–1100 m on forested hill slopes, sharecropped to preserve ecology and classic Monsoon‑inspired character. <strong>Nagaland, Pangti (Wokha):</strong> high‑altitude Arabica at 1300–1800 m under native canopy, known for citrus‑fruity brightness with ginger, honeycomb and chocolate‑nutty layers.</p>
+            </div>
+            <div class="growers-grid">
+                <div class="grower-card">
+                    <div class="grower-thumb" data-full="coorg.jpg" role="button" tabindex="0" aria-label="Open Coorg photo" style="background-image:url('coorg.jpg')"></div>
+                    <h3>Cumbour Plantation — Coorg</h3>
+                    <p>Shade‑grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic Monsoon‑inspired character.</p>
+                </div>
+                <div class="grower-card">
+                    <div class="grower-thumb" data-full="naga.jpg" role="button" tabindex="0" aria-label="Open Nagaland photo" style="background-image:url('naga.jpg')"></div>
+                    <h3>Nagaland — Pangti, Wokha</h3>
+                    <p>High‑altitude Arabica at 1300–1800 m under native canopy; citrus‑fruity brightness with ginger, honeycomb and chocolate‑nutty layers.</p>
+                </div>
             </div>
         </div>
-        <a href="#quality" class="section-arrow" aria-label="Next: Quality" title="Next"></a>
+        <!-- Image lightbox -->
+        <div class="img-modal" id="img-modal" hidden>
+            <button class="img-modal-close" id="img-modal-close" aria-label="Close image">×</button>
+            <img id="img-modal-img" alt="Grower photo">
+        </div>
     </section>
 
     <!-- Quality Section -->
@@ -145,6 +160,10 @@
                         </div>
                         <div class="cert-card">
                             <img src="npop.png" alt="India Organic (NPOP)" class="cert-logo" width="140" height="70">
+                            <span class="cert-status applied">Applied</span>
+                        </div>
+                        <div class="cert-card">
+                            <img src="apeda.png" alt="APEDA" class="cert-logo" width="140" height="70">
                             <span class="cert-status applied">Applied</span>
                         </div>
                         <div class="cert-card upcoming" aria-label="More certifications coming soon">
@@ -182,30 +201,17 @@
 
     <!-- Contact Section -->
     <section id="contact" class="contact-section">
+        <div class="contact-overlay"></div>
         <div class="container">
-            <div class="contact-content">
-                <div class="contact-info">
-                    <h2>Contact Us</h2>
-                    <p>For sourcing, distribution, private label, or partnership enquiries, reach out to us directly.</p>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <h4>Email</h4>
-                            <p><a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a></p>
-                        </div>
-                        <div class="contact-item">
-                            <h4>Phone</h4>
-                            <p><a href="tel:+918848421012">+91 88484 21012</a></p>
-                        </div>
-                        <div class="contact-item">
-                            <h4>Address</h4>
-                            <p>4/123A Sreenivasam<br>NH66 Thuravoor<br>Alappuzha Kerala<br>688532</p>
-                        </div>
-                        <div class="contact-item">
-                            <h4>Business Hours</h4>
-                            <p>Mon–Fri, 9:00–18:00 IST</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="contact-hero">
+                <h2>Let’s talk</h2>
+                <p>For sourcing, distribution, private label or partnerships, reach out any time.</p>
+                <ul class="contact-list">
+                    <li><strong>Email</strong> <a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a></li>
+                    <li><strong>Phone</strong> <a href="tel:+918848421012">+91 88484 21012</a></li>
+                    <li><strong>Address</strong> 4/123A Sreenivasam, NH66 Thuravoor, Alappuzha, Kerala 688532</li>
+                    <li><strong>Hours</strong> Mon–Fri, 9:00–18:00 IST</li>
+                </ul>
             </div>
         </div>
     </section>
@@ -235,14 +241,6 @@
                         <li><a href="#quality">Quality</a></li>
                         <li><a href="#growers">Our Growers</a></li>
                         <li><a href="#contact">Contact Us</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Contact Us</h4>
-                    <ul>
-                        <li><a href="tel:+918848421012">+91 88484 21012</a></li>
-                        <li><a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a></li>
-                        <li>4/123A Sreenivasam NH66<br>Thuravoor Alappuzha<br>Kerala India 688532</li>
                     </ul>
                 </div>
             </div>

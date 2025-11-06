@@ -23,17 +23,16 @@ document.addEventListener('DOMContentLoaded', function() {
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
     anchorLinks.forEach(link => {
         link.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (!href || href === '#') return;
+            const targetElement = document.querySelector(href);
+            if (!targetElement) return;
             e.preventDefault();
-            const targetId = this.getAttribute('href');
-            const targetElement = document.querySelector(targetId);
-            
-            if (targetElement) {
-                const offsetTop = targetElement.offsetTop - 80; // Account for fixed navbar
-                window.scrollTo({
-                    top: offsetTop,
-                    behavior: 'smooth'
-                });
-            }
+
+            const navbarEl = document.querySelector('.navbar');
+            const navHeight = navbarEl ? navbarEl.getBoundingClientRect().height : 0;
+            const targetY = window.pageYOffset + targetElement.getBoundingClientRect().top - (navHeight + 12);
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
         });
     });
 
@@ -247,7 +246,7 @@ document.addEventListener('DOMContentLoaded', function() {
                         navbar.classList.remove('hidden');
                     } else {
                         navbar.classList.add('compact');
-                        navbar.classList.remove('hidden'); // shrink not hide
+                        navbar.classList.add('hidden'); // fully hide past home
                     }
                 });
             }, { threshold: 0.05 });
@@ -259,7 +258,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 const pastHero = window.scrollY > threshold;
                 if (pastHero) {
                     navbar.classList.add('compact');
-                    navbar.classList.remove('hidden');
+                    navbar.classList.add('hidden');
                 } else {
                     navbar.classList.remove('compact');
                     navbar.classList.remove('hidden');
@@ -272,68 +271,31 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Our Growers slider
-    const slider = document.querySelector('.growers-slider');
-    if (slider) {
-        const slides = Array.from(slider.querySelectorAll('.grower-slide'));
-        const prevBtn = document.querySelector('.grower-nav.prev');
-        const nextBtn = document.querySelector('.grower-nav.next');
-        const dotsContainer = document.querySelector('.grower-dots');
-        let index = 0;
-        let timer;
-        let startX = null;
+    // Growers simple section — lightbox for images
+    const thumbs = document.querySelectorAll('.grower-thumb');
+    const modal = document.getElementById('img-modal');
+    const modalImg = document.getElementById('img-modal-img');
+    const modalClose = document.getElementById('img-modal-close');
 
-        // Set background images from data attribute
-        slides.forEach(s => {
-            const bg = s.getAttribute('data-bg');
-            if (bg) s.style.backgroundImage = `url('${bg}')`;
-        });
-
-        function show(i) {
-            slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
-            if (dotsContainer) {
-                Array.from(dotsContainer.children).forEach((d, idx) => d.setAttribute('aria-selected', idx === i ? 'true' : 'false'));
-            }
-            index = i;
-        }
-
-        function next() { show((index + 1) % slides.length); }
-        function prev() { show((index - 1 + slides.length) % slides.length); }
-
-        // Build dots
-        if (dotsContainer) {
-            slides.forEach((_, i) => {
-                const b = document.createElement('button');
-                b.type = 'button';
-                b.setAttribute('aria-label', `Go to slide ${i + 1}`);
-                b.addEventListener('click', () => { show(i); restart(); });
-                dotsContainer.appendChild(b);
-            });
-        }
-
-        function restart() {
-            clearInterval(timer);
-            timer = setInterval(() => { next(); }, 6000);
-        }
-
-        if (prevBtn) prevBtn.addEventListener('click', () => { prev(); restart(); });
-        if (nextBtn) nextBtn.addEventListener('click', () => { next(); restart(); });
-
-        // Touch swipe (mobile)
-        slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
-        slider.addEventListener('touchmove', (e) => {
-            if (startX === null) return;
-            const delta = e.touches[0].clientX - startX;
-            if (Math.abs(delta) > 60) {
-                if (delta > 0) { prev(); } else { next(); }
-                startX = null;
-                restart();
-            }
-        }, { passive: true });
-        slider.addEventListener('touchend', () => { startX = null; }, { passive: true });
-
-        show(0);
-        restart();
+    function openModal(src) {
+        if (!modal || !modalImg) return;
+        modalImg.src = src;
+        modal.removeAttribute('hidden');
+        document.body.style.overflow = 'hidden';
     }
+    function closeModal() {
+        if (!modal) return;
+        modal.setAttribute('hidden', '');
+        document.body.style.overflow = '';
+        if (modalImg) modalImg.src = '';
+    }
+    thumbs.forEach(t => {
+        t.addEventListener('click', () => openModal(t.getAttribute('data-full')));
+        t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(t.getAttribute('data-full')); } });
+    });
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
     // Intersection Observer for animations
     const observerOptions = {
@@ -350,11 +312,18 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }, observerOptions);
     
-    // Observe all sections for animation
+    // Observe all sections for animation - only hide if not already in view
     sections.forEach(section => {
-        section.style.opacity = '0';
-        section.style.transform = 'translateY(30px)';
+        const rect = section.getBoundingClientRect();
+        const isInView = rect.top < (window.innerHeight - 20) && rect.bottom > 20;
         section.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+        if (!isInView) {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+        } else {
+            section.style.opacity = '1';
+            section.style.transform = 'translateY(0)';
+        }
         observer.observe(section);
     });
     
