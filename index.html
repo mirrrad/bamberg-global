@@ -119,26 +119,32 @@
     <section id="growers" class="growers-simple">
         <div class="container">
             <div class="growers-header">
-                <h2>Our Growers — Rooted in India, Built for the World</h2>
-                <p>We work with smallholder communities and eco‑conscious estates across India to grow organic, traceable coffee with regenerative practices and long‑term stewardship.</p>
+                <h2>Our Growers — Rooted in India</h2>
+                <p>Smallholder and estate partners producing traceable, organic coffee.</p>
             </div>
             <div class="growers-grid">
                 <div class="grower-card">
-                    <div class="grower-thumb" data-full="coorg.jpg" role="button" tabindex="0" aria-label="Open Coorg photo" style="background-image:url('coorg.jpg')"></div>
-                    <h3>Cumbour Plantation — Coorg</h3>
-                    <p>Shade‑grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic Monsoon‑inspired character.</p>
+                    <div class="grower-thumb" data-full="coorg.jpg" data-title="Coorg — Cumbour Plantation" data-desc="Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character." role="button" tabindex="0" aria-label="Open Coorg photo" style="background-image:url('coorg.jpg')"></div>
+                    <h3>Coorg — Cumbour Plantation</h3>
+                    <p>Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character.</p>
                 </div>
                 <div class="grower-card">
-                    <div class="grower-thumb" data-full="naga.jpg" role="button" tabindex="0" aria-label="Open Nagaland photo" style="background-image:url('naga.jpg')"></div>
+                    <div class="grower-thumb" data-full="naga.jpg" data-title="Nagaland — Pangti, Wokha" data-desc="High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers." role="button" tabindex="0" aria-label="Open Nagaland photo" style="background-image:url('naga.jpg')"></div>
                     <h3>Nagaland — Pangti, Wokha</h3>
-                    <p>High‑altitude Arabica at 1300–1800 m under native canopy; citrus‑fruity brightness with ginger, honeycomb and chocolate‑nutty layers.</p>
+                    <p>High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers.</p>
                 </div>
             </div>
         </div>
         <!-- Image lightbox -->
         <div class="img-modal" id="img-modal" hidden>
             <button class="img-modal-close" id="img-modal-close" aria-label="Close image">×</button>
-            <img id="img-modal-img" alt="Grower photo">
+            <div class="img-modal-content" role="dialog" aria-modal="true">
+                <img id="img-modal-img" alt="Grower photo">
+                <div class="img-modal-info">
+                    <h3 id="img-modal-title"></h3>
+                    <p id="img-modal-desc"></p>
+                </div>
+            </div>
         </div>
     </section>
 

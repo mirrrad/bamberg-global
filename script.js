@@ -11,8 +11,8 @@ document.addEventListener('DOMContentLoaded', function() {
     }
 
     // Close mobile menu when clicking on a link
-    const navLinks = document.querySelectorAll('.nav-link');
-    navLinks.forEach(link => {
+    const navLinksMobile = document.querySelectorAll('.nav-link');
+    navLinksMobile.forEach(link => {
         link.addEventListener('click', function() {
             navMenu.classList.remove('active');
             navToggle.classList.remove('active');
@@ -275,11 +275,15 @@ document.addEventListener('DOMContentLoaded', function() {
     const thumbs = document.querySelectorAll('.grower-thumb');
     const modal = document.getElementById('img-modal');
     const modalImg = document.getElementById('img-modal-img');
+    const modalTitle = document.getElementById('img-modal-title');
+    const modalDesc = document.getElementById('img-modal-desc');
     const modalClose = document.getElementById('img-modal-close');
 
-    function openModal(src) {
+    function openModal(src, title, desc) {
         if (!modal || !modalImg) return;
-        modalImg.src = src;
+        modalImg.src = src || '';
+        if (modalTitle) modalTitle.textContent = title || '';
+        if (modalDesc) modalDesc.textContent = desc || '';
         modal.removeAttribute('hidden');
         document.body.style.overflow = 'hidden';
     }
@@ -288,10 +292,15 @@ document.addEventListener('DOMContentLoaded', function() {
         modal.setAttribute('hidden', '');
         document.body.style.overflow = '';
         if (modalImg) modalImg.src = '';
+        if (modalTitle) modalTitle.textContent = '';
+        if (modalDesc) modalDesc.textContent = '';
     }
     thumbs.forEach(t => {
-        t.addEventListener('click', () => openModal(t.getAttribute('data-full')));
-        t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(t.getAttribute('data-full')); } });
+        const src = t.getAttribute('data-full');
+        const title = t.dataset && t.dataset.title ? t.dataset.title : t.getAttribute('data-title');
+        const desc = t.dataset && t.dataset.desc ? t.dataset.desc : t.getAttribute('data-desc');
+        t.addEventListener('click', () => openModal(src, title, desc));
+        t.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openModal(src, title, desc); } });
     });
     if (modalClose) modalClose.addEventListener('click', closeModal);
     if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
