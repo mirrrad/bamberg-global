@@ -603,12 +603,13 @@ p {
 .quality-content h2 { color: #333; margin-bottom: 2rem; }
 .quality-content { position: relative; z-index: 1; }
 .quality-content p {
-  color: #666;
+  color: #444; /* slightly darker for improved legibility */
   font-size: 1.2rem;
   margin-bottom: 3rem;
   max-width: 800px;
   margin-left: auto;
   margin-right: auto;
+  font-weight: 500;
 }
 .certifications {
   display: block;
