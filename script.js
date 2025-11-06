@@ -234,6 +234,107 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', updateActiveNavLink);
     updateActiveNavLink(); // Initial call
 
+    // Compact header after hero
+    const navbar = document.querySelector('.navbar');
+    const heroSection = document.getElementById('home');
+    if (navbar && heroSection) {
+        // Prefer IntersectionObserver for accuracy across browsers
+        if ('IntersectionObserver' in window) {
+            const io = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        navbar.classList.remove('compact');
+                        navbar.classList.remove('hidden');
+                    } else {
+                        navbar.classList.add('compact');
+                        navbar.classList.remove('hidden'); // shrink not hide
+                    }
+                });
+            }, { threshold: 0.05 });
+            io.observe(heroSection);
+        } else {
+            // Fallback
+            function updateNavbarCompact() {
+                const threshold = heroSection.offsetTop + heroSection.offsetHeight - 10;
+                const pastHero = window.scrollY > threshold;
+                if (pastHero) {
+                    navbar.classList.add('compact');
+                    navbar.classList.remove('hidden');
+                } else {
+                    navbar.classList.remove('compact');
+                    navbar.classList.remove('hidden');
+                }
+            }
+            window.addEventListener('scroll', updateNavbarCompact, { passive: true });
+            window.addEventListener('resize', updateNavbarCompact);
+            updateNavbarCompact();
+        }
+    }
+
+    // Our Growers slider
+    const slider = document.querySelector('.growers-slider');
+    if (slider) {
+        const slides = Array.from(slider.querySelectorAll('.grower-slide'));
+        const prevBtn = document.querySelector('.grower-nav.prev');
+        const nextBtn = document.querySelector('.grower-nav.next');
+        const dotsContainer = document.querySelector('.grower-dots');
+        let index = 0;
+        let timer;
+        let startX = null;
+
+        // Set background images from data attribute
+        slides.forEach(s => {
+            const bg = s.getAttribute('data-bg');
+            if (bg) s.style.backgroundImage = `url('${bg}')`;
+        });
+
+        function show(i) {
+            slides.forEach((s, idx) => s.classList.toggle('active', idx === i));
+            if (dotsContainer) {
+                Array.from(dotsContainer.children).forEach((d, idx) => d.setAttribute('aria-selected', idx === i ? 'true' : 'false'));
+            }
+            index = i;
+        }
+
+        function next() { show((index + 1) % slides.length); }
+        function prev() { show((index - 1 + slides.length) % slides.length); }
+
+        // Build dots
+        if (dotsContainer) {
+            slides.forEach((_, i) => {
+                const b = document.createElement('button');
+                b.type = 'button';
+                b.setAttribute('aria-label', `Go to slide ${i + 1}`);
+                b.addEventListener('click', () => { show(i); restart(); });
+                dotsContainer.appendChild(b);
+            });
+        }
+
+        function restart() {
+            clearInterval(timer);
+            timer = setInterval(() => { next(); }, 6000);
+        }
+
+        if (prevBtn) prevBtn.addEventListener('click', () => { prev(); restart(); });
+        if (nextBtn) nextBtn.addEventListener('click', () => { next(); restart(); });
+
+        // Touch swipe (mobile)
+        slider.addEventListener('touchstart', (e) => { startX = e.touches[0].clientX; }, { passive: true });
+        slider.addEventListener('touchmove', (e) => {
+            if (startX === null) return;
+            const delta = e.touches[0].clientX - startX;
+            if (Math.abs(delta) > 60) {
+                if (delta > 0) { prev(); } else { next(); }
+                startX = null;
+                restart();
+            }
+        }, { passive: true });
+        slider.addEventListener('touchend', () => { startX = null; }, { passive: true });
+
+        show(0);
+        restart();
+    }
+
     // Intersection Observer for animations
     const observerOptions = {
         threshold: 0.1,
