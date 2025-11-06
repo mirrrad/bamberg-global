@@ -292,6 +292,25 @@ p {
   color: #8B4513;
 }
 
+/* Make section arrows simple chevrons (no circular background) */
+.section-arrow {
+  width: var(--chev-size);
+  height: auto;
+  border-radius: 0;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: inline-block;
+  padding: 0;
+}
+.section-arrow::before {
+  color: #8B4513;
+  font-size: 18px;
+  top: 0;
+  position: relative;
+  animation: chev-bounce 1.6s infinite ease-in-out;
+}
+
 @keyframes chev-bounce {
   0%, 100% { transform: translateY(0); opacity: 0.9; }
   50% { transform: translateY(4px); opacity: 0.65; }
