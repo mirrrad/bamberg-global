@@ -21,8 +21,9 @@
     <meta name="twitter:image" content="/og-image.jpg">
     
     <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
     
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
@@ -32,13 +33,15 @@
     <nav class="navbar">
         <div class="nav-container">
             <div class="nav-brand">
-                <a href="#home" class="logo">Bamberg Global</a>
+                <a href="#home" class="logo" aria-label="Bamberg Global">
+                    <img src="bamberg logo vector.png" alt="Bamberg Global" class="logo-image">
+                </a>
             </div>
             <div class="nav-menu" id="nav-menu">
                 <a href="#home" class="nav-link">Home</a>
                 <a href="#about" class="nav-link">About us</a>
                 <a href="#values" class="nav-link">Values</a>
-                <a href="#origin" class="nav-link">Global Reach</a>
+                <a href="#growers" class="nav-link">Our Growers</a>
                 <a href="#quality" class="nav-link">Quality</a>
                 <a href="#contact" class="nav-link">Contact us</a>
             </div>
@@ -50,6 +53,14 @@
         </div>
     </nav>
 
+    <!-- Floating Contact Badge -->
+    <a href="tel:+918848421012" class="floating-contact" aria-label="Call us">
+        <svg class="phone-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+            <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1C12.42 22 2 11.58 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z"/>
+        </svg>
+        +91 88484 21012
+    </a>
+
     <!-- Hero Section -->
     <section id="home" class="hero">
         <div class="hero-background">
@@ -60,10 +71,12 @@
             <p class="hero-subtitle">From India to the world: clean-label food that earns trust</p>
             <div class="hero-cta">
                 <a href="#contact" class="btn-primary">Partner with us</a>
-                <a href="#about" class="btn-secondary">Learn more about us</a>
+                <a href="#about" class="btn-secondary btn-translucent">Learn more</a>
             </div>
         </div>
     </section>
+
+    
 
     <!-- About Section -->
     <section id="about" class="about-section">
@@ -75,10 +88,11 @@
                 <div class="about-text">
                     <h2>About Bamberg Global</h2>
                     <p>We're building Bamberg Global as a home for honest, long-term agri-food ventures from India to the world.</p>
-                    <a href="#values" class="btn-outline">Our Values</a>
+                    <a href="#values" class="btn-secondary btn-translucent">Our Values</a>
                 </div>
             </div>
         </div>
+        <a href="#values" class="section-arrow" aria-label="Next: Values" title="Next"></a>
     </section>
 
     <!-- Values Section -->
@@ -89,38 +103,28 @@
         <div class="container">
             <div class="values-content">
                 <div class="values-text">
-                    <p><strong>What we stand for: integrity over speed, clean by design, traceability, global standards, partnership mindset, sustainability.</strong></p>
+                    <h2>What we stand for</h2>
+                    <p>Integrity over speed, clean by design, traceability, global standards, partnership mindset, sustainability.</p>
                 </div>
             </div>
+            <div class="section-cta" style="text-align:center; margin-top: 1.5rem;">
+                <a href="#growers" class="btn-secondary btn-translucent">Meet our growers</a>
+            </div>
         </div>
+        <a href="#growers" class="section-arrow" aria-label="Next: Our Growers" title="Next"></a>
     </section>
 
-    <!-- Origin & Reach Section -->
-    <section id="origin" class="origin-section">
-        <div class="origin-background">
-            <div class="origin-overlay"></div>
-        </div>
+    <!-- Our Growers (Single section with layered imagery) -->
+    <section id="growers" class="growers-collage">
+        <div class="growers-overlay"></div>
         <div class="container">
-            <div class="origin-content">
-                <div class="origin-text">
-                    <h2>Rooted in Kerala, Built for the World</h2>
-                    <p>Kerala's monsoons, soils, and centuries of food craft shape what we do. We source across India and export globally, working with partners who care about quality and traceab[...]<div class="origin-stats">
-                        <div class="stat-item">
-                            <h3>30+</h3>
-                            <p>Years Experience</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>4</h3>
-                            <p>Target Markets</p>
-                        </div>
-                        <div class="stat-item">
-                            <h3>100%</h3>
-                            <p>Organic Focus</p>
-                        </div>
-                    </div>
-                </div>
+            <div class="growers-content">
+                <h2>Our Growers — Rooted in India, Built for the World</h2>
+                <p>We work with smallholder communities and eco‑conscious estates across India to grow organic, traceable coffee with regenerative practices and long‑term stewardship.</p>
+                <p><strong>Coorg, Cumbour Plantation:</strong> shade‑grown Arabica and Robusta at 900–1100 m on forested hill slopes, sharecropped to preserve ecology and classic Monsoon‑inspired character. <strong>Nagaland, Pangti (Wokha):</strong> high‑altitude Arabica at 1300–1800 m under native canopy, known for citrus‑fruity brightness with ginger, honeycomb and chocolate‑nutty layers.</p>
             </div>
         </div>
+        <a href="#quality" class="section-arrow" aria-label="Next: Quality" title="Next"></a>
     </section>
 
     <!-- Quality Section -->
@@ -128,8 +132,26 @@
         <div class="container">
             <div class="quality-content">
                 <h2>Built to Meet Global Standards</h2>
-                <p>We operate with rigorous food safety and export protocols. We are in the process of obtaining key certifications including FSSAI and Coffee export licensing. As we add certific[...]<div class="certifications">
-                    <!-- Certifications will be populated by JavaScript -->
+                <p>We operate with rigorous food safety and export protocols. We are in the process of obtaining key certifications including FSSAI and Coffee export licensing. As we add certifications, we will update this section.</p>
+                <div class="certifications">
+                    <div class="cert-logos">
+                        <div class="cert-card">
+                            <img src="coffee board logo.png" alt="Coffee Board of India" class="cert-logo" width="140" height="70">
+                            <span class="cert-status applied">Applied</span>
+                        </div>
+                        <div class="cert-card">
+                            <img src="fssai logo.png" alt="FSSAI" class="cert-logo" width="140" height="70">
+                            <span class="cert-status applied">Applied</span>
+                        </div>
+                        <div class="cert-card">
+                            <img src="npop.png" alt="India Organic (NPOP)" class="cert-logo" width="140" height="70">
+                            <span class="cert-status applied">Applied</span>
+                        </div>
+                        <div class="cert-card upcoming" aria-label="More certifications coming soon">
+                            <div class="cert-more">More coming</div>
+                            <div class="cert-upcoming-list">Fairtrade • USDA Organic • EU Organic</div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -143,18 +165,19 @@
                 <div class="team-member">
                     <img src="anoop.jpg" alt="Anoop - Co-founder" width="240" height="240">
                     <h3>Anoop</h3>
-                    <p class="role">Co-founder, Director of Growth</p>
+                    <p class="role"><a href="https://www.linkedin.com/in/anoopmadhusudanan/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Growth</a></p>
                     <p class="blurb">Drives brand partnerships and global expansion with a clean-label focus.</p>
                 </div>
 
                 <div class="team-member">
                     <img src="mithun.jpg" alt="Mithun - Co-founder" width="240" height="240">
                     <h3>Mithun</h3>
-                    <p class="role">Co-founder, Director of Operations</p>
+                    <p class="role"><a href="https://www.linkedin.com/in/mithunrk/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Operations</a></p>
                     <p class="blurb">Leads sourcing and operations to ensure traceable, export-ready quality.</p>
                 </div>
             </div>
         </div>
+        <a href="#contact" class="section-arrow" aria-label="Next: Contact" title="Next"></a>
     </section>
 
     <!-- Contact Section -->
@@ -210,7 +233,7 @@
                     <h4>Information</h4>
                     <ul>
                         <li><a href="#quality">Quality</a></li>
-                        <li><a href="#origin">Global Reach</a></li>
+                        <li><a href="#growers">Our Growers</a></li>
                         <li><a href="#contact">Contact Us</a></li>
                     </ul>
                 </div>
