@@ -71,15 +71,22 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     }
 
-    // Populate Certifications
+    // Populate Certifications (only if there is no static markup present)
     const certifications = document.querySelector('.certifications');
-    if (certifications && data && data.qualityBadges) {
-        data.qualityBadges.forEach(badge => {
-            const certBadge = document.createElement('div');
-            certBadge.className = 'cert-badge';
-            certBadge.textContent = badge;
-            certifications.appendChild(certBadge);
-        });
+    const certLogos = certifications ? certifications.querySelector('.cert-logos') : null;
+    if (certLogos && data && data.qualityBadges) {
+        // If cert-logos already has children (static HTML), do not auto-insert.
+        if (certLogos.children.length === 0) {
+            data.qualityBadges.forEach(badge => {
+                const certCard = document.createElement('div');
+                certCard.className = 'cert-card';
+                const img = document.createElement('div');
+                img.className = 'cert-badge';
+                img.textContent = badge;
+                certCard.appendChild(img);
+                certLogos.appendChild(certCard);
+            });
+        }
     }
 
     // Simple Canvas Map
@@ -279,9 +286,13 @@ document.addEventListener('DOMContentLoaded', function() {
     const modalDesc = document.getElementById('img-modal-desc');
     const modalClose = document.getElementById('img-modal-close');
 
+    const modalContent = document.getElementById('img-modal-content');
     function openModal(src, title, desc) {
-        if (!modal || !modalImg) return;
-        modalImg.src = src || '';
+        if (!modal || !modalContent) return;
+        // set background image on the content so it fills the screen
+        modalContent.style.backgroundImage = src ? `url('${src}')` : '';
+        // set hidden img src for accessibility
+        if (modalImg) modalImg.src = src || '';
         if (modalTitle) modalTitle.textContent = title || '';
         if (modalDesc) modalDesc.textContent = desc || '';
         modal.removeAttribute('hidden');
@@ -294,6 +305,7 @@ document.addEventListener('DOMContentLoaded', function() {
         if (modalImg) modalImg.src = '';
         if (modalTitle) modalTitle.textContent = '';
         if (modalDesc) modalDesc.textContent = '';
+        if (modalContent) modalContent.style.backgroundImage = '';
     }
     thumbs.forEach(t => {
         const src = t.getAttribute('data-full');

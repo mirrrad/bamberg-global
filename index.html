@@ -138,8 +138,10 @@
         <!-- Image lightbox -->
         <div class="img-modal" id="img-modal" hidden>
             <button class="img-modal-close" id="img-modal-close" aria-label="Close image">×</button>
-            <div class="img-modal-content" role="dialog" aria-modal="true">
-                <img id="img-modal-img" alt="Grower photo">
+            <!-- Fullscreen modal content: background image + overlayed text -->
+            <div class="img-modal-content" id="img-modal-content" role="dialog" aria-modal="true">
+                <!-- keep img for accessibility but hide visually; background set from JS -->
+                <img id="img-modal-img" alt="Grower photo" style="display:none;">
                 <div class="img-modal-info">
                     <h3 id="img-modal-title"></h3>
                     <p id="img-modal-desc"></p>
