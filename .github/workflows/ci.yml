@@ -29,7 +29,16 @@ jobs:
         run: npm run format:check
       
       - name: Run Stylelint
-        run: npm run stylelint || (npm run stylelint 2>&1 | grep -v "Unknown rule" && exit 0) || exit 1
+        run: |
+          npm run stylelint 2>&1 | grep -v "Unknown rule" || true
+          if [ ${PIPESTATUS[0]} -ne 0 ]; then
+            # Check if there are any errors other than unknown rules
+            ERRORS=$(npm run stylelint 2>&1 | grep -v "Unknown rule" | grep -c "error" || echo "0")
+            if [ "$ERRORS" -gt 0 ]; then
+              echo "Stylelint found real errors"
+              exit 1
+            fi
+          fi
       
       - name: Validate HTML
         run: npm run validate:html

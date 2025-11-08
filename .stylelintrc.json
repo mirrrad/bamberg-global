@@ -10,9 +10,7 @@
     "no-descending-specificity": null,
     "no-duplicate-selectors": null,
     "media-feature-range-notation": null,
-    "declaration-block-no-shorthand-property-overrides": null,
-    "media-query-no-invalid": null,
-    "selector-anb-no-unmatchable": null
+    "declaration-block-no-shorthand-property-overrides": null
   },
   "ignoreFiles": ["**/*.min.css"]
 }
