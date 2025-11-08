@@ -1170,7 +1170,6 @@ p {
   }
   .contact-map {
     height: 210px; /* Reduced to 60% of original 350px */
-    order: -1;
   }
   .social-links {
     gap: 1.25rem;
