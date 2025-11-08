@@ -9,7 +9,7 @@ Thumbs.db
 
 # Dependencies
 node_modules/
-package-lock.json
+# package-lock.json - needed for CI
 yarn.lock
 
 # Build outputs
