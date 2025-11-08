@@ -1,6 +1,5 @@
 [build]
   publish = "."
-  command = "npm install --legacy-peer-deps || true"
 
 [[redirects]]
   from = "/*"
