@@ -25,6 +25,9 @@ document.addEventListener('DOMContentLoaded', function() {
 
     // Smooth scrolling for anchor links
     const anchorLinks = document.querySelectorAll('a[href^="#"]');
+    const navbar = document.querySelector('.navbar');
+    const heroSection = document.getElementById('home');
+    
     anchorLinks.forEach(link => {
         link.addEventListener('click', function(e) {
             const href = this.getAttribute('href');
@@ -33,10 +36,39 @@ document.addEventListener('DOMContentLoaded', function() {
             if (!targetElement) return;
             e.preventDefault();
 
-            const navbarEl = document.querySelector('.navbar');
-            const navHeight = navbarEl ? navbarEl.getBoundingClientRect().height : 0;
-            const targetY = window.pageYOffset + targetElement.getBoundingClientRect().top - (navHeight + 12);
-            window.scrollTo({ top: targetY, behavior: 'smooth' });
+            // Update navbar visibility based on target section
+            // Navbar should only show on home section, hide on all others
+            if (targetElement.id === 'home' && navbar) {
+                navbar.classList.remove('hidden');
+                navbar.classList.remove('compact');
+            } else if (navbar) {
+                // Hide navbar for all sections except home
+                navbar.classList.add('hidden');
+            }
+            
+            // Use requestAnimationFrame to ensure DOM updates before calculating scroll
+            requestAnimationFrame(() => {
+                // Calculate scroll position
+                // If navbar is hidden, don't account for its height
+                const navHeight = (navbar && !navbar.classList.contains('hidden')) 
+                    ? navbar.offsetHeight 
+                    : 0;
+                
+                // Calculate scroll position using getBoundingClientRect for accuracy
+                const rect = targetElement.getBoundingClientRect();
+                const currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
+                const elementTop = rect.top + currentScrollTop;
+                
+                // Scroll to position that places section exactly at top (below navbar if visible)
+                // Since navbar is hidden for non-home sections, navHeight will be 0
+                const targetY = Math.round(elementTop - navHeight);
+                
+                // Scroll to exact position
+                window.scrollTo({ 
+                    top: Math.max(0, targetY), 
+                    behavior: 'smooth' 
+                });
+            });
         });
     });
 
@@ -66,40 +98,40 @@ document.addEventListener('DOMContentLoaded', function() {
     window.addEventListener('scroll', updateActiveNavLink);
     updateActiveNavLink(); // Initial call
 
-    // Compact header after hero
-    const navbar = document.querySelector('.navbar');
-    const heroSection = document.getElementById('home');
+    // Navbar visibility: show only on home section, hide on all others
     if (navbar && heroSection) {
         // Prefer IntersectionObserver for accuracy across browsers
         if ('IntersectionObserver' in window) {
             const io = new IntersectionObserver((entries) => {
                 entries.forEach((entry) => {
                     if (entry.isIntersecting) {
-                        navbar.classList.remove('compact');
+                        // Show navbar when home section is visible
                         navbar.classList.remove('hidden');
+                        navbar.classList.remove('compact');
                     } else {
-                        navbar.classList.add('compact');
-                        navbar.classList.add('hidden'); // fully hide past home
+                        // Hide navbar when past home section
+                        navbar.classList.add('hidden');
                     }
                 });
             }, { threshold: 0.05 });
             io.observe(heroSection);
         } else {
             // Fallback
-            function updateNavbarCompact() {
+            function updateNavbarVisibility() {
                 const threshold = heroSection.offsetTop + heroSection.offsetHeight - 10;
                 const pastHero = window.scrollY > threshold;
                 if (pastHero) {
-                    navbar.classList.add('compact');
+                    // Hide navbar when past home section
                     navbar.classList.add('hidden');
                 } else {
-                    navbar.classList.remove('compact');
+                    // Show navbar when on home section
                     navbar.classList.remove('hidden');
+                    navbar.classList.remove('compact');
                 }
             }
-            window.addEventListener('scroll', updateNavbarCompact, { passive: true });
-            window.addEventListener('resize', updateNavbarCompact);
-            updateNavbarCompact();
+            window.addEventListener('scroll', updateNavbarVisibility, { passive: true });
+            window.addEventListener('resize', updateNavbarVisibility);
+            updateNavbarVisibility();
         }
     }
 

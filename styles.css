@@ -1350,4 +1350,5 @@ p {
 }
 
 /* Ensure anchored sections are visible below fixed header */
-section[id] { scroll-margin-top: 120px; }
+/* Note: scroll-margin-top removed - handled by JavaScript for precise control */
+section[id] { scroll-margin-top: 0; }
