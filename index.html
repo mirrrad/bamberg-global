@@ -1,329 +1,540 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="format-detection" content="telephone=no">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
     <title>Bamberg Global — Indian Organic Food Brands & Exports</title>
-    <meta name="description" content="Clean-label organic food and Indian coffee exports. India-rooted, globally minded. Partnerships for organic, additive-free products.">
-    <link rel="canonical" href="https://www.bambergglobal.com/">
-    
+    <meta
+      name="description"
+      content="Clean-label organic food and Indian coffee exports. India-rooted, globally minded. Partnerships for organic, additive-free products."
+    />
+    <link rel="canonical" href="https://www.bambergglobal.com/" />
+
     <!-- Open Graph -->
-    <meta property="og:type" content="website">
-    <meta property="og:title" content="Bamberg Global — Indian Organic Food Brands & Exports">
-    <meta property="og:description" content="Clean-label organic food and Indian coffee exports. India-rooted, globally minded.">
-    <meta property="og:url" content="https://www.bambergglobal.com/">
-    <meta property="og:image" content="/og-image.jpg">
-    
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Bamberg Global — Indian Organic Food Brands & Exports" />
+    <meta
+      property="og:description"
+      content="Clean-label organic food and Indian coffee exports. India-rooted, globally minded."
+    />
+    <meta property="og:url" content="https://www.bambergglobal.com/" />
+    <meta property="og:image" content="/og-image.jpg" />
+
     <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Bamberg Global — Indian Organic Food Brands & Exports">
-    <meta name="twitter:description" content="Clean-label organic food and Indian coffee exports. India-rooted, globally minded.">
-    <meta name="twitter:image" content="/og-image.jpg">
-    
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Bamberg Global — Indian Organic Food Brands & Exports" />
+    <meta
+      name="twitter:description"
+      content="Clean-label organic food and Indian coffee exports. India-rooted, globally minded."
+    />
+    <meta name="twitter:image" content="/og-image.jpg" />
+
     <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
     <!-- Styles -->
-    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="styles.css" />
     <!-- Leaflet CSS for map -->
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
-</head>
-<body>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+  </head>
+  <body>
     <!-- Navigation -->
     <nav class="navbar">
-        <div class="nav-container">
-            <div class="nav-brand">
-                <a href="#home" class="logo" aria-label="Bamberg Global">
-                    <img src="bamberg logo vector.png" alt="Bamberg Global" class="logo-image" width="320" height="88" loading="eager">
-                </a>
-            </div>
-            <div class="nav-menu" id="nav-menu">
-                <a href="#home" class="nav-link">Home</a>
-                <a href="#about" class="nav-link">About us</a>
-                <a href="#values" class="nav-link">Values</a>
-                <a href="#growers" class="nav-link">Our Growers</a>
-                <a href="#quality" class="nav-link">Quality</a>
-                <a href="#team" class="nav-link">Team</a>
-                <a href="#contact" class="nav-link">Contact us</a>
-            </div>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
-                <span class="bar"></span>
-                <span class="bar"></span>
-                <span class="bar"></span>
-            </button>
+      <div class="nav-container">
+        <div class="nav-brand">
+          <a href="#home" class="logo" aria-label="Bamberg Global">
+            <img
+              src="bamberg logo vector.png"
+              alt="Bamberg Global"
+              class="logo-image"
+              width="320"
+              height="88"
+              loading="eager"
+            />
+          </a>
         </div>
+        <div class="nav-menu" id="nav-menu">
+          <a href="#home" class="nav-link">Home</a>
+          <a href="#about" class="nav-link">About us</a>
+          <a href="#values" class="nav-link">Values</a>
+          <a href="#growers" class="nav-link">Our Growers</a>
+          <a href="#quality" class="nav-link">Quality</a>
+          <a href="#team" class="nav-link">Team</a>
+          <a href="#contact" class="nav-link">Contact us</a>
+        </div>
+        <button
+          class="nav-toggle"
+          id="nav-toggle"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+          type="button"
+        >
+          <span class="bar"></span>
+          <span class="bar"></span>
+          <span class="bar"></span>
+        </button>
+      </div>
     </nav>
 
     <!-- Floating Contact Badge -->
     <a href="tel:+918848421012" class="floating-contact" aria-label="Call us">
-        <svg class="phone-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
-            <path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1C12.42 22 2 11.58 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z"/>
-        </svg>
-        +91 88484 21012
+      <svg class="phone-icon" aria-hidden="true" viewBox="0 0 24 24" width="18" height="18">
+        <path
+          fill="currentColor"
+          d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1v3.5a1 1 0 01-1 1C12.42 22 2 11.58 2 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.2 2.2z"
+        />
+      </svg>
+      +91 88484 21012
     </a>
 
     <!-- Back to Top Button -->
-    <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top" hidden>
-        <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 15l-6-6-6 6"/>
-        </svg>
+    <button
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >
+      <svg
+        class="arrow-icon"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
     </button>
 
     <!-- Hero Section -->
     <main>
-    <section id="home" class="hero">
+      <section id="home" class="hero">
         <div class="hero-background">
-            <div class="hero-overlay"></div>
+          <div class="hero-overlay"></div>
         </div>
         <div class="hero-content">
-            <h1 class="hero-title">Ethically Crafted, Thoughtfully Sourced<br>Your Joy, Our Commitment</h1>
-            <p class="hero-subtitle">From India to the world: clean-label food that earns trust</p>
-            <div class="hero-cta">
-                <a href="#contact" class="btn-primary">Partner with us</a>
-                <a href="#about" class="btn-secondary btn-translucent">Learn more</a>
-            </div>
+          <h1 class="hero-title">
+            Ethically Crafted, Thoughtfully Sourced<br />Your Joy, Our Commitment
+          </h1>
+          <p class="hero-subtitle">From India to the world: clean-label food that earns trust</p>
+          <div class="hero-cta">
+            <a href="#contact" class="btn-primary">Partner with us</a>
+            <a href="#about" class="btn-secondary btn-translucent">Learn more</a>
+          </div>
         </div>
-    </section>
+      </section>
 
-    
-
-    <!-- About Section -->
-    <section id="about" class="about-section">
+      <!-- About Section -->
+      <section id="about" class="about-section">
         <div class="about-background">
-            <div class="about-overlay"></div>
+          <div class="about-overlay"></div>
         </div>
         <div class="container">
-            <div class="about-content">
-                <div class="about-text">
-                    <h2>About Bamberg Global</h2>
-                    <p>We're building Bamberg Global as a home for honest, long-term agri-food ventures from India to the world.</p>
-                    <a href="#values" class="btn-secondary btn-translucent">Our Values</a>
-                </div>
+          <div class="about-content">
+            <div class="about-text">
+              <h2>About Bamberg Global</h2>
+              <p>
+                We're building Bamberg Global as a home for honest, long-term agri-food ventures
+                from India to the world.
+              </p>
+              <a href="#values" class="btn-secondary btn-translucent">Our Values</a>
             </div>
+          </div>
         </div>
         <a href="#values" class="section-arrow" aria-label="Next: Values" title="Next"></a>
-    </section>
+      </section>
 
-    <!-- Values Section -->
-    <section id="values" class="values-section">
+      <!-- Values Section -->
+      <section id="values" class="values-section">
         <div class="values-background">
-            <div class="values-overlay"></div>
+          <div class="values-overlay"></div>
         </div>
         <div class="container">
-            <div class="values-content">
-                <div class="values-text">
-                    <h2>What we stand for</h2>
-                    <p>Integrity over speed, clean by design, traceability, global standards, partnership mindset, sustainability.</p>
-                    <a href="#growers" class="btn-secondary btn-translucent">Our Growers</a>
-                </div>
+          <div class="values-content">
+            <div class="values-text">
+              <h2>What we stand for</h2>
+              <p>
+                Integrity over speed, clean by design, traceability, global standards, partnership
+                mindset, sustainability.
+              </p>
+              <a href="#growers" class="btn-secondary btn-translucent">Our Growers</a>
             </div>
+          </div>
         </div>
         <a href="#growers" class="section-arrow" aria-label="Next: Our Growers" title="Next"></a>
-    </section>
+      </section>
 
-    <!-- Our Growers (Simple Section) -->
-    <section id="growers" class="growers-simple">
+      <!-- Our Growers (Simple Section) -->
+      <section id="growers" class="growers-simple">
         <div class="container">
-            <div class="growers-header">
-                <h2>Our Growers — Rooted in India</h2>
-                <p>Smallholder and estate partners producing traceable, organic coffee.</p>
+          <div class="growers-header">
+            <h2>Our Growers — Rooted in India</h2>
+            <p>Smallholder and estate partners producing traceable, organic coffee.</p>
+          </div>
+          <div class="growers-grid">
+            <div class="grower-card">
+              <div
+                class="grower-thumb"
+                data-full="coorg.jpg"
+                data-title="Coorg — Cumbour Plantation"
+                data-desc="Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character."
+                role="button"
+                tabindex="0"
+                aria-label="Open Coorg photo"
+                style="background-image: url('coorg.jpg')"
+                aria-describedby="coorg-desc"
+              ></div>
+              <h3>Coorg — Cumbour Plantation</h3>
+              <p>
+                Shade-grown Arabica & Robusta at <span class="no-phone">900–1100</span> m;
+                sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired
+                character.
+              </p>
             </div>
-            <div class="growers-grid">
-                <div class="grower-card">
-                    <div class="grower-thumb" data-full="coorg.jpg" data-title="Coorg — Cumbour Plantation" data-desc="Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character." role="button" tabindex="0" aria-label="Open Coorg photo" style="background-image:url('coorg.jpg')" aria-describedby="coorg-desc"></div>
-                    <h3>Coorg — Cumbour Plantation</h3>
-                    <p>Shade-grown Arabica & Robusta at <span class="no-phone">900–1100</span> m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character.</p>
-                </div>
-                <div class="grower-card">
-                    <div class="grower-thumb" data-full="naga.jpg" data-title="Nagaland — Pangti, Wokha" data-desc="High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers." role="button" tabindex="0" aria-label="Open Nagaland photo" style="background-image:url('naga.jpg')" aria-describedby="naga-desc"></div>
-                    <h3>Nagaland — Pangti, Wokha</h3>
-                    <p>High-altitude Arabica at <span class="no-phone">1300–1800</span> m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers.</p>
-                </div>
+            <div class="grower-card">
+              <div
+                class="grower-thumb"
+                data-full="naga.jpg"
+                data-title="Nagaland — Pangti, Wokha"
+                data-desc="High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers."
+                role="button"
+                tabindex="0"
+                aria-label="Open Nagaland photo"
+                style="background-image: url('naga.jpg')"
+                aria-describedby="naga-desc"
+              ></div>
+              <h3>Nagaland — Pangti, Wokha</h3>
+              <p>
+                High-altitude Arabica at <span class="no-phone">1300–1800</span> m under native
+                canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers.
+              </p>
             </div>
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="#quality" class="btn-secondary">Our Promise</a>
-            </div>
+          </div>
+          <div style="text-align: center; margin-top: 3rem">
+            <a href="#quality" class="btn-secondary">Our Promise</a>
+          </div>
         </div>
-    <!-- Image lightbox -->
+        <!-- Image lightbox -->
         <div class="img-modal" id="img-modal" hidden>
-            <button class="img-modal-close" id="img-modal-close" aria-label="Close image">×</button>
-            <!-- Fullscreen modal content: background image + overlayed text -->
-            <div class="img-modal-content" id="img-modal-content" role="dialog" aria-modal="true">
-                <!-- keep img for accessibility but hide visually; background set from JS -->
-                <img id="img-modal-img" alt="Grower photo" style="display:none;">
-                <div class="img-modal-info">
-                    <h3 id="img-modal-title"></h3>
-                    <p id="img-modal-desc"></p>
-                </div>
+          <button class="img-modal-close" id="img-modal-close" aria-label="Close image">×</button>
+          <!-- Fullscreen modal content: background image + overlayed text -->
+          <div class="img-modal-content" id="img-modal-content" role="dialog" aria-modal="true">
+            <!-- keep img for accessibility but hide visually; background set from JS -->
+            <img id="img-modal-img" alt="Grower photo" style="display: none" />
+            <div class="img-modal-info">
+              <h3 id="img-modal-title"></h3>
+              <p id="img-modal-desc"></p>
             </div>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Quality Section -->
-    <section id="quality" class="quality-section">
+      <!-- Quality Section -->
+      <section id="quality" class="quality-section">
         <div class="container">
-        <div class="quality-content">
+          <div class="quality-content">
             <h2>Built to Meet Global Standards</h2>
-            <p>Built on integrity and traceability, we uphold the highest standards of food safety and export excellence.</p>
+            <p>
+              Built on integrity and traceability, we uphold the highest standards of food safety
+              and export excellence.
+            </p>
             <div class="certifications">
-                    <div class="cert-logos">
-                        <div class="cert-card">
-                            <img src="coffee board logo.png" alt="Coffee Board of India" class="cert-logo" width="140" height="70" loading="lazy">
-                            <span class="cert-status applied">Applied</span>
-                        </div>
-                        <div class="cert-card">
-                            <img src="fssai logo.png" alt="FSSAI" class="cert-logo" width="140" height="70" loading="lazy">
-                            <span class="cert-status applied">Applied</span>
-                        </div>
-                        <div class="cert-card">
-                            <img src="npop.png" alt="India Organic (NPOP)" class="cert-logo" width="140" height="70" loading="lazy">
-                            <span class="cert-status applied">Applied</span>
-                        </div>
-                        <div class="cert-card">
-                            <img src="apeda.png" alt="APEDA" class="cert-logo" width="140" height="70" loading="lazy">
-                            <span class="cert-status applied">Applied</span>
-                        </div>
-                        <div class="cert-card upcoming" aria-label="More certifications coming soon">
-                            <div class="cert-more">More coming</div>
-                            <div class="cert-upcoming-list">Fairtrade • USDA Organic • EU Organic</div>
-                        </div>
-                    </div>
+              <div class="cert-logos">
+                <div class="cert-card">
+                  <img
+                    src="coffee board logo.png"
+                    alt="Coffee Board of India"
+                    class="cert-logo"
+                    width="140"
+                    height="70"
+                    loading="lazy"
+                  />
+                  <span class="cert-status applied">Applied</span>
                 </div>
+                <div class="cert-card">
+                  <img
+                    src="fssai logo.png"
+                    alt="FSSAI"
+                    class="cert-logo"
+                    width="140"
+                    height="70"
+                    loading="lazy"
+                  />
+                  <span class="cert-status applied">Applied</span>
+                </div>
+                <div class="cert-card">
+                  <img
+                    src="npop.png"
+                    alt="India Organic (NPOP)"
+                    class="cert-logo"
+                    width="140"
+                    height="70"
+                    loading="lazy"
+                  />
+                  <span class="cert-status applied">Applied</span>
+                </div>
+                <div class="cert-card">
+                  <img
+                    src="apeda.png"
+                    alt="APEDA"
+                    class="cert-logo"
+                    width="140"
+                    height="70"
+                    loading="lazy"
+                  />
+                  <span class="cert-status applied">Applied</span>
+                </div>
+                <div class="cert-card upcoming" aria-label="More certifications coming soon">
+                  <div class="cert-more">More coming</div>
+                  <div class="cert-upcoming-list">Fairtrade • USDA Organic • EU Organic</div>
+                </div>
+              </div>
             </div>
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="#team" class="btn-secondary btn-translucent">Our People</a>
-            </div>
+          </div>
+          <div style="text-align: center; margin-top: 3rem">
+            <a href="#team" class="btn-secondary btn-translucent">Our People</a>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Team Section (added before Contact Us) -->
-    <section id="team" class="team">
+      <!-- Team Section (added before Contact Us) -->
+      <section id="team" class="team">
         <div class="container">
-            <h2>Team</h2>
-            <div class="team-grid">
-                <div class="team-member">
-                    <img src="anoop.jpg" alt="Anoop - Co-founder" width="240" height="240" loading="lazy">
-                    <h3>Anoop</h3>
-                    <p class="role"><a href="https://www.linkedin.com/in/anoopmadhusudanan/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Growth <svg class="linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
-                    <p class="blurb">Drives brand partnerships and global expansion with a clean-label focus.</p>
-                </div>
+          <h2>Team</h2>
+          <div class="team-grid">
+            <div class="team-member">
+              <img
+                src="anoop.jpg"
+                alt="Anoop - Co-founder"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+              <h3>Anoop</h3>
+              <p class="role">
+                <a
+                  href="https://www.linkedin.com/in/anoopmadhusudanan/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Co-founder, Director of Growth
+                  <svg
+                    class="linkedin-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    /></svg
+                ></a>
+              </p>
+              <p class="blurb">
+                Drives brand partnerships and global expansion with a clean-label focus.
+              </p>
+            </div>
 
-                <div class="team-member">
-                    <img src="mithun.jpg" alt="Mithun - Co-founder" width="240" height="240" loading="lazy">
-                    <h3>Mithun</h3>
-                    <p class="role"><a href="https://www.linkedin.com/in/mithunrk/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Operations <svg class="linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
-                    <p class="blurb">Leads sourcing and operations to ensure traceable, export-ready quality.</p>
-                </div>
+            <div class="team-member">
+              <img
+                src="mithun.jpg"
+                alt="Mithun - Co-founder"
+                width="240"
+                height="240"
+                loading="lazy"
+              />
+              <h3>Mithun</h3>
+              <p class="role">
+                <a
+                  href="https://www.linkedin.com/in/mithunrk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  >Co-founder, Director of Operations
+                  <svg
+                    class="linkedin-icon"
+                    aria-hidden="true"
+                    viewBox="0 0 24 24"
+                    width="14"
+                    height="14"
+                    fill="currentColor"
+                  >
+                    <path
+                      d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                    /></svg
+                ></a>
+              </p>
+              <p class="blurb">
+                Leads sourcing and operations to ensure traceable, export-ready quality.
+              </p>
             </div>
-            <div style="text-align: center; margin-top: 3rem;">
-                <a href="#contact" class="btn-secondary btn-translucent">Our Coordinates</a>
-            </div>
+          </div>
+          <div style="text-align: center; margin-top: 3rem">
+            <a href="#contact" class="btn-secondary btn-translucent">Our Coordinates</a>
+          </div>
         </div>
-    </section>
+      </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact-section">
+      <!-- Contact Section -->
+      <section id="contact" class="contact-section">
         <div class="contact-overlay"></div>
         <div class="container">
-            <div class="contact-hero">
-                <h2>Let's talk</h2>
-                <p>For sourcing, distribution, private label or partnerships, reach out any time.</p>
-                <div class="contact-wrapper">
-                    <div class="contact-info">
-                        <ul class="contact-list">
-                            <li><strong>Email</strong> <a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a></li>
-                            <li><strong>Phone</strong> <a href="tel:+918848421012">+91 88484 21012</a></li>
-                            <li><strong>Location</strong> Alappuzha, Kerala, India</li>
-                        </ul>
-                        <div class="social-links">
-                            <a href="https://www.linkedin.com/company/bamberg-global/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="Visit our LinkedIn page" class="social-link">
-                                <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
-                            </a>
-                            <a href="https://www.instagram.com/bambergglobal" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram page" class="social-link">
-                                <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
-                            </a>
-                        </div>
-                    </div>
-                    <div class="contact-map">
-                        <div id="map" aria-label="Map showing Bamberg Global location in Thuravoor, Alappuzha, Kerala"></div>
-                    </div>
+          <div class="contact-hero">
+            <h2>Let's talk</h2>
+            <p>For sourcing, distribution, private label or partnerships, reach out any time.</p>
+            <div class="contact-wrapper">
+              <div class="contact-info">
+                <ul class="contact-list">
+                  <li>
+                    <strong>Email</strong>
+                    <a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a>
+                  </li>
+                  <li><strong>Phone</strong> <a href="tel:+918848421012">+91 88484 21012</a></li>
+                  <li><strong>Location</strong> Alappuzha, Kerala, India</li>
+                </ul>
+                <div class="social-links">
+                  <a
+                    href="https://www.linkedin.com/company/bamberg-global/?viewAsMember=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit our LinkedIn page"
+                    class="social-link"
+                  >
+                    <svg
+                      class="social-icon"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"
+                      />
+                    </svg>
+                  </a>
+                  <a
+                    href="https://www.instagram.com/bambergglobal"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Visit our Instagram page"
+                    class="social-link"
+                  >
+                    <svg
+                      class="social-icon"
+                      aria-hidden="true"
+                      viewBox="0 0 24 24"
+                      width="24"
+                      height="24"
+                      fill="currentColor"
+                    >
+                      <path
+                        d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"
+                      />
+                    </svg>
+                  </a>
                 </div>
+              </div>
+              <div class="contact-map">
+                <div
+                  id="map"
+                  aria-label="Map showing Bamberg Global location in Thuravoor, Alappuzha, Kerala"
+                ></div>
+              </div>
             </div>
+          </div>
         </div>
-    </section>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-section">
-                    <h4>Company</h4>
-                    <ul>
-                        <li><a href="#about">About</a></li>
-                        <li><a href="#values">Our Mission</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Our Brands</h4>
-                    <ul>
-                        <li><a href="#focus">Organic Food</a></li>
-                        <li><a href="#focus">Coffee</a></li>
-                        <li><a href="#focus">Spices</a></li>
-                    </ul>
-                </div>
-                <div class="footer-section">
-                    <h4>Information</h4>
-                    <ul>
-                        <li><a href="#quality">Quality</a></li>
-                        <li><a href="#growers">Our Growers</a></li>
-                        <li><a href="#contact">Contact Us</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Bamberg Global. All Rights Reserved</p>
-            </div>
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>Company</h4>
+            <ul>
+              <li><a href="#about">About</a></li>
+              <li><a href="#values">Our Mission</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Our Brands</h4>
+            <ul>
+              <li><a href="#focus">Organic Food</a></li>
+              <li><a href="#focus">Coffee</a></li>
+              <li><a href="#focus">Spices</a></li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Information</h4>
+            <ul>
+              <li><a href="#quality">Quality</a></li>
+              <li><a href="#growers">Our Growers</a></li>
+              <li><a href="#contact">Contact Us</a></li>
+            </ul>
+          </div>
         </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Bamberg Global. All Rights Reserved</p>
+        </div>
+      </div>
     </footer>
 
     <!-- Scripts -->
     <script src="data.js"></script>
     <!-- Leaflet JS for map -->
-    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
     <script src="script.js"></script>
     <script>
-        // Initialize map after DOM is loaded
-        document.addEventListener('DOMContentLoaded', function() {
-            const mapElement = document.getElementById('map');
-            if (mapElement) {
-                // Initialize map centered on Thuravoor, Alappuzha
-                const map = L.map('map').setView([9.757629019099083, 76.31779143641334], 15);
-                
-                // Add CartoDB Positron tiles (clean, minimal style - only main roads and place names)
-                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-                    subdomains: 'abcd',
-                    maxZoom: 19
-                }).addTo(map);
-                
-                // Add custom marker with brown color to match site theme
-                const brownIcon = L.divIcon({
-                    className: 'custom-marker',
-                    html: '<div style="background-color: #8B4513; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
-                    iconSize: [20, 20],
-                    iconAnchor: [10, 10]
-                });
-                
-                L.marker([9.757629019099083, 76.31779143641334], { icon: brownIcon })
-                    .addTo(map)
-                    .bindPopup('Bamberg Global<br>Thuravoor, Alappuzha, Kerala')
-                    .openPopup();
-            }
-        });
+      // Initialize map after DOM is loaded
+      document.addEventListener('DOMContentLoaded', function () {
+        const mapElement = document.getElementById('map');
+        if (mapElement) {
+          // Initialize map centered on Thuravoor, Alappuzha
+          const map = L.map('map').setView([9.757629019099083, 76.31779143641334], 15);
+
+          // Add CartoDB Positron tiles (clean, minimal style - only main roads and place names)
+          L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+            attribution:
+              '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+            subdomains: 'abcd',
+            maxZoom: 19,
+          }).addTo(map);
+
+          // Add custom marker with brown color to match site theme
+          const brownIcon = L.divIcon({
+            className: 'custom-marker',
+            html: '<div style="background-color: #8B4513; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
+            iconSize: [20, 20],
+            iconAnchor: [10, 10],
+          });
+
+          L.marker([9.757629019099083, 76.31779143641334], { icon: brownIcon })
+            .addTo(map)
+            .bindPopup('Bamberg Global<br>Thuravoor, Alappuzha, Kerala')
+            .openPopup();
+        }
+      });
     </script>
-</body>
+  </body>
 </html>

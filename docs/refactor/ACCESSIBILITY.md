@@ -8,10 +8,12 @@
 ### 1. Semantic HTML
 
 **Before:**
+
 - Mobile menu toggle was a `<div>` (not keyboard accessible)
 - Missing `<main>` landmark
 
 **After:**
+
 - ✅ Mobile menu toggle changed to `<button>` with proper semantics
 - ✅ Added `<main>` landmark wrapper around main content
 - ✅ Proper ARIA attributes on mobile menu toggle
@@ -21,10 +23,12 @@
 ### 2. ARIA Attributes
 
 **Before:**
+
 - Mobile menu toggle had no `aria-expanded` attribute
 - No state management for mobile menu
 
 **After:**
+
 - ✅ Added `aria-expanded="false"` to mobile menu toggle
 - ✅ JavaScript updates `aria-expanded` when menu opens/closes
 - ✅ Added `aria-label` to mobile menu toggle button
@@ -34,16 +38,19 @@
 ### 3. Image Loading
 
 **Before:**
+
 - All images loaded immediately (no lazy loading)
 - Missing `loading` attributes
 - Logo image missing explicit dimensions (CLS risk)
 
 **After:**
+
 - ✅ Logo: `loading="eager"` (above the fold, critical)
 - ✅ All other images: `loading="lazy"` (below the fold)
 - ✅ Logo has explicit `width` and `height` attributes
 
-**Impact:** 
+**Impact:**
+
 - Improved page load performance
 - Reduced Cumulative Layout Shift (CLS)
 - Better user experience for users on slow connections
@@ -51,9 +58,11 @@
 ### 4. Keyboard Navigation
 
 **Before:**
+
 - Mobile menu toggle not keyboard accessible (was a `<div>`)
 
 **After:**
+
 - ✅ Mobile menu toggle is a `<button>` (keyboard accessible)
 - ✅ All navigation links are keyboard accessible
 - ✅ Lightbox modal supports keyboard navigation (Escape key)
@@ -102,7 +111,7 @@
 
 ### Manual Testing
 
-1. **Keyboard Navigation**: 
+1. **Keyboard Navigation**:
    - Tab through all interactive elements
    - Verify focus indicators are visible
    - Test mobile menu with keyboard
@@ -162,4 +171,3 @@
 4. **Color contrast verification** for all text
 5. **Add skip links** for keyboard users
 6. **Enhance alt text** for decorative images if needed
-

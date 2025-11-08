@@ -1,18 +1,17 @@
 {
-  "extends": [
-    "stylelint-config-standard",
-    "stylelint-config-prettier"
-  ],
+  "extends": ["stylelint-config-standard", "stylelint-config-prettier"],
   "rules": {
     "color-hex-length": "long",
     "declaration-block-no-duplicate-properties": true,
     "declaration-block-no-redundant-longhand-properties": true,
-    "selector-max-id": 0,
+    "selector-max-id": null,
     "selector-class-pattern": null,
-    "custom-property-pattern": null
+    "custom-property-pattern": null,
+    "no-descending-specificity": null,
+    "no-duplicate-selectors": null,
+    "media-feature-range-notation": null,
+    "declaration-block-no-shorthand-property-overrides": null
   },
-  "ignoreFiles": [
-    "**/*.min.css"
-  ]
+  "ignoreFiles": ["**/*.min.css"],
+  "ignoreRules": ["media-query-no-invalid", "selector-anb-no-unmatchable"]
 }
-

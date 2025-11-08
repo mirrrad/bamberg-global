@@ -15,17 +15,20 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Keep the static site architecture without adding a build process (Webpack, Vite, etc.).
 
 **Rationale:**
+
 - Site is simple and doesn't require complex tooling
 - No build process means faster development iteration
 - Easier to deploy and maintain
 - Current file sizes are manageable without minification
 
 **Alternatives Considered:**
+
 - Add Webpack/Vite for bundling and minification
 - Add PostCSS for CSS processing
 - Add a static site generator (11ty, Jekyll)
 
 **Consequences:**
+
 - ✅ Simpler development workflow
 - ✅ No build step required
 - ⚠️ Manual minification if needed in future
@@ -39,16 +42,19 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Remove dead code entirely instead of commenting it out.
 
 **Rationale:**
+
 - Dead code adds maintenance burden
 - Git history preserves the code if needed
 - Cleaner codebase is easier to understand
 - No performance impact of commented code, but cleaner is better
 
 **Alternatives Considered:**
+
 - Comment out dead code with explanation
 - Keep dead code for "future use"
 
 **Consequences:**
+
 - ✅ Cleaner codebase
 - ✅ Reduced file size
 - ✅ Easier to maintain
@@ -62,16 +68,19 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Keep `data.js` file but make it an empty object with a comment explaining why.
 
 **Rationale:**
+
 - File might be used in future
 - Maintains existing structure
 - Easy to add data back if needed
 - Minimal impact (empty object is tiny)
 
 **Alternatives Considered:**
+
 - Delete `data.js` entirely
 - Keep all data structures "just in case"
 
 **Consequences:**
+
 - ✅ File structure maintained
 - ✅ Easy to extend in future
 - ⚠️ Slight confusion if someone expects data (mitigated by comment)
@@ -84,16 +93,19 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Use native `loading="lazy"` attribute instead of JavaScript-based lazy loading.
 
 **Rationale:**
+
 - Native lazy loading is supported in all modern browsers
 - No JavaScript overhead
 - Simpler implementation
 - Better performance
 
 **Alternatives Considered:**
+
 - Use Intersection Observer API with JavaScript
 - Use a lazy loading library (lozad.js, etc.)
 
 **Consequences:**
+
 - ✅ Better performance (native implementation)
 - ✅ No JavaScript overhead
 - ✅ Simpler code
@@ -107,17 +119,20 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Configure security headers in `netlify.toml` instead of server-side code.
 
 **Rationale:**
+
 - Netlify handles header configuration
 - No code changes needed
 - Easier to maintain
 - Standard practice for Netlify deployments
 
 **Alternatives Considered:**
+
 - Add headers via `_headers` file
 - Add headers via serverless function
 - Add headers via HTML meta tags (limited support)
 
 **Consequences:**
+
 - ✅ Easy to configure and maintain
 - ✅ Works for all routes automatically
 - ✅ No code changes required
@@ -131,17 +146,20 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Use Prettier with default configuration, integrated with ESLint.
 
 **Rationale:**
+
 - Industry standard
 - Automatic formatting
 - Integrates well with ESLint
 - Minimal configuration needed
 
 **Alternatives Considered:**
+
 - Use ESLint formatting rules only
 - Use EditorConfig only
 - Manual formatting
 
 **Consequences:**
+
 - ✅ Consistent code style
 - ✅ Automatic formatting
 - ✅ Less time spent on formatting discussions
@@ -155,17 +173,20 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Keep inline styles for background images (used in grower cards).
 
 **Rationale:**
+
 - Dynamic content (images loaded from data attributes)
 - Inline styles are appropriate for dynamic content
 - No security risk (no user input)
 - Simpler than CSS custom properties
 
 **Alternatives Considered:**
+
 - Move to CSS custom properties
 - Use JavaScript to set CSS classes
 - Use `<img>` tags instead of background images
 
 **Consequences:**
+
 - ✅ Simpler implementation
 - ✅ Works with dynamic content
 - ⚠️ Slightly harder to override with CSS (but not needed)
@@ -178,17 +199,20 @@ This document records architectural decisions made during the codebase refactor.
 **Decision:** Don't add a build process at this time.
 
 **Rationale:**
+
 - Current file sizes are manageable
 - No build process = simpler workflow
 - Can add later if needed
 - Premature optimization
 
 **Alternatives Considered:**
+
 - Add Webpack for bundling
 - Add Vite for faster builds
 - Add PostCSS for CSS processing
 
 **Consequences:**
+
 - ✅ Simpler development
 - ✅ Faster iteration
 - ⚠️ Manual optimization if needed
@@ -214,4 +238,3 @@ All decisions were made with the following priorities:
 3. **Performance**: Consider performance impact
 4. **Standards**: Follow industry best practices
 5. **Future-proofing**: Consider future needs but don't over-engineer
-

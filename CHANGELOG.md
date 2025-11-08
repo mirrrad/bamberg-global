@@ -8,6 +8,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 
 ### Added
+
 - Added ESLint configuration for JavaScript linting
 - Added Prettier configuration for code formatting
 - Added Stylelint configuration for CSS linting
@@ -34,11 +35,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - DECISIONS.md
 
 ### Changed
+
 - Changed mobile menu toggle from `<div>` to `<button>` for better accessibility
 - Updated JavaScript to properly manage `aria-expanded` state on mobile menu toggle
 - Updated `.gitignore` to exclude node_modules, build outputs, and environment files
 
 ### Removed
+
 - Removed ~150 lines of dead JavaScript code:
   - Products grid population code (no corresponding HTML element)
   - Values grid population code (no corresponding HTML element)
@@ -47,6 +50,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Removed unused data structures from `data.js` (kept file as empty object for future use)
 
 ### Fixed
+
 - Fixed accessibility issue: mobile menu toggle now uses proper button semantics
 - Fixed accessibility issue: added main landmark for screen readers
 - Fixed performance issue: added lazy loading to images
@@ -55,6 +59,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [1.0.0] - 2025-01-XX
 
 ### Added
+
 - Initial website launch
 - Hero section with background image
 - About section
@@ -71,4 +76,3 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 [Unreleased]: https://github.com/mirrrad/bamberg-global/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/mirrrad/bamberg-global/releases/tag/v1.0.0
-

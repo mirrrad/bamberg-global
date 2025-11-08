@@ -84,6 +84,7 @@ npm audit fix
 **Recommendation:** Consider adding a CSP header if the site grows in complexity or uses third-party scripts.
 
 Example CSP for this site:
+
 ```
 Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' fonts.googleapis.com; font-src 'self' fonts.gstatic.com; img-src 'self' data:; connect-src 'self';
 ```
@@ -101,6 +102,7 @@ Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; 
 ### Future Considerations
 
 If forms are added in the future:
+
 1. **Sanitize all user input** on both client and server
 2. **Use Netlify Forms** or similar service (already has code for this, but no form exists)
 3. **Validate input** on client and server
@@ -140,4 +142,3 @@ If forms are added in the future:
 - [x] No user input (no validation needed)
 - [ ] CSP header (optional, recommended for future)
 - [ ] Self-hosted fonts (optional, recommended for privacy)
-
