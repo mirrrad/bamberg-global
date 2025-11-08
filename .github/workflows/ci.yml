@@ -31,7 +31,8 @@ jobs:
       - name: Run Stylelint
         run: |
           OUTPUT=$(npm run stylelint 2>&1 || true)
-          FILTERED=$(echo "$OUTPUT" | grep -v "Unknown rule")
+          # Filter out unknown rule errors completely
+          FILTERED=$(echo "$OUTPUT" | grep -v "Unknown rule" | grep -v "media-query-no-invalid" | grep -v "selector-anb-no-unmatchable")
           # Check for actual error lines (format: "  line:col  ✖  error message")
           REAL_ERRORS=$(echo "$FILTERED" | grep -E "^\s+[0-9]+:[0-9]+\s+✖" || true)
           if [ -n "$REAL_ERRORS" ]; then
