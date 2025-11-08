@@ -164,15 +164,17 @@ p {
 }
 
 /* Translucent button variant for image backgrounds */
-.btn-translucent {
-  background: rgba(0, 0, 0, 0.28);
-  color: #fff;
-  border-color: rgba(255, 255, 255, 0.9);
+.btn-translucent,
+.btn-secondary.btn-translucent {
+  background: rgba(0, 0, 0, 0.28) !important;
+  color: #fff !important;
+  border-color: rgba(255, 255, 255, 0.9) !important;
 }
-.btn-translucent:hover {
-  background: rgba(0, 0, 0, 0.42);
-  color: #fff;
-  border-color: #fff;
+.btn-translucent:hover,
+.btn-secondary.btn-translucent:hover {
+  background: rgba(0, 0, 0, 0.42) !important;
+  color: #fff !important;
+  border-color: #fff !important;
 }
 /* Navigation */
 .navbar {
