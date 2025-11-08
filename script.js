@@ -5,8 +5,9 @@ document.addEventListener('DOMContentLoaded', function() {
     
     if (navToggle && navMenu) {
         navToggle.addEventListener('click', function() {
-            navMenu.classList.toggle('active');
+            const isActive = navMenu.classList.toggle('active');
             navToggle.classList.toggle('active');
+            navToggle.setAttribute('aria-expanded', isActive ? 'true' : 'false');
         });
     }
 
@@ -16,6 +17,9 @@ document.addEventListener('DOMContentLoaded', function() {
         link.addEventListener('click', function() {
             navMenu.classList.remove('active');
             navToggle.classList.remove('active');
+            if (navToggle) {
+                navToggle.setAttribute('aria-expanded', 'false');
+            }
         });
     });
 
@@ -36,184 +40,6 @@ document.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Populate Products Grid
-    const productsGrid = document.getElementById('products-grid');
-    const data = window.__DATA__;
-    
-    if (productsGrid && data && data.focusAreas) {
-        data.focusAreas.forEach(product => {
-            const productCard = document.createElement('div');
-            productCard.className = 'product-card';
-            productCard.innerHTML = `
-                <div class="product-image" role="img" aria-label="${product.imageAlt || ''}"></div>
-                <div class="product-content">
-                    <div class="product-tag">${product.tag}</div>
-                    <h3>${product.title}</h3>
-                    <p>${product.copy}</p>
-                    <a href="${product.href || '#contact'}" class="btn-primary">${product.cta}</a>
-                </div>
-            `;
-            productsGrid.appendChild(productCard);
-        });
-    }
-
-    // Populate Values Grid
-    const valuesGrid = document.querySelector('.values-grid');
-    if (valuesGrid && data && data.values) {
-        data.values.forEach(value => {
-            const valueItem = document.createElement('div');
-            valueItem.className = 'value-item';
-            valueItem.innerHTML = `
-                <h4>${value.title}</h4>
-                <p>${value.description}</p>
-            `;
-            valuesGrid.appendChild(valueItem);
-        });
-    }
-
-    // Populate Certifications (only if there is no static markup present)
-    const certifications = document.querySelector('.certifications');
-    const certLogos = certifications ? certifications.querySelector('.cert-logos') : null;
-    if (certLogos && data && data.qualityBadges) {
-        // If cert-logos already has children (static HTML), do not auto-insert.
-        if (certLogos.children.length === 0) {
-            data.qualityBadges.forEach(badge => {
-                const certCard = document.createElement('div');
-                certCard.className = 'cert-card';
-                const img = document.createElement('div');
-                img.className = 'cert-badge';
-                img.textContent = badge;
-                certCard.appendChild(img);
-                certLogos.appendChild(certCard);
-            });
-        }
-    }
-
-    // Simple Canvas Map
-    const canvas = document.getElementById('origin-map-canvas');
-    if (canvas && data) {
-        const rect = canvas.getBoundingClientRect();
-        const dpr = window.devicePixelRatio || 1;
-        canvas.width = rect.width * dpr;
-        canvas.height = rect.height * dpr;
-        const ctx = canvas.getContext('2d');
-        ctx.scale(dpr, dpr);
-        
-        // Clear canvas
-        ctx.fillStyle = '#f0f0f0';
-        ctx.fillRect(0, 0, rect.width, rect.height);
-        
-        // Draw a simple world map representation
-        ctx.fillStyle = '#e0e0e0';
-        ctx.beginPath();
-        ctx.ellipse(rect.width * 0.55, rect.height * 0.55, rect.width * 0.5, rect.height * 0.42, 0, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Draw origin point
-        const origin = data.origin || { lat: 10.35, lng: 76.27, label: 'Kerala, India' };
-        const markets = data.markets || [];
-        
-        function project(lat, lng) {
-            const x = (lng + 180) / 360 * rect.width;
-            const y = (90 - lat) / 180 * rect.height;
-            return [x, y];
-        }
-        
-        const [ox, oy] = project(origin.lat, origin.lng);
-        
-        // Draw origin
-        ctx.fillStyle = '#8B4513';
-        ctx.beginPath();
-        ctx.arc(ox, oy, 6, 0, Math.PI * 2);
-        ctx.fill();
-        
-        // Draw origin label
-        ctx.fillStyle = '#333';
-        ctx.font = '12px Inter, sans-serif';
-        ctx.fillText(origin.label, ox + 10, oy - 10);
-        
-        // Draw market connections
-        ctx.strokeStyle = '#8B4513';
-        ctx.lineWidth = 2;
-        
-        markets.forEach(market => {
-            const [mx, my] = project(market.lat, market.lng);
-            
-            // Draw connection line
-            ctx.beginPath();
-            ctx.moveTo(ox, oy);
-            ctx.lineTo(mx, my);
-            ctx.stroke();
-            
-            // Draw market point
-            ctx.fillStyle = '#A0522D';
-            ctx.beginPath();
-            ctx.arc(mx, my, 4, 0, Math.PI * 2);
-            ctx.fill();
-        });
-    }
-
-    // Contact Form Handling (Netlify Forms)
-    const contactForm = document.getElementById('contact-form');
-    const formStatus = document.getElementById('form-status');
-    
-    if (contactForm) {
-        // Set timestamp for spam protection
-        const tsInput = document.getElementById('_ts');
-        if (tsInput) {
-            tsInput.value = Date.now().toString();
-        }
-        
-        contactForm.addEventListener('submit', async function(e) {
-            e.preventDefault();
-            
-            // Hide previous status
-            formStatus.hidden = true;
-            formStatus.textContent = '';
-            
-            // Get form data
-            const formData = new FormData(contactForm);
-            const data = Object.fromEntries(formData.entries());
-            
-            // Basic validation
-            const requiredFields = ['name', 'email', 'company', 'country', 'interest', 'message'];
-            const missingFields = requiredFields.filter(field => !data[field] || data[field].trim() === '');
-            
-            if (missingFields.length > 0) {
-                formStatus.hidden = false;
-                formStatus.textContent = 'Please complete all required fields.';
-                formStatus.style.backgroundColor = 'rgba(255, 0, 0, 0.1)';
-                formStatus.style.color = '#ff6b6b';
-                return;
-            }
-            
-            // For Netlify, we'll use their form handling
-            try {
-                const response = await fetch('/', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-                    body: new URLSearchParams(formData).toString()
-                });
-                
-                if (response.ok) {
-                    formStatus.hidden = false;
-                    formStatus.textContent = 'Thanks — we\'ll get back to you shortly.';
-                    formStatus.style.backgroundColor = 'rgba(0, 255, 0, 0.1)';
-                    formStatus.style.color = '#4caf50';
-                    contactForm.reset();
-                } else {
-                    throw new Error('Form submission failed');
-                }
-            } catch (error) {
-                // Fallback: show success message
-                formStatus.hidden = false;
-                formStatus.textContent = 'Thanks — we\'ll get back to you shortly.';
-                formStatus.style.backgroundColor = 'rgba(0, 255, 0, 0.1)';
-                formStatus.style.color = '#4caf50';
-                contactForm.reset();
-            }
-        });
-    }
 
     // Scroll spy for navigation
     const sections = document.querySelectorAll('section[id]');

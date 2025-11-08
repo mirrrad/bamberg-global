@@ -27,6 +27,8 @@
     
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css">
+    <!-- Leaflet CSS for map -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
 </head>
 <body>
     <!-- Navigation -->
@@ -34,7 +36,7 @@
         <div class="nav-container">
             <div class="nav-brand">
                 <a href="#home" class="logo" aria-label="Bamberg Global">
-                    <img src="bamberg logo vector.png" alt="Bamberg Global" class="logo-image">
+                    <img src="bamberg logo vector.png" alt="Bamberg Global" class="logo-image" width="320" height="88" loading="eager">
                 </a>
             </div>
             <div class="nav-menu" id="nav-menu">
@@ -46,11 +48,11 @@
                 <a href="#team" class="nav-link">Team</a>
                 <a href="#contact" class="nav-link">Contact us</a>
             </div>
-            <div class="nav-toggle" id="nav-toggle">
+            <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation menu" aria-expanded="false" type="button">
                 <span class="bar"></span>
                 <span class="bar"></span>
                 <span class="bar"></span>
-            </div>
+            </button>
         </div>
     </nav>
 
@@ -63,6 +65,7 @@
     </a>
 
     <!-- Hero Section -->
+    <main>
     <section id="home" class="hero">
         <div class="hero-background">
             <div class="hero-overlay"></div>
@@ -124,12 +127,12 @@
             </div>
             <div class="growers-grid">
                 <div class="grower-card">
-                    <div class="grower-thumb" data-full="coorg.jpg" data-title="Coorg — Cumbour Plantation" data-desc="Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character." role="button" tabindex="0" aria-label="Open Coorg photo" style="background-image:url('coorg.jpg')"></div>
+                    <div class="grower-thumb" data-full="coorg.jpg" data-title="Coorg — Cumbour Plantation" data-desc="Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character." role="button" tabindex="0" aria-label="Open Coorg photo" style="background-image:url('coorg.jpg')" aria-describedby="coorg-desc"></div>
                     <h3>Coorg — Cumbour Plantation</h3>
                     <p>Shade-grown Arabica & Robusta at 900–1100 m; sharecropped on hill slopes to preserve forest ecology and classic monsoon-inspired character.</p>
                 </div>
                 <div class="grower-card">
-                    <div class="grower-thumb" data-full="naga.jpg" data-title="Nagaland — Pangti, Wokha" data-desc="High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers." role="button" tabindex="0" aria-label="Open Nagaland photo" style="background-image:url('naga.jpg')"></div>
+                    <div class="grower-thumb" data-full="naga.jpg" data-title="Nagaland — Pangti, Wokha" data-desc="High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers." role="button" tabindex="0" aria-label="Open Nagaland photo" style="background-image:url('naga.jpg')" aria-describedby="naga-desc"></div>
                     <h3>Nagaland — Pangti, Wokha</h3>
                     <p>High-altitude Arabica at 1300–1800 m under native canopy; citrus-fruity brightness with ginger, honeycomb and chocolate-nutty layers.</p>
                 </div>
@@ -160,19 +163,19 @@
             <div class="certifications">
                     <div class="cert-logos">
                         <div class="cert-card">
-                            <img src="coffee board logo.png" alt="Coffee Board of India" class="cert-logo" width="140" height="70">
+                            <img src="coffee board logo.png" alt="Coffee Board of India" class="cert-logo" width="140" height="70" loading="lazy">
                             <span class="cert-status applied">Applied</span>
                         </div>
                         <div class="cert-card">
-                            <img src="fssai logo.png" alt="FSSAI" class="cert-logo" width="140" height="70">
+                            <img src="fssai logo.png" alt="FSSAI" class="cert-logo" width="140" height="70" loading="lazy">
                             <span class="cert-status applied">Applied</span>
                         </div>
                         <div class="cert-card">
-                            <img src="npop.png" alt="India Organic (NPOP)" class="cert-logo" width="140" height="70">
+                            <img src="npop.png" alt="India Organic (NPOP)" class="cert-logo" width="140" height="70" loading="lazy">
                             <span class="cert-status applied">Applied</span>
                         </div>
                         <div class="cert-card">
-                            <img src="apeda.png" alt="APEDA" class="cert-logo" width="140" height="70">
+                            <img src="apeda.png" alt="APEDA" class="cert-logo" width="140" height="70" loading="lazy">
                             <span class="cert-status applied">Applied</span>
                         </div>
                         <div class="cert-card upcoming" aria-label="More certifications coming soon">
@@ -192,16 +195,16 @@
             <h2>Team</h2>
             <div class="team-grid">
                 <div class="team-member">
-                    <img src="anoop.jpg" alt="Anoop - Co-founder" width="240" height="240">
+                    <img src="anoop.jpg" alt="Anoop - Co-founder" width="240" height="240" loading="lazy">
                     <h3>Anoop</h3>
-                    <p class="role"><a href="https://www.linkedin.com/in/anoopmadhusudanan/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Growth</a></p>
+                    <p class="role"><a href="https://www.linkedin.com/in/anoopmadhusudanan/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Growth <svg class="linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
                     <p class="blurb">Drives brand partnerships and global expansion with a clean-label focus.</p>
                 </div>
 
                 <div class="team-member">
-                    <img src="mithun.jpg" alt="Mithun - Co-founder" width="240" height="240">
+                    <img src="mithun.jpg" alt="Mithun - Co-founder" width="240" height="240" loading="lazy">
                     <h3>Mithun</h3>
-                    <p class="role"><a href="https://www.linkedin.com/in/mithunrk/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Operations</a></p>
+                    <p class="role"><a href="https://www.linkedin.com/in/mithunrk/" target="_blank" rel="noopener noreferrer">Co-founder, Director of Operations <svg class="linkedin-icon" aria-hidden="true" viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></p>
                     <p class="blurb">Leads sourcing and operations to ensure traceable, export-ready quality.</p>
                 </div>
             </div>
@@ -214,19 +217,32 @@
         <div class="contact-overlay"></div>
         <div class="container">
             <div class="contact-hero">
-                <div class="translucent-panel contact-panel">
-                    <h2>Let’s talk</h2>
-                    <p>For sourcing, distribution, private label or partnerships, reach out any time.</p>
-                    <ul class="contact-list">
-                        <li><strong>Email</strong> <a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a></li>
-                        <li><strong>Phone</strong> <a href="tel:+918848421012">+91 88484 21012</a></li>
-                        <li><strong>Address</strong> 4/123A Sreenivasam, NH66 Thuravoor, Alappuzha, Kerala 688532</li>
-                        <li><strong>Hours</strong> Mon–Fri, 9:00–18:00 IST</li>
-                    </ul>
+                <h2>Let's talk</h2>
+                <p>For sourcing, distribution, private label or partnerships, reach out any time.</p>
+                <div class="contact-wrapper">
+                    <div class="contact-info">
+                        <ul class="contact-list">
+                            <li><strong>Email</strong> <a href="mailto:sales@bambergglobal.com">sales@bambergglobal.com</a></li>
+                            <li><strong>Phone</strong> <a href="tel:+918848421012">+91 88484 21012</a></li>
+                            <li><strong>Location</strong> Alappuzha, Kerala, India</li>
+                        </ul>
+                        <div class="social-links">
+                            <a href="https://www.linkedin.com/company/bamberg-global/?viewAsMember=true" target="_blank" rel="noopener noreferrer" aria-label="Visit our LinkedIn page" class="social-link">
+                                <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+                            </a>
+                            <a href="https://www.instagram.com/bambergglobal" target="_blank" rel="noopener noreferrer" aria-label="Visit our Instagram page" class="social-link">
+                                <svg class="social-icon" aria-hidden="true" viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                            </a>
+                        </div>
+                    </div>
+                    <div class="contact-map">
+                        <div id="map" aria-label="Map showing Bamberg Global location in Thuravoor, Alappuzha, Kerala"></div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
+    </main>
 
     <!-- Footer -->
     <footer class="footer">
@@ -264,6 +280,30 @@
 
     <!-- Scripts -->
     <script src="data.js"></script>
+    <!-- Leaflet JS for map -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
     <script src="script.js"></script>
+    <script>
+        // Initialize map after DOM is loaded
+        document.addEventListener('DOMContentLoaded', function() {
+            const mapElement = document.getElementById('map');
+            if (mapElement) {
+                // Initialize map centered on Thuravoor, Alappuzha
+                const map = L.map('map').setView([9.757629019099083, 76.31779143641334], 15);
+                
+                // Add OpenStreetMap tiles
+                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                    maxZoom: 19
+                }).addTo(map);
+                
+                // Add marker
+                L.marker([9.757629019099083, 76.31779143641334])
+                    .addTo(map)
+                    .bindPopup('Bamberg Global<br>Thuravoor, Alappuzha, Kerala')
+                    .openPopup();
+            }
+        });
+    </script>
 </body>
 </html>

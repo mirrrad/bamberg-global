@@ -1,0 +1,40 @@
+{
+  "name": "bamberg-global",
+  "version": "1.0.0",
+  "description": "Bamberg Global - Indian Organic Food Brands & Exports",
+  "private": true,
+  "scripts": {
+    "lint": "eslint . --ext .js --ignore-path .gitignore",
+    "lint:fix": "eslint . --ext .js --fix --ignore-path .gitignore",
+    "format": "prettier --write \"**/*.{js,json,md,html,css}\"",
+    "format:check": "prettier --check \"**/*.{js,json,md,html,css}\"",
+    "stylelint": "stylelint \"**/*.css\" --ignore-path .gitignore",
+    "stylelint:fix": "stylelint \"**/*.css\" --fix --ignore-path .gitignore",
+    "validate:html": "html-validate index.html",
+    "test": "echo \"No tests yet\" && exit 0",
+    "analyze": "echo \"Bundle analysis not applicable for static site\" && exit 0",
+    "lighthouse": "echo \"Run Lighthouse manually: npx lighthouse http://localhost:8000 --output=html --output-path=./docs/refactor/lighthouse/report.html\" && exit 0",
+    "precommit": "npm run lint && npm run format:check && npm run stylelint"
+  },
+  "keywords": [
+    "coffee",
+    "organic",
+    "exports",
+    "india"
+  ],
+  "author": "Bamberg Global",
+  "license": "UNLICENSED",
+  "devDependencies": {
+    "eslint": "^8.57.0",
+    "eslint-config-prettier": "^9.1.0",
+    "html-validate": "^8.7.3",
+    "prettier": "^3.2.5",
+    "stylelint": "^15.11.0",
+    "stylelint-config-prettier": "^9.0.5",
+    "stylelint-config-standard": "^36.0.1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
+
