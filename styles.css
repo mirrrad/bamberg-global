@@ -169,12 +169,25 @@ p {
   background: rgba(0, 0, 0, 0.28) !important;
   color: #fff !important;
   border-color: rgba(255, 255, 255, 0.9) !important;
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
 }
 .btn-translucent:hover,
 .btn-secondary.btn-translucent:hover {
   background: rgba(0, 0, 0, 0.42) !important;
   color: #fff !important;
   border-color: #fff !important;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
+/* Better visibility for Quality section button */
+.quality-section .btn-translucent,
+.quality-section .btn-secondary.btn-translucent {
+  background: rgba(0, 0, 0, 0.6) !important;
+  border-color: rgba(255, 255, 255, 1) !important;
+  border-width: 2px !important;
+}
+.quality-section .btn-translucent:hover,
+.quality-section .btn-secondary.btn-translucent:hover {
+  background: rgba(0, 0, 0, 0.75) !important;
 }
 /* Navigation */
 .navbar {
@@ -1040,7 +1053,7 @@ p {
 }
 .contact-map {
   width: 100%;
-  height: 400px;
+  height: 240px; /* Reduced to 60% of original 400px */
   border-radius: 12px;
   overflow: hidden;
   box-shadow: 0 8px 24px rgba(0,0,0,0.2);
@@ -1156,7 +1169,7 @@ p {
     gap: 2.5rem;
   }
   .contact-map {
-    height: 350px;
+    height: 210px; /* Reduced to 60% of original 350px */
     order: -1;
   }
   .social-links {
@@ -1239,6 +1252,46 @@ p {
   transform: translateY(-1px);
 }
 .floating-contact .phone-icon { color: #FFE6CC; }
+
+/* Back to Top Button */
+.back-to-top {
+  position: fixed;
+  bottom: 24px;
+  right: 20px;
+  z-index: 1100;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(10px);
+  color: #fff;
+  border: 2px solid rgba(255, 255, 255, 0.9);
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+}
+.back-to-top:not([hidden]) {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.back-to-top:hover {
+  background: rgba(0, 0, 0, 0.42);
+  border-color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+}
+.back-to-top .arrow-icon {
+  color: #fff;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
   /* slightly reduced overlay on small screens too for better imagery */
@@ -1249,6 +1302,12 @@ p {
     right: 12px;
     padding: 8px 12px;
     font-weight: 700;
+  }
+  .back-to-top {
+    bottom: 16px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
   }
   .nav-menu {
     position: fixed;

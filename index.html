@@ -65,6 +65,13 @@
         +91 88484 21012
     </a>
 
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top" hidden>
+        <svg class="arrow-icon" aria-hidden="true" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 15l-6-6-6 6"/>
+        </svg>
+    </button>
+
     <!-- Hero Section -->
     <main>
     <section id="home" class="hero">
@@ -296,14 +303,22 @@
                 // Initialize map centered on Thuravoor, Alappuzha
                 const map = L.map('map').setView([9.757629019099083, 76.31779143641334], 15);
                 
-                // Add OpenStreetMap tiles
-                L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+                // Add CartoDB Positron tiles (clean, minimal style - only main roads and place names)
+                L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
+                    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
+                    subdomains: 'abcd',
                     maxZoom: 19
                 }).addTo(map);
                 
-                // Add marker
-                L.marker([9.757629019099083, 76.31779143641334])
+                // Add custom marker with brown color to match site theme
+                const brownIcon = L.divIcon({
+                    className: 'custom-marker',
+                    html: '<div style="background-color: #8B4513; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
+                    iconSize: [20, 20],
+                    iconAnchor: [10, 10]
+                });
+                
+                L.marker([9.757629019099083, 76.31779143641334], { icon: brownIcon })
                     .addTo(map)
                     .bindPopup('Bamberg Global<br>Thuravoor, Alappuzha, Kerala')
                     .openPopup();

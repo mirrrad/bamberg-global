@@ -213,4 +213,34 @@ document.addEventListener('DOMContentLoaded', function() {
         hero.style.opacity = '1';
         hero.style.transform = 'translateY(0)';
     }
+
+    // Back to Top Button
+    const backToTopButton = document.getElementById('back-to-top');
+    if (backToTopButton) {
+        // Show/hide button based on scroll position
+        function toggleBackToTop() {
+            const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+            // Show button after scrolling 300px
+            if (scrollY > 300) {
+                backToTopButton.removeAttribute('hidden');
+            } else {
+                backToTopButton.setAttribute('hidden', '');
+            }
+        }
+
+        // Initial check
+        toggleBackToTop();
+
+        // Update on scroll
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+
+        // Scroll to top on click
+        backToTopButton.addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+    }
 });
