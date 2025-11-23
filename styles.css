@@ -1081,6 +1081,19 @@ p {
 .cert-card.upcoming {
   background: #fbfaf9;
   border: 2px dashed #d8cfc8;
+  justify-content: center;
+}
+
+.cert-logo-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+}
+
+.cert-logo-wrapper .cert-logo {
+  margin: 0;
 }
 
 .cert-logo {
@@ -1107,14 +1120,23 @@ p {
 }
 
 .cert-status.applied::before {
-  content: '• ';
-  color: #d68a3a;
+  content: '';
+}
+
+.cert-status.issued {
+  border: 1px solid #90EE90;
+  color: #2d5016;
+  background: #e8f5e9;
+}
+
+.cert-status.issued::before {
+  content: '';
 }
 
 .cert-more {
   font-weight: 700;
   color: #8b4513;
-  margin-bottom: 0.25rem;
+  margin-bottom: 0.1rem;
 }
 
 .cert-upcoming-list {
@@ -1680,6 +1702,34 @@ p {
 
 .footer-bottom p:first-child {
   margin-bottom: 0.5rem;
+}
+
+.footer-company-ids {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.footer-separator {
+  display: inline;
+}
+
+.footer-cin,
+.footer-gstin {
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .footer-separator {
+    display: none;
+  }
+  
+  .footer-company-ids {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 }
 
 /* Floating Actions Container - Vertical Stack */
