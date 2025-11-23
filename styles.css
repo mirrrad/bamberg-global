@@ -1407,7 +1407,7 @@ p {
   gap: 3rem;
   width: 100%;
   margin-top: 2rem;
-  align-items: start;
+  align-items: center;
 }
 
 .contact-info {
@@ -1459,7 +1459,7 @@ p {
   margin: 0;
   display: flex;
   flex-direction: column;
-  gap: 1.5rem;
+  gap: 12px;
   width: 100%;
 }
 
@@ -1472,11 +1472,12 @@ p {
   gap: 1rem;
   text-align: left;
   text-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+  margin: 0;
 }
 
 .contact-icon-wrapper {
-  width: 40px;
-  height: 40px;
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -1487,8 +1488,8 @@ p {
 
 .contact-icon {
   color: #ffffff;
-  width: 20px;
-  height: 20px;
+  width: 24px;
+  height: 24px;
 }
 
 .contact-text {
@@ -1513,10 +1514,11 @@ p {
 
 .social-links {
   display: flex;
-  gap: 1rem;
+  gap: 12px;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 0.5rem;
+  margin: 0;
+  margin-top: 12px;
 }
 
 .social-link {
@@ -1590,19 +1592,19 @@ p {
   }
 
   .social-links {
-    gap: 1.25rem;
-    margin-top: 0;
+    gap: 12px;
+    margin-top: 12px;
     justify-content: center;
   }
 
   .social-link {
-    width: 44px;
-    height: 44px;
+    width: 48px;
+    height: 48px;
   }
 
   .social-icon {
-    width: 22px;
-    height: 22px;
+    width: 24px;
+    height: 24px;
   }
 }
 
@@ -1710,6 +1712,7 @@ p {
   border-radius: 50%;
   border: none;
   padding: 0;
+  margin: 0;
   cursor: pointer;
   font-weight: 600;
   box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
@@ -1719,6 +1722,7 @@ p {
   transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
   overflow: hidden;
+  flex-shrink: 0;
 }
 
 .floating-contact:hover {
@@ -1769,11 +1773,13 @@ p {
   height: 48px;
   border-radius: 50%;
   text-decoration: none;
+  margin: 0;
   box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
 .floating-email:hover {
@@ -1796,11 +1802,13 @@ p {
   height: 48px;
   border-radius: 50%;
   text-decoration: none;
+  margin: 0;
   box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
   display: flex;
   align-items: center;
   justify-content: center;
   transition: all 0.3s ease;
+  flex-shrink: 0;
 }
 
 .floating-whatsapp:hover {
@@ -1904,13 +1912,6 @@ p {
   .logo-image {
     max-height: 72px;
     max-width: 240px;
-  }
-
-  .floating-contact {
-    top: 78px;
-    right: 12px;
-    padding: 8px 12px;
-    font-weight: 700;
   }
 
   .back-to-top {
