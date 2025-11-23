@@ -285,4 +285,43 @@ document.addEventListener('DOMContentLoaded', function () {
       });
     });
   }
+
+  // Expandable Phone Button
+  const floatingPhone = document.getElementById('floating-phone');
+  if (floatingPhone) {
+    let isExpanded = false;
+
+    floatingPhone.addEventListener('click', function (e) {
+      e.preventDefault();
+      e.stopPropagation();
+
+      if (!isExpanded) {
+        // First click: expand to show phone number
+        isExpanded = true;
+        floatingPhone.classList.add('expanded');
+        floatingPhone.setAttribute('aria-label', 'Click again to call +91 88484 21012');
+      } else {
+        // Second click: initiate call
+        window.location.href = 'tel:+918848421012';
+      }
+    });
+
+    // Collapse when clicking outside or after a delay
+    document.addEventListener('click', function (e) {
+      if (isExpanded && !floatingPhone.contains(e.target)) {
+        isExpanded = false;
+        floatingPhone.classList.remove('expanded');
+        floatingPhone.setAttribute('aria-label', 'Call us');
+      }
+    });
+
+    // Also collapse on scroll
+    window.addEventListener('scroll', function () {
+      if (isExpanded) {
+        isExpanded = false;
+        floatingPhone.classList.remove('expanded');
+        floatingPhone.setAttribute('aria-label', 'Call us');
+      }
+    }, { passive: true });
+  }
 });

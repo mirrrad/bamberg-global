@@ -1457,48 +1457,66 @@ p {
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  gap: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
   width: 100%;
 }
 
-.contact-list li {
+.contact-item-with-icon {
   color: rgb(255 255 255 / 98%);
   font-size: 1.2rem;
   line-height: 1.6;
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
   text-align: left;
   text-shadow: 0 1px 3px rgb(0 0 0 / 30%);
 }
 
-.contact-list a {
+.contact-icon-wrapper {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+}
+
+.contact-icon {
+  color: #ffffff;
+  width: 20px;
+  height: 20px;
+}
+
+.contact-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-text a {
   color: #ffffff;
   text-decoration: none;
   border-bottom: 1px solid rgb(255 255 255 / 40%);
   transition: border-color 0.2s ease;
   font-weight: 500;
+  font-size: 1.2rem;
+  line-height: 1.5;
 }
 
-.contact-list a:hover {
+.contact-text a:hover {
   border-color: #ffffff;
   text-shadow: 0 1px 4px rgb(0 0 0 / 40%);
 }
 
-.contact-list strong {
-  color: rgb(255 255 255 / 90%);
-  font-weight: 600;
-  min-width: 5.5rem;
-  text-shadow: 0 1px 3px rgb(0 0 0 / 30%);
-}
-
 .social-links {
   display: flex;
-  gap: 1.5rem;
+  gap: 1rem;
   justify-content: flex-start;
   align-items: center;
-  margin-top: 0;
+  margin-top: 0.5rem;
 }
 
 .social-link {
@@ -1508,19 +1526,39 @@ p {
   width: 48px;
   height: 48px;
   border-radius: 50%;
-  background: rgb(255 255 255 / 15%);
-  border: 1px solid rgb(255 255 255 / 30%);
   color: #ffffff;
   text-decoration: none;
   transition: all 0.3s ease;
-  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
 }
 
-.social-link:hover {
-  background: rgb(255 255 255 / 25%);
-  border-color: rgb(255 255 255 / 50%);
+.social-link-whatsapp {
+  background: #25D366; /* WhatsApp green */
+}
+
+.social-link-whatsapp:hover {
+  background: #20BA5A;
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
+}
+
+.social-link-linkedin {
+  background: #0077B5; /* LinkedIn blue */
+}
+
+.social-link-linkedin:hover {
+  background: #006399;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
+}
+
+.social-link-instagram {
+  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+}
+
+.social-link-instagram:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
 }
 
 .social-icon {
@@ -1634,41 +1672,184 @@ p {
 .footer-bottom p {
   color: rgb(255 255 255 / 90%);
   margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.6;
 }
 
-/* Floating contact badge */
-.floating-contact {
+.footer-bottom p:first-child {
+  margin-bottom: 0.5rem;
+}
+
+/* Floating Actions Container - Vertical Stack */
+.floating-actions {
   position: fixed;
   top: 96px; /* sit just below the navbar */
   right: 20px;
   z-index: 1100;
-  background: #8b4513;
-  color: #ffffff;
-  padding: 12px 22px;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
-  box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-items: flex-end;
+  justify-content: flex-start;
 }
 
-.navbar.compact ~ .floating-contact {
+.navbar.compact ~ .floating-actions {
   top: 78px;
 }
 
-.navbar.hidden ~ .floating-contact {
+.navbar.hidden ~ .floating-actions {
   top: 20px;
 }
 
+/* Floating Phone badge - circular button with expand animation */
+.floating-contact {
+  background: #4A90E2; /* Vibrant blue */
+  color: #ffffff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  overflow: hidden;
+}
+
 .floating-contact:hover {
-  background: #a0522d;
+  background: #3A7BC8; /* Slightly darker blue on hover */
   transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+}
+
+.floating-contact.expanded {
+  width: auto;
+  padding: 12px 22px;
+  border-radius: 999px;
+  justify-content: flex-start;
 }
 
 .floating-contact .phone-icon {
-  color: #ffe6cc;
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  transition: opacity 0.3s ease;
+}
+
+.floating-contact.expanded .phone-icon {
+  margin-right: 8px;
+}
+
+.floating-contact .phone-number-text {
+  opacity: 0;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  transition: opacity 0.3s ease 0.1s, width 0s ease 0.4s;
+  font-size: 1rem;
+}
+
+.floating-contact.expanded .phone-number-text {
+  opacity: 1;
+  width: auto;
+  transition: opacity 0.3s ease 0.2s, width 0s ease 0s;
+}
+
+/* Floating Email badge - circular button */
+.floating-email {
+  background: #D4A574; /* Ochre/yellow-orange */
+  color: #ffffff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.floating-email:hover {
+  background: #C8965A; /* Slightly darker ochre on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+}
+
+.floating-email .email-icon {
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+}
+
+/* Floating WhatsApp badge - circular button */
+.floating-whatsapp {
+  background: #25D366; /* WhatsApp green */
+  color: #ffffff;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  text-decoration: none;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.floating-whatsapp:hover {
+  background: #20BA5A; /* Slightly darker green on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
+}
+
+.floating-whatsapp .whatsapp-icon {
+  color: #ffffff;
+  width: 24px;
+  height: 24px;
+}
+
+/* Responsive adjustments for floating buttons */
+@media (max-width: 768px) {
+  .floating-actions {
+    top: 78px;
+    right: 12px;
+    gap: 12px;
+    flex-direction: column;
+    align-items: flex-end;
+    justify-content: flex-start;
+  }
+
+  .floating-contact,
+  .floating-whatsapp,
+  .floating-email {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .floating-contact.expanded {
+    padding: 12px 18px;
+    width: auto;
+    min-width: 48px;
+  }
+
+  .floating-contact .phone-icon,
+  .floating-whatsapp .whatsapp-icon,
+  .floating-email .email-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .floating-contact.expanded .phone-number-text {
+    font-size: 0.95rem;
+  }
 }
 
 /* Back to Top Button */
