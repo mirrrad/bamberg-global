@@ -88,7 +88,67 @@ export function initMap() {
       ];
 
       let tileLayerAdded = false;
+      let markerAdded = false;
       let currentProviderIndex = 0;
+
+      // Function to add marker after tiles are loaded
+      const addMarker = () => {
+        if (markerAdded) return;
+        markerAdded = true;
+
+        console.log('Adding marker at coordinates:', mapCenter);
+
+        // Create custom marker icon with better visibility
+        const customIcon = L.divIcon({
+          className: 'custom-map-marker',
+          html: '<div style="background-color: #8B4513; width: 32px; height: 32px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.5); display: block; position: absolute; top: 0; left: 0;"></div>',
+          iconSize: [32, 32],
+          iconAnchor: [16, 16],
+          popupAnchor: [0, -16],
+        });
+
+        // Add marker with explicit options
+        const marker = L.marker(mapCenter, {
+          icon: customIcon,
+          zIndexOffset: 1000,
+          riseOnHover: true,
+          keyboard: true,
+          title: 'Bamberg Global',
+          alt: 'Bamberg Global location',
+        });
+
+        // Add to map
+        marker.addTo(map);
+
+        // Verify marker was added
+        if (map.hasLayer(marker)) {
+          console.log('Marker successfully added to map');
+        } else {
+          console.error('Marker failed to add to map');
+        }
+
+        // Add popup
+        marker.bindPopup(
+          '<div style="font-weight: 600; font-size: 14px; line-height: 1.4; text-align: center;">Bamberg Global<br><span style="font-size: 12px; color: #666;">Thuravoor, Alappuzha, Kerala</span></div>',
+          {
+            className: 'custom-popup',
+            maxWidth: 200,
+            closeButton: true,
+            autoPan: true,
+            autoPanPadding: [20, 20],
+            closeOnClick: false,
+          }
+        );
+
+        // Open popup after a delay to ensure map is ready
+        setTimeout(() => {
+          marker.openPopup();
+          console.log('Popup opened');
+        }, 500);
+
+        // Store marker reference for later use
+        window.bambergMapMarker = marker;
+      };
 
       const addTileLayer = (index) => {
         if (index >= tileProviders.length) {
@@ -106,12 +166,25 @@ export function initMap() {
           minZoom: 3,
         });
 
+        let tilesLoaded = 0;
+        const minTilesForMarker = 3; // Wait for at least 3 tiles before adding marker
+
         tileLayer
           .addTo(map)
           .on('tileload', () => {
-            if (!tileLayerAdded) {
+            tilesLoaded++;
+            if (!tileLayerAdded && tilesLoaded >= minTilesForMarker) {
               tileLayerAdded = true;
               console.log(`Map tiles loaded successfully from provider ${index + 1}`);
+              // Add marker after tiles are confirmed loaded
+              setTimeout(addMarker, 200);
+            }
+          })
+          .on('load', () => {
+            // Fallback: if tileload events didn't fire, add marker on load
+            if (!markerAdded) {
+              console.log('Tile layer loaded event fired');
+              setTimeout(addMarker, 300);
             }
           })
           .on('tileerror', (error, tile) => {
@@ -129,35 +202,13 @@ export function initMap() {
       // Start with first provider
       addTileLayer(0);
 
-      // Create custom marker icon
-      const customIcon = L.divIcon({
-        className: 'custom-map-marker',
-        html: '<div style="background-color: #8B4513; width: 28px; height: 28px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 3px 10px rgba(0,0,0,0.4); position: relative; z-index: 700;"></div>',
-        iconSize: [28, 28],
-        iconAnchor: [14, 14],
-        popupAnchor: [0, -14],
-      });
-
-      // Add marker
-      const marker = L.marker(mapCenter, {
-        icon: customIcon,
-        zIndexOffset: 700,
-        riseOnHover: true,
-      }).addTo(map);
-
-      // Add popup
-      marker
-        .bindPopup(
-          '<div style="font-weight: 600; font-size: 14px; line-height: 1.4;">Bamberg Global<br><span style="font-size: 12px; color: #666;">Thuravoor, Alappuzha, Kerala</span></div>',
-          {
-            className: 'custom-popup',
-            maxWidth: 200,
-            closeButton: true,
-            autoPan: true,
-            autoPanPadding: [20, 20],
-          }
-        )
-        .openPopup();
+      // Fallback: add marker after a timeout if tiles don't load
+      setTimeout(() => {
+        if (!markerAdded) {
+          console.log('Fallback: Adding marker after timeout');
+          addMarker();
+        }
+      }, 2000);
 
       // Ensure map renders properly
       const ensureMapRenders = () => {
@@ -165,13 +216,16 @@ export function initMap() {
         // Force a view reset to trigger tile loading
         map.setView(mapCenter, mapZoom, { animate: false });
 
-        // Ensure popup is visible
-        if (marker.isPopupOpen()) {
-          marker.openPopup();
-        } else {
-          setTimeout(() => {
+        // Ensure marker and popup are visible if marker exists
+        if (window.bambergMapMarker) {
+          const marker = window.bambergMapMarker;
+          if (marker.isPopupOpen()) {
             marker.openPopup();
-          }, 500);
+          } else {
+            setTimeout(() => {
+              marker.openPopup();
+            }, 500);
+          }
         }
       };
 
@@ -179,6 +233,7 @@ export function initMap() {
       setTimeout(ensureMapRenders, 100);
       setTimeout(ensureMapRenders, 500);
       setTimeout(ensureMapRenders, 1000);
+      setTimeout(ensureMapRenders, 2000);
 
       // Also call when window resizes
       window.addEventListener('resize', () => {

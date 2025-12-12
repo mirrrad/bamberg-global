@@ -1629,15 +1629,25 @@ p {
 }
 
 #map .leaflet-marker-pane {
-  z-index: 600;
+  z-index: 600 !important;
 }
 
 #map .leaflet-shadow-pane {
-  z-index: 500;
+  z-index: 500 !important;
+}
+
+#map .leaflet-overlay-pane {
+  z-index: 400 !important;
 }
 
 .custom-map-marker {
-  z-index: 700 !important;
+  z-index: 1000 !important;
+  position: relative !important;
+}
+
+.custom-map-marker > div {
+  z-index: 1000 !important;
+  position: relative !important;
 }
 
 .contact-hero h2 {
