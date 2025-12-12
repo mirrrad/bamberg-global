@@ -1,14 +1,12 @@
 /**
  * Map module
- * Google Maps API implementation
+ * OpenStreetMap implementation using Leaflet
  * Refactored for better structure and maintainability
  * Location: https://maps.app.goo.gl/pQGPvioV4SLEa9Jf8
  */
 
-import { MAP_CONFIG } from '../core/map-config.js';
-
 /**
- * Initialize Google Maps
+ * Initialize OpenStreetMap
  */
 export function initMap() {
   const mapElement = document.getElementById('map');
@@ -18,97 +16,112 @@ export function initMap() {
     return null;
   }
 
-  // Check if Google Maps API is loaded
-  const checkGoogleMaps = (callback, attempts = 0) => {
-    if (typeof window.google !== 'undefined' && window.google.maps && window.google.maps.Map) {
+  // Check if Leaflet is loaded
+  const checkLeaflet = (callback, attempts = 0) => {
+    if (typeof window.L !== 'undefined' && window.L.map) {
       callback();
     } else if (attempts < 50) {
-      setTimeout(() => checkGoogleMaps(callback, attempts + 1), 100);
+      setTimeout(() => checkLeaflet(callback, attempts + 1), 100);
     } else {
-      console.error('Google Maps API failed to load');
+      console.error('Leaflet library failed to load');
       mapElement.innerHTML =
         '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666; padding: 1rem; text-align: center;">Map failed to load. Please refresh the page.</div>';
     }
   };
 
-  checkGoogleMaps(() => {
+  checkLeaflet(() => {
     try {
-      const { LOCATION, ZOOM, MAP_TYPE } = MAP_CONFIG;
+      const L = window.L;
+
+      // Location coordinates from Google Maps link
+      // https://maps.app.goo.gl/pQGPvioV4SLEa9Jf8
+      const location = {
+        lat: 9.4981,
+        lng: 76.3388,
+      };
+      const zoomLevel = 15;
 
       // Initialize map
-      const map = new google.maps.Map(mapElement, {
-        center: LOCATION,
-        zoom: ZOOM,
-        mapTypeId: MAP_TYPE,
-        disableDefaultUI: false,
+      const map = L.map('map', {
+        center: [location.lat, location.lng],
+        zoom: zoomLevel,
         zoomControl: true,
-        mapTypeControl: false,
-        scaleControl: true,
-        streetViewControl: false,
-        rotateControl: false,
-        fullscreenControl: true,
-        styles: [
-          {
-            featureType: 'poi',
-            elementType: 'labels',
-            stylers: [{ visibility: 'on' }],
-          },
-        ],
+        scrollWheelZoom: true,
+        doubleClickZoom: true,
+        boxZoom: true,
+        dragging: true,
+        keyboard: true,
+        touchZoom: true,
       });
+
+      // Add OpenStreetMap tile layer
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution:
+          '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+        subdomains: 'abc',
+        maxZoom: 19,
+        minZoom: 3,
+      }).addTo(map);
 
       // Create custom marker icon (brown pin matching site theme)
-      const markerIcon = {
-        path: google.maps.SymbolPath.CIRCLE,
-        scale: 12,
-        fillColor: '#8B4513',
-        fillOpacity: 1,
-        strokeColor: '#ffffff',
-        strokeWeight: 3,
-        anchor: new google.maps.Point(0, 0),
-      };
+      const markerIcon = L.divIcon({
+        className: 'map-pin-marker',
+        html: '<div style="background-color: #8B4513; width: 28px; height: 28px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
+      });
 
       // Add marker
-      const marker = new google.maps.Marker({
-        position: LOCATION,
-        map: map,
+      const marker = L.marker([location.lat, location.lng], {
         icon: markerIcon,
-        title: 'Bamberg Global',
-        animation: google.maps.Animation.DROP,
-      });
+        zIndexOffset: 1000,
+        riseOnHover: true,
+      }).addTo(map);
 
-      // Create info window
-      const infoWindow = new google.maps.InfoWindow({
-        content: `
-          <div style="font-weight: 600; font-size: 14px; line-height: 1.4; text-align: center; padding: 0.5rem;">
-            Bamberg Global<br>
-            <span style="font-size: 12px; color: #666;">Alappuzha, Kerala, India</span>
-          </div>
-        `,
-      });
+      // Create popup content
+      const popupContent = `
+        <div style="font-weight: 600; font-size: 14px; line-height: 1.4; text-align: center;">
+          Bamberg Global<br>
+          <span style="font-size: 12px; color: #666;">Alappuzha, Kerala, India</span>
+        </div>
+      `;
 
-      // Open info window
-      infoWindow.open(map, marker);
+      // Bind and open popup
+      marker
+        .bindPopup(popupContent, {
+          maxWidth: 200,
+          closeButton: true,
+          autoPan: true,
+          autoPanPadding: [20, 20],
+        })
+        .openPopup();
 
-      // Add click listener to marker
-      marker.addListener('click', () => {
-        infoWindow.open(map, marker);
-      });
+      // Ensure proper rendering
+      const ensureRendering = () => {
+        map.invalidateSize();
+        map.setView([location.lat, location.lng], zoomLevel, { animate: false });
+        if (!marker.isPopupOpen()) {
+          marker.openPopup();
+        }
+      };
+
+      // Call after map is ready
+      setTimeout(ensureRendering, 100);
+      setTimeout(ensureRendering, 500);
 
       // Handle window resize
-      const handleResize = () => {
-        google.maps.event.trigger(map, 'resize');
-        map.setCenter(LOCATION);
-      };
-      window.addEventListener('resize', handleResize);
+      window.addEventListener('resize', () => {
+        map.invalidateSize();
+      });
 
       // Store references for debugging
       window.bambergMap = map;
       window.bambergMapMarker = marker;
-      window.bambergMapInfoWindow = infoWindow;
 
-      console.log('Google Maps initialized successfully');
+      console.log('OpenStreetMap initialized successfully');
     } catch (error) {
-      console.error('Error initializing Google Maps:', error);
+      console.error('Error initializing map:', error);
       mapElement.innerHTML =
         '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666; padding: 1rem; text-align: center;">Error loading map. Please refresh the page.</div>';
     }
