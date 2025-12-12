@@ -1,3 +1,90 @@
+/* Design System Variables - Following Facebook/Google Standards */
+:root {
+  /* Primary Brand Colors */
+  --color-primary: #8b4513;
+  --color-primary-hover: #a0522d;
+  --color-primary-light: #8b6a55;
+
+  /* Neutral Colors */
+  --color-text-primary: #2f2f2f;
+  --color-text-secondary: #333333;
+  --color-text-muted: #666666;
+  --color-bg-white: #ffffff;
+  --color-bg-light: #f8f8f8;
+  --color-bg-lighter: #fafafa;
+  --color-bg-lightest: #fbfaf9;
+  --color-border-light: #eeeeee;
+  --color-border-lighter: #d8cfc8;
+
+  /* Semantic Colors */
+  --color-success: #90ee90;
+  --color-success-dark: #2d5016;
+  --color-success-light: #e8f5e9;
+  --color-warning: #fff5ea;
+  --color-warning-border: #d6a36c;
+
+  /* Overlay Colors */
+  --overlay-dark: rgb(0 0 0 / 75%);
+  --overlay-medium: rgb(0 0 0 / 60%);
+  --overlay-light: rgb(0 0 0 / 40%);
+  --overlay-lighter: rgb(0 0 0 / 28%);
+  --overlay-lightest: rgb(0 0 0 / 20%);
+  --overlay-gradient-start: rgb(14 18 20 / 72%);
+  --overlay-gradient-mid: rgb(14 18 20 / 45%);
+  --overlay-gradient-end: rgb(14 18 20 / 85%);
+
+  /* Floating Action Colors */
+  --color-phone: #4a90e2;
+  --color-phone-hover: #3a7bc8;
+  --color-email: #d4a574;
+  --color-email-hover: #c8965a;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #20ba5a;
+
+  /* Typography */
+  --font-serif: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --font-sans: Manrope, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-accent: Quicksand, Manrope, system-ui, sans-serif;
+  --font-hand: Kalam, 'Comic Sans MS', cursive;
+
+  /* Font Sizes */
+  --font-size-h1: clamp(2.6rem, 5.5vw, 4.8rem);
+  --font-size-h2: clamp(2.8rem, 5vw, 3.6rem);
+  --font-size-h3: clamp(1.8rem, 3vw, 2.4rem);
+  --font-size-h4: clamp(1.4rem, 2vw, 1.8rem);
+  --font-size-body-lg: 1.4rem;
+  --font-size-body: 1.15rem;
+  --font-size-body-sm: 0.95rem;
+  --font-size-eyebrow: 0.82rem;
+
+  /* Spacing */
+  --spacing-xs: 0.5rem;
+  --spacing-sm: 1rem;
+  --spacing-md: 1.5rem;
+  --spacing-lg: 2rem;
+  --spacing-xl: 3rem;
+  --spacing-xxl: 4rem;
+  --spacing-section: 6rem;
+  --spacing-section-lg: 8rem;
+
+  /* Border Radius */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-sm: 0 4px 12px rgb(0 0 0 / 15%);
+  --shadow-md: 0 10px 24px rgb(0 0 0 / 15%);
+  --shadow-lg: 0 20px 60px rgb(0 0 0 / 40%);
+  --shadow-hover: 0 12px 28px rgb(0 0 0 / 20%);
+
+  /* Transitions */
+  --transition-fast: 0.2s ease;
+  --transition-normal: 0.3s ease;
+  --transition-slow: 0.6s ease;
+}
+
 /* Reset and Base Styles */
 * {
   margin: 0;
@@ -18,17 +105,29 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: var(--color-primary);
+  color: var(--color-bg-white);
+  padding: var(--spacing-xs) var(--spacing-md);
+  text-decoration: none;
+  z-index: 10000;
+  font-weight: 600;
+  font-family: var(--font-accent);
+}
+
+.skip-link:focus {
+  top: 0;
+}
+
 body {
-  font-family:
-    Manrope,
-    system-ui,
-    -apple-system,
-    'Segoe UI',
-    Roboto,
-    sans-serif;
+  font-family: var(--font-sans);
   line-height: 1.7;
-  color: #2f2f2f;
-  background-color: #ffffff;
+  color: var(--color-text-primary);
+  background-color: var(--color-bg-white);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -47,45 +146,45 @@ h4,
 h5,
 h6,
 .logo {
-  font-family: 'DM Serif Display', Georgia, 'Times New Roman', serif;
+  font-family: var(--font-serif);
   font-weight: 400;
   line-height: 1.1;
   letter-spacing: -0.02em;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-md);
 }
 
 /* Primary Headings */
 h1 {
-  font-size: clamp(2.6rem, 5.5vw, 4.8rem);
-  margin-bottom: 1.5rem;
+  font-size: var(--font-size-h1);
+  margin-bottom: var(--spacing-md);
   line-height: 1.05;
 }
 
 /* Section Headings */
 h2 {
-  font-size: clamp(2.8rem, 5vw, 3.6rem);
+  font-size: var(--font-size-h2);
   margin-bottom: 1.25rem;
 }
 
 /* Sub-section Headings */
 h3 {
-  font-size: clamp(1.8rem, 3vw, 2.4rem);
-  margin-bottom: 1rem;
+  font-size: var(--font-size-h3);
+  margin-bottom: var(--spacing-sm);
   letter-spacing: -0.01em;
 }
 
 /* Component Headings */
 h4 {
-  font-size: clamp(1.4rem, 2vw, 1.8rem);
+  font-size: var(--font-size-h4);
   margin-bottom: 0.75rem;
   letter-spacing: 0;
 }
 
 /* Text Styles */
 p {
-  font-size: 1.15rem;
+  font-size: var(--font-size-body);
   line-height: 1.6;
-  margin-bottom: 1.5rem;
+  margin-bottom: var(--spacing-md);
   color: inherit;
 }
 
@@ -96,42 +195,42 @@ p {
 .btn-outline,
 .hero-subtitle,
 .nav-link {
-  font-family: Quicksand, Manrope, system-ui, sans-serif;
+  font-family: var(--font-accent);
   letter-spacing: 0.3px;
   font-weight: 600;
 }
 
 /* Optional hand-drawn Indian craft accent — use sparingly */
 .typo-hand {
-  font-family: Kalam, 'Comic Sans MS', cursive;
+  font-family: var(--font-hand);
 }
 
 /* Text Variants */
 .text-lg {
-  font-size: 1.4rem;
+  font-size: var(--font-size-body-lg);
   line-height: 1.5;
   font-weight: 300;
 }
 
 .text-md {
-  font-size: 1.15rem;
+  font-size: var(--font-size-body);
   line-height: 1.6;
   font-weight: 400;
 }
 
 .text-sm {
-  font-size: 0.95rem;
+  font-size: var(--font-size-body-sm);
   line-height: 1.5;
   font-weight: 400;
 }
 
 /* Section eyebrow (small uppercase intro lines) */
 .section-eyebrow {
-  font-family: Quicksand, Manrope, sans-serif;
+  font-family: var(--font-accent);
   text-transform: uppercase;
   letter-spacing: 0.12em;
-  font-size: 0.82rem;
-  color: #8b6a55;
+  font-size: var(--font-size-eyebrow);
+  color: var(--color-primary-light);
   display: inline-block;
   margin-bottom: 0.75rem;
 }
@@ -147,7 +246,7 @@ p {
 
 /* Text colors for dark/light backgrounds */
 .text-white {
-  color: #ffffff;
+  color: var(--color-bg-white);
 }
 
 .text-white-90 {
@@ -155,11 +254,11 @@ p {
 }
 
 .text-dark {
-  color: #333333;
+  color: var(--color-text-secondary);
 }
 
 .text-muted {
-  color: #666666;
+  color: var(--color-text-muted);
 }
 
 /* Buttons */
@@ -176,46 +275,46 @@ p {
 }
 
 .btn-primary {
-  background-color: #8b4513;
-  color: white;
-  border-color: #8b4513;
-  box-shadow: 0 10px 24px rgb(0 0 0 / 15%);
+  background-color: var(--color-primary);
+  color: var(--color-bg-white);
+  border-color: var(--color-primary);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-primary:hover {
-  background-color: #a0522d;
-  border-color: #a0522d;
+  background-color: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   transform: translateY(-2px);
 }
 
 .btn-secondary {
   background-color: transparent;
-  color: #8b4513;
-  border-color: #8b4513;
+  color: var(--color-primary);
+  border-color: var(--color-primary);
 }
 
 .btn-secondary:hover {
-  background-color: #8b4513;
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-bg-white);
   transform: translateY(-2px);
 }
 
 .btn-outline {
   background-color: transparent;
-  color: white;
-  border-color: white;
+  color: var(--color-bg-white);
+  border-color: var(--color-bg-white);
 }
 
 .btn-outline:hover {
-  background-color: white;
-  color: #8b4513;
+  background-color: var(--color-bg-white);
+  color: var(--color-primary);
 }
 
 /* Translucent button variant for image backgrounds */
 .btn-translucent,
 .btn-secondary.btn-translucent {
-  background: rgb(0 0 0 / 28%) !important;
-  color: #ffffff !important;
+  background: var(--overlay-lighter) !important;
+  color: var(--color-bg-white) !important;
   border-color: rgb(255 255 255 / 90%) !important;
   text-shadow: 0 1px 3px rgb(0 0 0 / 50%);
 }
@@ -223,22 +322,22 @@ p {
 .btn-translucent:hover,
 .btn-secondary.btn-translucent:hover {
   background: rgb(0 0 0 / 42%) !important;
-  color: #ffffff !important;
-  border-color: #ffffff !important;
+  color: var(--color-bg-white) !important;
+  border-color: var(--color-bg-white) !important;
   text-shadow: 0 1px 4px rgb(0 0 0 / 60%);
 }
 
 /* Better visibility for Quality section button */
 .quality-section .btn-translucent,
 .quality-section .btn-secondary.btn-translucent {
-  background: rgb(0 0 0 / 60%) !important;
-  border-color: rgb(255 255 255 / 100%) !important;
+  background: var(--overlay-medium) !important;
+  border-color: var(--color-bg-white) !important;
   border-width: 2px !important;
 }
 
 .quality-section .btn-translucent:hover,
 .quality-section .btn-secondary.btn-translucent:hover {
-  background: rgb(0 0 0 / 75%) !important;
+  background: var(--overlay-dark) !important;
 }
 
 /* Navigation */
@@ -248,7 +347,7 @@ p {
   width: 100%;
 
   /* pure white header background */
-  background-color: #ffffff;
+  background-color: var(--color-bg-white);
   backdrop-filter: blur(10px);
   z-index: 1000;
   border-bottom: 1px solid rgb(0 0 0 / 10%);
@@ -282,7 +381,7 @@ p {
 
 .logo {
   font-size: 1.9rem;
-  color: #8b4513;
+  color: var(--color-primary);
   text-decoration: none;
 }
 
@@ -302,15 +401,15 @@ p {
 }
 
 .nav-link {
-  color: #333333;
+  color: var(--color-text-secondary);
   text-decoration: none;
-  transition: color 0.3s ease;
+  transition: color var(--transition-normal);
   position: relative;
   font-size: 1.05rem; /* slight increase for balance */
 }
 
 .nav-link:hover {
-  color: #8b4513;
+  color: var(--color-primary);
 }
 
 .nav-link::after {
@@ -320,8 +419,8 @@ p {
   left: 0;
   width: 0;
   height: 2px;
-  background-color: #8b4513;
-  transition: width 0.3s ease;
+  background-color: var(--color-primary);
+  transition: width var(--transition-normal);
 }
 
 .nav-link:hover::after {
@@ -1564,7 +1663,15 @@ p {
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+  box-shadow: var(--shadow-sm);
+}
+
+.contact-icon-phone {
+  background: var(--color-phone);
+}
+
+.contact-icon-email {
+  background: var(--color-email);
 }
 
 .contact-icon {

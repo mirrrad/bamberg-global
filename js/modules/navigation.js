@@ -1,0 +1,190 @@
+/**
+ * Navigation module
+ * Handles mobile menu toggle, smooth scrolling, and scroll spy
+ * Following Facebook/Google standards for component organization
+ */
+
+import { CONFIG } from '../core/constants.js';
+import { $, $$, scrollToElement, throttle, supportsIntersectionObserver } from '../core/utils.js';
+
+class Navigation {
+  constructor() {
+    this.navbar = $(CONFIG.SELECTORS.NAVBAR);
+    this.navToggle = $(CONFIG.SELECTORS.NAV_TOGGLE);
+    this.navMenu = $(CONFIG.SELECTORS.NAV_MENU);
+    this.navLinks = $$(CONFIG.SELECTORS.NAV_LINKS);
+    this.heroSection = $(CONFIG.SELECTORS.HERO_SECTION);
+    this.anchorLinks = $$(CONFIG.SELECTORS.ANCHOR_LINKS);
+    this.sections = $$(CONFIG.SELECTORS.SECTIONS);
+
+    this.isMenuOpen = false;
+    this.init();
+  }
+
+  /**
+   * Initialize navigation functionality
+   */
+  init() {
+    if (!this.navToggle || !this.navMenu) return;
+
+    this.initMobileMenu();
+    this.initSmoothScrolling();
+    this.initScrollSpy();
+    this.initNavbarVisibility();
+  }
+
+  /**
+   * Initialize mobile menu toggle
+   */
+  initMobileMenu() {
+    this.navToggle.addEventListener('click', () => {
+      this.toggleMobileMenu();
+    });
+
+    // Close mobile menu when clicking on a link
+    this.navLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        this.closeMobileMenu();
+      });
+    });
+  }
+
+  /**
+   * Toggle mobile menu
+   */
+  toggleMobileMenu() {
+    this.isMenuOpen = !this.isMenuOpen;
+    this.navMenu.classList.toggle('active');
+    this.navToggle.classList.toggle('active');
+    this.navToggle.setAttribute('aria-expanded', this.isMenuOpen ? 'true' : 'false');
+    this.navToggle.setAttribute(
+      'aria-label',
+      this.isMenuOpen ? CONFIG.ARIA.NAV_TOGGLE_EXPANDED : CONFIG.ARIA.NAV_TOGGLE_COLLAPSED
+    );
+  }
+
+  /**
+   * Close mobile menu
+   */
+  closeMobileMenu() {
+    if (!this.isMenuOpen) return;
+
+    this.isMenuOpen = false;
+    this.navMenu.classList.remove('active');
+    this.navToggle.classList.remove('active');
+    this.navToggle.setAttribute('aria-expanded', 'false');
+    this.navToggle.setAttribute('aria-label', CONFIG.ARIA.NAV_TOGGLE_COLLAPSED);
+  }
+
+  /**
+   * Initialize smooth scrolling for anchor links
+   */
+  initSmoothScrolling() {
+    this.anchorLinks.forEach((link) => {
+      link.addEventListener('click', (e) => {
+        const href = link.getAttribute('href');
+        if (!href || href === '#') return;
+
+        const targetElement = $(href);
+        if (!targetElement) return;
+
+        e.preventDefault();
+        this.handleAnchorClick(targetElement);
+      });
+    });
+  }
+
+  /**
+   * Handle anchor link click
+   * @param {Element} targetElement - Target section element
+   */
+  handleAnchorClick(targetElement) {
+    // Update navbar visibility based on target section
+    if (targetElement.id === 'home' && this.navbar) {
+      this.navbar.classList.remove('hidden');
+      this.navbar.classList.remove('compact');
+    } else if (this.navbar) {
+      this.navbar.classList.add('hidden');
+    }
+
+    // Use requestAnimationFrame to ensure DOM updates before calculating scroll
+    requestAnimationFrame(() => {
+      const navHeight =
+        this.navbar && !this.navbar.classList.contains('hidden') ? this.navbar.offsetHeight : 0;
+
+      scrollToElement(targetElement, navHeight);
+    });
+  }
+
+  /**
+   * Initialize scroll spy for navigation
+   */
+  initScrollSpy() {
+    const updateActiveNavLink = throttle(() => {
+      let current = '';
+
+      this.sections.forEach((section) => {
+        const sectionTop = section.offsetTop - 100;
+        const sectionHeight = section.offsetHeight;
+        const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+
+        if (scrollY >= sectionTop && scrollY < sectionTop + sectionHeight) {
+          current = section.getAttribute('id');
+        }
+      });
+
+      this.navLinks.forEach((link) => {
+        link.classList.remove('active');
+        if (link.getAttribute('href') === `#${current}`) {
+          link.classList.add('active');
+        }
+      });
+    }, 100);
+
+    window.addEventListener('scroll', updateActiveNavLink, { passive: true });
+    updateActiveNavLink(); // Initial call
+  }
+
+  /**
+   * Initialize navbar visibility based on scroll position
+   */
+  initNavbarVisibility() {
+    if (!this.navbar || !this.heroSection) return;
+
+    if (supportsIntersectionObserver()) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              this.navbar.classList.remove('hidden');
+              this.navbar.classList.remove('compact');
+            } else {
+              this.navbar.classList.add('hidden');
+            }
+          });
+        },
+        { threshold: 0.05 }
+      );
+      io.observe(this.heroSection);
+    } else {
+      // Fallback for older browsers
+      const updateNavbarVisibility = throttle(() => {
+        const threshold = this.heroSection.offsetTop + this.heroSection.offsetHeight - 10;
+        const pastHero = window.pageYOffset > threshold;
+
+        if (pastHero) {
+          this.navbar.classList.add('hidden');
+        } else {
+          this.navbar.classList.remove('hidden');
+          this.navbar.classList.remove('compact');
+        }
+      }, 100);
+
+      window.addEventListener('scroll', updateNavbarVisibility, { passive: true });
+      window.addEventListener('resize', updateNavbarVisibility);
+      updateNavbarVisibility();
+    }
+  }
+}
+
+export default Navigation;

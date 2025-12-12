@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nagaland Popup Mockup</title>
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        background: #000;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      .mockup-container {
+        width: 90vw;
+        max-width: 1100px;
+        height: 80vh;
+        max-height: 780px;
+        position: relative;
+      }
+
+      /* Simulate the modal */
+      .img-modal-content {
+        width: 100%;
+        height: 100%;
+        border-radius: 12px;
+        display: flex;
+        align-items: flex-end;
+        justify-content: center;
+        position: relative;
+        background-image: url('naga.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        box-shadow: 0 30px 80px rgb(0 0 0 / 60%);
+      }
+
+      .img-modal-info {
+        width: 100%;
+        max-width: 980px;
+        margin: 0 20px 32px;
+        background: linear-gradient(to top, rgb(0 0 0 / 75%), rgb(0 0 0 / 45%));
+        color: #ffffff;
+        padding: 32px 36px;
+        border-radius: 10px;
+        max-height: 60%;
+        overflow-y: auto;
+      }
+
+      .img-modal-info h3 {
+        margin: 0 0 16px;
+        font-size: 2rem;
+        color: #ffffff;
+        font-family: 'DM Serif Display', Georgia, serif;
+      }
+
+      .img-modal-info p {
+        margin: 0 0 16px;
+        color: rgb(255 255 255 / 95%);
+        line-height: 1.7;
+        font-size: 1.05rem;
+        font-family: Manrope, system-ui, sans-serif;
+      }
+
+      .img-modal-info p:last-child {
+        margin-bottom: 0;
+      }
+
+      /* Scrollbar styling */
+      .img-modal-info::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .img-modal-info::-webkit-scrollbar-track {
+        background: rgb(0 0 0 / 20%);
+        border-radius: 4px;
+      }
+
+      .img-modal-info::-webkit-scrollbar-thumb {
+        background: rgb(255 255 255 / 30%);
+        border-radius: 4px;
+      }
+
+      .img-modal-info::-webkit-scrollbar-thumb:hover {
+        background: rgb(255 255 255 / 40%);
+      }
+
+      @media (max-width: 900px) {
+        .mockup-container {
+          width: 94vw;
+          height: 70vh;
+        }
+
+        .img-modal-info {
+          margin: 0 12px 18px;
+          padding: 20px 24px;
+          max-height: 55%;
+        }
+
+        .img-modal-info h3 {
+          font-size: 1.5rem;
+          margin-bottom: 12px;
+        }
+
+        .img-modal-info p {
+          font-size: 0.95rem;
+          line-height: 1.6;
+          margin-bottom: 12px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="mockup-container">
+      <div class="img-modal-content">
+        <div class="img-modal-info">
+          <h3>Naga Arabica</h3>
+          <p>
+            Our coffee comes from Nagaland, a small state in the northeastern region of India,
+            bordering Myanmar. Coffee was introduced here by the Coffee Board of India in the 1980s.
+            However, commercial cultivation only took off around 2014. Today, Nagaland has around
+            250 farms, over 9,000 small-scale farmers including many women, engaged in coffee
+            farming.
+          </p>
+          <p>
+            In Nagaland, coffee is grown under the natural shade of forest trees at altitudes
+            ranging from 1,300 to 1,800 metres. The region's crisp air, rich soil, and balanced
+            sunlight create ideal conditions for producing high-altitude specialty organic coffee.
+            The terrain plays an important role in shaping the coffee's acidity. The crop is mostly
+            interplanted with ginger, pineapple, and black cardamom. Depending on the area, the
+            coffee shows citrus and fruity notes with hints of ginger, fruity honeycomb sweetness,
+            and chocolate-nutty flavours.
+          </p>
+          <p>
+            The current sample comes from the serene hills of Pangti Village in the Wokha district,
+            considered one of the most pristine and ecologically rich areas in the region. Pangti
+            and the surrounding hamlets lie close to the Doyang River, which is globally known as a
+            major roosting ground for the Amur Falcon, the world's longest migratory bird. Every
+            year, millions of Amur Falcons stop here during their transcontinental journey. This
+            harmony between land, wildlife, and people is reflected in the coffee we produce—a true
+            expression of the land and its people.
+          </p>
+          <p>
+            Our coffees are 100% organically grown, nurtured without the use of synthetic
+            fertilizers or pesticides. The region's fertile black soil, ranging from muddy to sandy
+            textures, and its mild, temperate climate—with summer temperatures from the low 20s °C
+            to the mid-30s °C and winter temperatures dropping below 15 °C—create ideal conditions
+            for cultivating rich, aromatic Arabica cherries. The farms are partly shaded by native
+            trees, allowing the cherries to mature slowly and develop deep, complex flavours.
+          </p>
+          <p>
+            Each batch of our coffee carries with it the story of Pangti's rich ecology, its
+            resilient people, and the untouched beauty of the Naga hills. From our highland farms to
+            your cup, we invite you to experience coffee that is authentic, sustainable, and true to
+            its origin.
+          </p>
+          <p>
+            Today, Nagaland coffee is increasingly known and appreciated by coffee connoisseurs in
+            India and internationally.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

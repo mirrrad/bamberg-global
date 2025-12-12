@@ -33,9 +33,14 @@
     />
     <meta name="twitter:image" content="/og-image.jpg" />
 
-    <!-- Fonts -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
+    <link rel="dns-prefetch" href="https://unpkg.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fonts -->
     <link
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap"
       rel="stylesheet"
@@ -52,6 +57,9 @@
     />
   </head>
   <body>
+    <!-- Skip to main content link for accessibility -->
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
     <!-- Navigation -->
     <nav class="navbar">
       <div class="nav-container">
@@ -64,6 +72,7 @@
               width="320"
               height="88"
               loading="eager"
+              fetchpriority="high"
             />
           </a>
         </div>
@@ -156,7 +165,7 @@
     </button>
 
     <!-- Hero Section -->
-    <main>
+    <main id="main-content">
       <section id="home" class="hero">
         <div class="hero-background">
           <div class="hero-overlay"></div>
@@ -493,7 +502,7 @@
               <div class="contact-info">
                 <ul class="contact-list">
                   <li class="contact-item-with-icon">
-                    <div class="contact-icon-wrapper" style="background: #4a90e2">
+                    <div class="contact-icon-wrapper contact-icon-phone">
                       <svg
                         class="contact-icon"
                         aria-hidden="true"
@@ -512,7 +521,7 @@
                     </div>
                   </li>
                   <li class="contact-item-with-icon">
-                    <div class="contact-icon-wrapper" style="background: #d4a574">
+                    <div class="contact-icon-wrapper contact-icon-email">
                       <svg
                         class="contact-icon"
                         aria-hidden="true"
@@ -643,45 +652,79 @@
       </div>
     </footer>
 
+    <!-- Structured Data (JSON-LD) for SEO -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": "Bamberg Global Private Limited",
+        "url": "https://www.bambergglobal.com",
+        "logo": "https://www.bambergglobal.com/bamberg%20logo%20vector.png",
+        "description": "Clean-label organic food and Indian coffee exports. India-rooted, globally minded.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Thuravoor",
+          "addressRegion": "Alappuzha",
+          "addressCountry": "IN"
+        },
+        "contactPoint": {
+          "@type": "ContactPoint",
+          "telephone": "+91-88484-21012",
+          "contactType": "Customer Service",
+          "email": "contact@bambergglobal.com"
+        },
+        "sameAs": [
+          "https://www.linkedin.com/company/bamberg-global",
+          "https://www.instagram.com/bambergglobal"
+        ],
+        "foundingDate": "2025",
+        "legalName": "Bamberg Global Private Limited",
+        "taxID": "GSTIN: 32AAOCB0337L1ZP",
+        "identifier": {
+          "@type": "PropertyValue",
+          "name": "CIN",
+          "value": "U10790KL2025PTC097843"
+        }
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "LocalBusiness",
+        "name": "Bamberg Global",
+        "image": "https://www.bambergglobal.com/bamberg%20logo%20vector.png",
+        "description": "Indian Organic Food Brands & Exports - Clean-label organic food and coffee",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Thuravoor",
+          "addressRegion": "Alappuzha",
+          "addressCountry": "IN"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": "9.757629019099083",
+          "longitude": "76.31779143641334"
+        },
+        "url": "https://www.bambergglobal.com",
+        "telephone": "+91-88484-21012",
+        "priceRange": "$$",
+        "servesCuisine": "Organic Food & Coffee"
+      }
+    </script>
+
     <!-- Scripts -->
-    <script src="data.js"></script>
-    <!-- Leaflet JS for map -->
+    <!-- Leaflet JS for map (load before modules) -->
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
+      defer
     ></script>
-    <script src="script.js"></script>
-    <script>
-      // Initialize map after DOM is loaded
-      document.addEventListener('DOMContentLoaded', function () {
-        const mapElement = document.getElementById('map');
-        if (mapElement) {
-          // Initialize map centered on Thuravoor, Alappuzha
-          const map = L.map('map').setView([9.757629019099083, 76.31779143641334], 15);
-
-          // Add CartoDB Positron tiles (clean, minimal style - only main roads and place names)
-          L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            attribution:
-              '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd',
-            maxZoom: 19,
-          }).addTo(map);
-
-          // Add custom marker with brown color to match site theme
-          const brownIcon = L.divIcon({
-            className: 'custom-marker',
-            html: '<div style="background-color: #8B4513; width: 20px; height: 20px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
-            iconSize: [20, 20],
-            iconAnchor: [10, 10],
-          });
-
-          L.marker([9.757629019099083, 76.31779143641334], { icon: brownIcon })
-            .addTo(map)
-            .bindPopup('Bamberg Global<br>Thuravoor, Alappuzha, Kerala')
-            .openPopup();
-        }
-      });
+    <!-- Main application module -->
+    <script type="module" src="js/main.js"></script>
+    <!-- Fallback for browsers that don't support ES6 modules -->
+    <script nomodule>
+      console.warn('Your browser does not support ES6 modules. Please use a modern browser.');
     </script>
   </body>
 </html>
