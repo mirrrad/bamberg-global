@@ -5,7 +5,7 @@
  */
 
 import { CONFIG } from '../core/constants.js';
-import { $, $$, getDataAttribute, getGrowerConfig, openInNewTab } from '../core/utils.js';
+import { $, $$, getDataAttribute, getGrowerConfig } from '../core/utils.js';
 
 class Modal {
   constructor() {
@@ -102,7 +102,7 @@ class Modal {
       let touchStartTime = 0;
       newThumb.addEventListener(
         'touchstart',
-        (e) => {
+        (_e) => {
           touchStartTime = Date.now();
         },
         { passive: true }

@@ -117,8 +117,6 @@ export function initMap() {
       // Store references for debugging
       window.bambergMap = map;
       window.bambergMapMarker = marker;
-
-      console.log('OpenStreetMap initialized successfully');
     } catch (error) {
       console.error('Error initializing map:', error);
       mapElement.innerHTML =
