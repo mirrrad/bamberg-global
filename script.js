@@ -160,7 +160,7 @@ document.addEventListener('DOMContentLoaded', function () {
     // set hidden img src for accessibility
     if (modalImg) modalImg.src = src || '';
     if (modalTitle) modalTitle.textContent = title || '';
-    if (modalDesc) modalDesc.textContent = desc || '';
+    if (modalDesc) modalDesc.innerHTML = desc || '';
     modal.removeAttribute('hidden');
     // add class to animate
     modal.classList.add('open');
@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', function () {
       document.body.style.overflow = '';
       if (modalImg) modalImg.src = '';
       if (modalTitle) modalTitle.textContent = '';
-      if (modalDesc) modalDesc.textContent = '';
+      if (modalDesc) modalDesc.innerHTML = '';
       if (modalContent) modalContent.style.backgroundImage = '';
       currentOpenSrc = null;
     }, 240);

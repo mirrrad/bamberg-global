@@ -817,10 +817,49 @@ p {
 }
 
 .img-modal-info p {
-  margin: 0;
+  margin: 0 0 16px;
   color: rgb(255 255 255 / 95%);
-  line-height: 1.6;
+  line-height: 1.7;
   font-size: 1.05rem;
+}
+
+.img-modal-info p:last-child {
+  margin-bottom: 0;
+}
+
+.img-modal-info #img-modal-desc {
+  max-height: 60vh;
+  overflow-y: auto;
+}
+
+.img-modal-info #img-modal-desc p {
+  margin: 0 0 16px;
+  color: rgb(255 255 255 / 95%);
+  line-height: 1.7;
+  font-size: 1.05rem;
+}
+
+.img-modal-info #img-modal-desc p:last-child {
+  margin-bottom: 0;
+}
+
+/* Scrollbar styling for modal description */
+.img-modal-info #img-modal-desc::-webkit-scrollbar {
+  width: 8px;
+}
+
+.img-modal-info #img-modal-desc::-webkit-scrollbar-track {
+  background: rgb(0 0 0 / 20%);
+  border-radius: 4px;
+}
+
+.img-modal-info #img-modal-desc::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 30%);
+  border-radius: 4px;
+}
+
+.img-modal-info #img-modal-desc::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 40%);
 }
 
 @media (max-width: 900px) {
@@ -837,6 +876,16 @@ p {
 
   .img-modal-info h3 {
     font-size: 1.25rem;
+  }
+
+  .img-modal-info #img-modal-desc {
+    max-height: 50vh;
+  }
+
+  .img-modal-info #img-modal-desc p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
   }
 }
 
@@ -907,6 +956,16 @@ p {
 
   .img-modal-info h3 {
     font-size: 1.25rem;
+  }
+
+  .img-modal-info #img-modal-desc {
+    max-height: 50vh;
+  }
+
+  .img-modal-info #img-modal-desc p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin-bottom: 12px;
   }
 }
 
