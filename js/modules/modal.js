@@ -5,7 +5,7 @@
  */
 
 import { CONFIG } from '../core/constants.js';
-import { $, getDataAttribute, getGrowerConfig, openInNewTab } from '../core/utils.js';
+import { $, $$, getDataAttribute, getGrowerConfig, openInNewTab } from '../core/utils.js';
 
 class Modal {
   constructor() {
@@ -15,7 +15,7 @@ class Modal {
     this.modalTitle = $(CONFIG.SELECTORS.IMG_MODAL_TITLE);
     this.modalDesc = $(CONFIG.SELECTORS.IMG_MODAL_DESC);
     this.modalClose = $(CONFIG.SELECTORS.IMG_MODAL_CLOSE);
-    this.growerThumbs = $(CONFIG.SELECTORS.GROWER_THUMBS);
+    this.growerThumbs = $$(CONFIG.SELECTORS.GROWER_THUMBS);
 
     this.currentOpenSrc = null;
     this.init();

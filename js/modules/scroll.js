@@ -64,9 +64,9 @@ class ScrollManager {
   initFloatingPhone() {
     if (!this.floatingPhone) return;
 
-    this.floatingPhone.addEventListener('click', (e) => {
-      e.preventDefault();
+    const handlePhoneClick = (e) => {
       e.stopPropagation();
+      e.stopImmediatePropagation();
 
       if (!this.isPhoneExpanded) {
         // First click: expand to show phone number
@@ -77,7 +77,10 @@ class ScrollManager {
         // Second click: initiate call
         window.location.href = `tel:${CONFIG.CONTACT.PHONE}`;
       }
-    });
+    };
+
+    this.floatingPhone.addEventListener('click', handlePhoneClick);
+    this.floatingPhone.addEventListener('touchend', handlePhoneClick, { passive: false });
 
     // Collapse when clicking outside or after a delay
     document.addEventListener('click', (e) => {
