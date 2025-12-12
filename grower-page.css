@@ -113,7 +113,10 @@ body {
 
 @media (max-width: 768px) {
   .grower-content {
-    padding: var(--spacing-xxl) var(--spacing-md) var(--spacing-xl);
+    padding-top: max(2rem, calc(1.5rem + env(safe-area-inset-top)));
+    padding-left: max(1.5rem, calc(1.5rem + env(safe-area-inset-left)));
+    padding-right: max(1.5rem, calc(1.5rem + env(safe-area-inset-right)));
+    padding-bottom: var(--spacing-xl);
   }
 
   .grower-header {
@@ -133,6 +136,7 @@ body {
   .back-button {
     padding: 0.65rem 1.25rem;
     font-size: var(--font-size-body-sm);
+    margin-left: 0;
   }
 
   /* Disable fixed background on mobile for better performance */
@@ -143,10 +147,17 @@ body {
 
 @media (max-width: 480px) {
   .grower-content {
-    padding: var(--spacing-xl) var(--spacing-sm) var(--spacing-lg);
+    padding-top: max(1.5rem, calc(1rem + env(safe-area-inset-top)));
+    padding-left: max(1.25rem, calc(1rem + env(safe-area-inset-left)));
+    padding-right: max(1.25rem, calc(1rem + env(safe-area-inset-right)));
+    padding-bottom: var(--spacing-lg);
   }
 
   .grower-text {
     padding: var(--spacing-md) 1.25rem;
+  }
+
+  .back-button {
+    margin-left: 0;
   }
 }
