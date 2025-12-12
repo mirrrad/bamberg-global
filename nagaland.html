@@ -43,30 +43,37 @@
         margin: 0;
         padding: 0;
         overflow-x: hidden;
+        background-color: var(--color-bg-light);
       }
 
-      .grower-page {
+      .hero-wrapper {
         position: relative;
-        min-height: 100vh;
         background-image: url('naga.jpg');
         background-size: cover;
         background-position: center;
-        background-attachment: fixed;
         background-repeat: no-repeat;
+        min-height: 80vh;
       }
 
-      .grower-overlay {
+      .hero-overlay {
         position: absolute;
         inset: 0;
         background: var(--grower-overlay);
       }
 
-      .grower-content {
+      .hero-content {
         position: relative;
         z-index: 2;
         max-width: 1100px;
         margin: 0 auto;
-        padding: var(--spacing-section) var(--spacing-lg) var(--spacing-xxl);
+        padding: var(--spacing-section) var(--spacing-lg);
+      }
+
+      .content-section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
+        background-color: var(--color-bg-white);
       }
 
       .back-button {
@@ -74,9 +81,9 @@
         align-items: center;
         gap: var(--spacing-xs);
         padding: 0.75rem var(--spacing-md);
-        background: rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
-        border: 2px solid rgba(255, 255, 255, 0.3);
+        border: 2px solid rgba(255, 255, 255, 0.4);
         border-radius: var(--radius-pill);
         color: var(--color-bg-white);
         text-decoration: none;
@@ -103,13 +110,12 @@
       }
 
       .hero-section {
-        background: linear-gradient(to bottom, rgba(0, 0, 0, 0.64%), rgba(0, 0, 0, 0.28%));
-        backdrop-filter: blur(12px);
+        background: rgba(0, 0, 0, 0.4);
+        backdrop-filter: blur(6px);
         border-radius: var(--radius-lg);
         padding: var(--spacing-xl);
-        margin-bottom: var(--spacing-lg);
         box-shadow: var(--shadow-lg);
-        border: 1px solid rgba(255, 255, 255, 0.16%);
+        border: 1px solid rgba(255, 255, 255, 0.25);
       }
 
       .hero-section h1 {
@@ -117,56 +123,22 @@
         font-size: var(--font-size-h1);
         color: var(--color-bg-white);
         margin: 0 0 var(--spacing-md);
-        text-shadow: 0 2px 8px rgb(0 0 0 / 50%);
+        text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
         line-height: 1.05;
         letter-spacing: -0.02em;
       }
 
-      .hero-section .subtitle {
-        color: rgba(255, 255, 255, 0.95%);
-        font-size: var(--font-size-body-lg);
-        line-height: 1.6;
-        margin-bottom: var(--spacing-lg);
-        font-weight: 300;
-      }
-
-      .info-grid {
-        display: grid;
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: var(--spacing-lg);
-        margin-top: var(--spacing-lg);
-      }
-
-      @media (max-width: 900px) {
-        .info-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
-      .info-card {
-        background: rgba(0, 0, 0, 0.22%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: var(--radius-md);
-        padding: var(--spacing-md);
-      }
-
-      .info-card h2 {
-        font-family: var(--font-serif);
-        font-size: var(--font-size-h3);
-        color: var(--color-bg-white);
-        margin: 0 0 var(--spacing-sm);
-        text-shadow: 0 1px 3px rgb(0 0 0 / 30%);
-      }
-
-      .info-card p {
-        color: rgba(255, 255, 255, 0.92%);
+      .hero-section p {
+        color: rgba(255, 255, 255, 0.95);
         font-size: var(--font-size-body);
-        line-height: 1.6;
+        line-height: 1.7;
         margin-bottom: var(--spacing-md);
+        text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+        max-width: 800px;
       }
 
-      .info-card p:last-child {
-        margin-bottom: 0;
+      .hero-section p:last-of-type {
+        margin-bottom: var(--spacing-lg);
       }
 
       .chips {
@@ -177,41 +149,58 @@
       }
 
       .chip {
-        background: rgba(255, 255, 255, 0.1);
-        border: 1px solid rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.2);
+        border: 1px solid rgba(255, 255, 255, 0.3);
         padding: 0.5rem 0.75rem;
         border-radius: var(--radius-pill);
         font-size: var(--font-size-body-sm);
-        color: rgba(255, 255, 255, 0.95%);
+        color: var(--color-bg-white);
         font-family: var(--font-accent);
+        text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
       }
 
       .chip strong {
         color: var(--color-bg-white);
-        font-weight: 600;
+        font-weight: 700;
       }
 
-      .kpi-grid {
+      .cupping-title {
+        font-family: var(--font-serif);
+        font-size: var(--font-size-h2);
+        color: var(--color-text-primary);
+        margin: 0 0 var(--spacing-lg);
+        text-align: center;
+      }
+
+      .summary-section {
+        background: var(--color-bg-light);
+        border-radius: var(--radius-md);
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .summary-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
-        gap: var(--spacing-sm);
+        gap: var(--spacing-md);
       }
 
       @media (max-width: 600px) {
-        .kpi-grid {
+        .summary-grid {
           grid-template-columns: 1fr;
         }
       }
 
-      .kpi-card {
-        background: rgba(0, 0, 0, 0.22%);
-        border: 1px solid rgba(255, 255, 255, 0.1);
-        border-radius: var(--radius-md);
+      .summary-card {
+        background: var(--color-bg-white);
+        border: 1px solid var(--color-border-light);
+        border-radius: var(--radius-sm);
         padding: var(--spacing-md);
+        text-align: center;
       }
 
-      .kpi-label {
-        color: rgba(255, 255, 255, 0.7);
+      .summary-label {
+        color: var(--color-text-muted);
         font-size: var(--font-size-eyebrow);
         text-transform: uppercase;
         letter-spacing: 0.1em;
@@ -219,19 +208,20 @@
         font-family: var(--font-accent);
       }
 
-      .kpi-value {
+      .summary-value {
         font-size: var(--font-size-body-lg);
-        color: var(--color-bg-white);
+        color: var(--color-text-primary);
         margin-bottom: var(--spacing-xs);
-      }
-
-      .kpi-value b {
-        color: var(--color-primary-light);
         font-weight: 600;
       }
 
-      .kpi-note {
-        color: rgba(255, 255, 255, 0.7);
+      .summary-value b {
+        color: var(--color-primary);
+        font-weight: 600;
+      }
+
+      .summary-note {
+        color: var(--color-text-muted);
         font-size: var(--font-size-body-sm);
       }
 
@@ -239,16 +229,15 @@
         display: flex;
         align-items: baseline;
         justify-content: space-between;
-        margin: var(--spacing-xl) 0 var(--spacing-md);
+        margin: 0 0 var(--spacing-lg);
         gap: var(--spacing-md);
       }
 
       .section-title h2 {
         font-family: var(--font-serif);
         font-size: var(--font-size-h2);
-        color: var(--color-bg-white);
+        color: var(--color-text-primary);
         margin: 0;
-        text-shadow: 0 2px 4px rgb(0 0 0 / 30%);
       }
 
       @media (max-width: 600px) {
@@ -271,11 +260,17 @@
       }
 
       .lot-card {
-        background: linear-gradient(to bottom, rgba(255, 255, 255, 0.05), rgba(0, 0, 0, 0.22%));
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        background: var(--color-bg-white);
+        border: 1px solid var(--color-border-light);
         border-radius: var(--radius-md);
         padding: var(--spacing-md);
         box-shadow: var(--shadow-sm);
+        transition: all var(--transition-normal);
+      }
+
+      .lot-card:hover {
+        box-shadow: var(--shadow-md);
+        transform: translateY(-2px);
       }
 
       .lot-header {
@@ -286,18 +281,43 @@
         margin-bottom: var(--spacing-sm);
       }
 
+      .score-wrapper {
+        display: flex;
+        align-items: center;
+        gap: var(--spacing-xs);
+      }
+
+      .pdf-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 20px;
+        height: 20px;
+        color: var(--color-text-muted);
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .pdf-link:hover {
+        color: var(--color-primary);
+      }
+
+      .pdf-link svg {
+        width: 100%;
+        height: 100%;
+      }
+
       .lot-card h3 {
         font-family: var(--font-serif);
         font-size: var(--font-size-h4);
-        color: var(--color-bg-white);
+        color: var(--color-text-primary);
         margin: 0;
-        text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
       }
 
       .score-badge {
-        background: rgba(139, 69, 19, 0.3);
-        border: 1px solid rgba(139, 69, 19, 0.5);
-        color: #f5e6d3;
+        background: var(--color-primary);
+        border: 1px solid var(--color-primary);
+        color: var(--color-bg-white);
         padding: 0.25rem 0.75rem;
         border-radius: var(--radius-pill);
         font-size: var(--font-size-body-sm);
@@ -308,11 +328,11 @@
 
       .score-bar {
         height: 8px;
-        background: rgba(255, 255, 255, 0.1);
+        background: var(--color-bg-light);
         border-radius: var(--radius-pill);
         overflow: hidden;
         margin: var(--spacing-sm) 0;
-        border: 1px solid rgba(255, 255, 255, 0.1);
+        border: 1px solid var(--color-border-light);
       }
 
       .score-bar-fill {
@@ -323,7 +343,7 @@
       }
 
       .lot-card p {
-        color: rgba(255, 255, 255, 0.9);
+        color: var(--color-text-secondary);
         font-size: var(--font-size-body);
         line-height: 1.6;
         margin-bottom: var(--spacing-sm);
@@ -332,7 +352,7 @@
       .lot-card ul {
         margin: var(--spacing-sm) 0 0;
         padding-left: var(--spacing-md);
-        color: rgba(255, 255, 255, 0.9);
+        color: var(--color-text-secondary);
         font-size: var(--font-size-body-sm);
         line-height: 1.7;
       }
@@ -342,40 +362,43 @@
       }
 
       .lot-card li b {
-        color: var(--color-bg-white);
+        color: var(--color-text-primary);
         font-weight: 600;
       }
 
       .cta-section {
         margin-top: var(--spacing-xl);
-        background: linear-gradient(to bottom, rgba(139, 69, 19, 0.2), rgba(0, 0, 0, 0.3));
-        border: 1px solid rgba(139, 69, 19, 0.4);
+        background: var(--color-bg-light);
+        border: 1px solid var(--color-border-light);
         border-radius: var(--radius-lg);
-        padding: var(--spacing-lg);
+        padding: var(--spacing-xl);
         display: flex;
         align-items: center;
-        justify-content: space-between;
+        justify-content: center;
         gap: var(--spacing-lg);
-        backdrop-filter: blur(10px);
+        flex-wrap: wrap;
       }
 
       @media (max-width: 760px) {
         .cta-section {
           flex-direction: column;
-          align-items: flex-start;
+          text-align: center;
         }
+      }
+
+      .cta-content {
+        text-align: center;
       }
 
       .cta-content h3 {
         font-family: var(--font-serif);
         font-size: var(--font-size-h3);
-        color: var(--color-bg-white);
-        margin: 0 0 var(--spacing-xs);
-        text-shadow: 0 1px 3px rgb(0 0 0 / 30%);
+        color: var(--color-text-primary);
+        margin: 0;
       }
 
       .cta-content p {
-        color: rgba(255, 255, 255, 0.9);
+        color: var(--color-text-secondary);
         font-size: var(--font-size-body);
         margin: 0;
       }
@@ -392,9 +415,9 @@
         justify-content: center;
         padding: 0.75rem var(--spacing-md);
         border-radius: var(--radius-pill);
-        border: 2px solid rgba(255, 255, 255, 0.3);
-        background: rgba(255, 255, 255, 0.1);
-        color: var(--color-bg-white);
+        border: 2px solid var(--color-primary);
+        background: transparent;
+        color: var(--color-primary);
         text-decoration: none;
         font-family: var(--font-accent);
         font-weight: 600;
@@ -403,47 +426,52 @@
       }
 
       .btn:hover {
-        background: rgba(255, 255, 255, 0.2);
-        border-color: rgba(255, 255, 255, 0.5);
+        background: var(--color-primary);
+        color: var(--color-bg-white);
         transform: translateY(-2px);
       }
 
       .btn-primary {
         border-color: var(--color-primary);
-        background: rgba(139, 69, 19, 0.3);
+        background: var(--color-primary);
+        color: var(--color-bg-white);
       }
 
       .btn-primary:hover {
-        background: rgba(139, 69, 19, 0.4);
+        background: var(--color-primary-hover);
         border-color: var(--color-primary-hover);
       }
 
       footer {
         margin-top: var(--spacing-xl);
-        color: rgba(255, 255, 255, 0.7);
+        color: var(--color-text-muted);
         font-size: var(--font-size-body-sm);
         text-align: center;
       }
 
       @media (max-width: 768px) {
-        .grower-content {
+        .hero-content {
           padding: var(--spacing-lg) var(--spacing-md);
         }
 
-        .grower-page {
+        .hero-wrapper {
           background-attachment: scroll;
         }
 
         .hero-section {
           padding: var(--spacing-md);
         }
+
+        .content-section {
+          padding: var(--spacing-lg) var(--spacing-md);
+        }
       }
     </style>
   </head>
   <body>
-    <div class="grower-page">
-      <div class="grower-overlay"></div>
-      <div class="grower-content">
+    <div class="hero-wrapper">
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
         <button type="button" class="back-button" id="back-to-growers">
           <svg
             aria-hidden="true"
@@ -460,137 +488,193 @@
         </button>
 
         <section class="hero-section" aria-labelledby="title">
-          <h1 id="title">Naga Arabica</h1>
-          <p class="subtitle">
+          <h1 id="title">Naga Hills Arabica</h1>
+          <p>
             From Pangti village (Wokha district), Nagaland — high-altitude Arabica grown under
             forest shade, organically cultivated by a network of smallholder farmers (many
-            women-led).
+            women-led). Located near the Doyang River in the Amur Falcon migratory corridor, this
+            region represents a unique intersection of ecology and agriculture.
           </p>
-
-          <div class="info-grid">
-            <div class="info-card">
-              <h2>Why this origin matters</h2>
-              <p>
-                Coffee was introduced here in the 1980s, but commercial cultivation accelerated only
-                in the last decade. With elevations around <strong>1,300–1,800 m</strong>, slow
-                cherry maturation, and intercropping (ginger, pineapple, black cardamom), Nagaland
-                coffees often show bright citrus and fruit complexity.
-              </p>
-              <div class="chips">
-                <span class="chip"><strong>Shade grown</strong> under forest canopy</span>
-                <span class="chip"><strong>High altitude</strong> 1,300–1,800 m</span>
-                <span class="chip"><strong>Organic</strong> (no synthetics)</span>
-                <span class="chip"><strong>Pangti</strong> near Doyang River</span>
-                <span class="chip"><strong>Amur Falcon</strong> migratory corridor</span>
-              </div>
-            </div>
-
-            <div class="kpi-grid">
-              <div class="kpi-card">
-                <div class="kpi-label">Taste Range</div>
-                <div class="kpi-value"><b>70.5–76.0</b> / 100</div>
-                <div class="kpi-note">PB scored highest</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Signature Notes</div>
-                <div class="kpi-value">Citrus • berries • chocolate</div>
-                <div class="kpi-note">Often layered with caramel</div>
-              </div>
-              <div class="kpi-card">
-                <div class="kpi-label">Best Use</div>
-                <div class="kpi-value">Filter • Omni-roast</div>
-                <div class="kpi-note">PB shines with clarity</div>
-              </div>
-            </div>
+          <p>
+            Coffee was introduced here in the 1980s, but commercial cultivation accelerated only in
+            the last decade. With elevations around <strong>1,300–1,800 m</strong>, slow cherry
+            maturation, and intercropping (ginger, pineapple, black cardamom), Nagaland coffees
+            often show bright citrus and fruit complexity.
+          </p>
+          <div class="chips">
+            <span class="chip"><strong>Shade grown</strong> under forest canopy</span>
+            <span class="chip"><strong>High altitude</strong> 1,300–1,800 m</span>
+            <span class="chip"><strong>Organic</strong> (no synthetics)</span>
           </div>
         </section>
-
-        <div class="section-title">
-          <h2>Current cupping snapshot</h2>
-        </div>
-
-        <section class="lots-grid" aria-label="Cupping results">
-          <article class="lot-card" data-score="76">
-            <div class="lot-header">
-              <h3>Naga Arabica PB</h3>
-              <span class="score-badge">Score: 76.00</span>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 76%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> bright citrus acidity, low-medium body, smooth mouthfeel.
-            </p>
-            <ul>
-              <li><strong>Aroma:</strong> roasted nuts, cereally, berry-like, chocolaty</li>
-              <li>
-                <strong>Flavour:</strong> roasted nuts, citrus, lemon, berries; sweet chocolate
-              </li>
-              <li><strong>Finish:</strong> caramel + berry finish</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="75.5">
-            <div class="lot-header">
-              <h3>Naga Arabica A</h3>
-              <span class="score-badge">Score: 75.50</span>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 75.5%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> low-medium body, smooth mouthfeel, fruit-forward clarity.
-            </p>
-            <ul>
-              <li><strong>Aroma:</strong> stone fruits, cane sugar, chocolate</li>
-              <li><strong>Flavour:</strong> brown sugar, dark berries, lemon, grapefruit</li>
-              <li><strong>Finish:</strong> dark berries + chocolate</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="70.5">
-            <div class="lot-header">
-              <h3>Naga Arabica AA</h3>
-              <span class="score-badge">Score: 70.50</span>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 70.5%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> medium body with a drier mouthfeel; cocoa-forward finish.
-            </p>
-            <ul>
-              <li><strong>Aroma:</strong> fruity caramel, brown sugar, berry-like</li>
-              <li><strong>Flavour:</strong> dark grapes, chocolaty, winey</li>
-              <li><strong>Finish:</strong> bitter-chocolate aftertaste</li>
-            </ul>
-          </article>
-        </section>
-
-        <section class="cta-section" aria-label="CTA">
-          <div class="cta-content">
-            <h3>Want these as green coffee samples?</h3>
-            <p>Tell us the formats you want (PB / A / AA) and your target roast style.</p>
-          </div>
-          <div class="btn-row">
-            <a
-              class="btn btn-primary"
-              href="mailto:sales@bambergglobal.com?subject=Nagaland%20Arabica%20Samples"
-              >Request samples</a
-            >
-            <a
-              class="btn"
-              href="mailto:contact@bambergglobal.com?subject=Nagaland%20Arabica%20Inquiry"
-              >Ask a question</a
-            >
-          </div>
-        </section>
-
-        <footer>
-          Note: Cupping cards are derived from Coffee Board evaluation notes for the submitted
-          samples (scores shown above).
-        </footer>
       </div>
+    </div>
+
+    <div class="content-section">
+      <h2 class="cupping-title">Cupping Snapshot</h2>
+
+      <section class="summary-section">
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Taste Range</div>
+            <div class="summary-value"><b>70.5–76.0</b> / 100</div>
+            <div class="summary-note">PB scored highest</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Signature Notes</div>
+            <div class="summary-value">Citrus • berries • chocolate</div>
+            <div class="summary-note">Often layered with caramel</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Best Use</div>
+            <div class="summary-value">Filter • Omni-roast</div>
+            <div class="summary-note">PB shines with clarity</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="lots-grid" aria-label="Cupping results">
+        <article class="lot-card" data-score="76">
+          <div class="lot-header">
+            <h3>Naga Arabica PB</h3>
+            <div class="score-wrapper">
+              <span class="score-badge">Score: 76.00</span>
+              <a
+                href="cupping results/Naga PB.pdf"
+                class="pdf-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View cupping results PDF"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="score-bar" aria-hidden="true">
+            <div class="score-bar-fill" style="width: 76%"></div>
+          </div>
+          <p><strong>Profile:</strong> bright citrus acidity, low-medium body, smooth mouthfeel.</p>
+          <ul>
+            <li><strong>Aroma:</strong> roasted nuts, cereally, berry-like, chocolaty</li>
+            <li><strong>Flavour:</strong> roasted nuts, citrus, lemon, berries; sweet chocolate</li>
+            <li><strong>Finish:</strong> caramel + berry finish</li>
+          </ul>
+        </article>
+
+        <article class="lot-card" data-score="75.5">
+          <div class="lot-header">
+            <h3>Naga Arabica A</h3>
+            <div class="score-wrapper">
+              <span class="score-badge">Score: 75.50</span>
+              <a
+                href="cupping results/Naga A.pdf"
+                class="pdf-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View cupping results PDF"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="score-bar" aria-hidden="true">
+            <div class="score-bar-fill" style="width: 75.5%"></div>
+          </div>
+          <p><strong>Profile:</strong> low-medium body, smooth mouthfeel, fruit-forward clarity.</p>
+          <ul>
+            <li><strong>Aroma:</strong> stone fruits, cane sugar, chocolate</li>
+            <li><strong>Flavour:</strong> brown sugar, dark berries, lemon, grapefruit</li>
+            <li><strong>Finish:</strong> dark berries + chocolate</li>
+          </ul>
+        </article>
+
+        <article class="lot-card" data-score="70.5">
+          <div class="lot-header">
+            <h3>Naga Arabica AA</h3>
+            <div class="score-wrapper">
+              <span class="score-badge">Score: 70.50</span>
+              <a
+                href="cupping results/Naga AA.pdf"
+                class="pdf-link"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="View cupping results PDF"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                  <polyline points="14 2 14 8 20 8"></polyline>
+                  <line x1="16" y1="13" x2="8" y2="13"></line>
+                  <line x1="16" y1="17" x2="8" y2="17"></line>
+                  <polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+              </a>
+            </div>
+          </div>
+          <div class="score-bar" aria-hidden="true">
+            <div class="score-bar-fill" style="width: 70.5%"></div>
+          </div>
+          <p><strong>Profile:</strong> medium body with a drier mouthfeel; cocoa-forward finish.</p>
+          <ul>
+            <li><strong>Aroma:</strong> fruity caramel, brown sugar, berry-like</li>
+            <li><strong>Flavour:</strong> dark grapes, chocolaty, winey</li>
+            <li><strong>Finish:</strong> bitter-chocolate aftertaste</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="cta-section" aria-label="CTA">
+        <div class="cta-content">
+          <h3>Want these as green coffee samples?</h3>
+        </div>
+        <div class="btn-row">
+          <a
+            class="btn btn-primary"
+            href="mailto:sales@bambergglobal.com?subject=Nagaland%20Arabica%20Samples"
+            >Request samples</a
+          >
+        </div>
+      </section>
+
+      <footer>
+        Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research Institute,
+        Coffee Board of India.
+      </footer>
     </div>
 
     <script>
