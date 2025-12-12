@@ -59,25 +59,53 @@ export function initMap() {
         minZoom: 3,
       }).addTo(map);
 
-      // Create custom marker icon
+      // Create custom marker icon with better visibility
       const customIcon = L.divIcon({
         className: 'custom-map-marker',
-        html: '<div style="background-color: #8B4513; width: 24px; height: 24px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 2px 8px rgba(0,0,0,0.3);"></div>',
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
-        popupAnchor: [0, -12],
+        html: '<div style="background-color: #8B4513; width: 28px; height: 28px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 3px 10px rgba(0,0,0,0.4); position: relative; z-index: 700;"></div>',
+        iconSize: [28, 28],
+        iconAnchor: [14, 14],
+        popupAnchor: [0, -14],
       });
 
       // Add marker
-      const marker = L.marker(mapCenter, { icon: customIcon }).addTo(map);
+      const marker = L.marker(mapCenter, {
+        icon: customIcon,
+        zIndexOffset: 700,
+        riseOnHover: true,
+      }).addTo(map);
 
-      // Add popup
-      marker.bindPopup('Bamberg Global<br>Thuravoor, Alappuzha, Kerala').openPopup();
+      // Add popup with better styling
+      marker
+        .bindPopup(
+          '<div style="font-weight: 600; font-size: 14px; line-height: 1.4;">Bamberg Global<br><span style="font-size: 12px; color: #666;">Thuravoor, Alappuzha, Kerala</span></div>',
+          {
+            className: 'custom-popup',
+            maxWidth: 200,
+            closeButton: true,
+            autoPan: true,
+            autoPanPadding: [20, 20],
+          }
+        )
+        .openPopup();
 
-      // Invalidate size after a short delay to ensure proper rendering
+      // Invalidate size multiple times to ensure proper rendering
       setTimeout(() => {
         map.invalidateSize();
+        // Ensure popup is visible
+        if (marker.isPopupOpen()) {
+          marker.openPopup();
+        }
       }, 100);
+
+      setTimeout(() => {
+        map.invalidateSize();
+        // Re-center and ensure marker is visible
+        map.setView(mapCenter, mapZoom);
+        if (marker.isPopupOpen()) {
+          marker.openPopup();
+        }
+      }, 500);
 
       console.log('Map initialized successfully');
       return map;
