@@ -44,6 +44,8 @@
         padding: 0;
         overflow-x: hidden;
         background-color: var(--color-bg-light);
+        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
+        scroll-behavior: smooth;
       }
 
       .hero-wrapper {
@@ -93,28 +95,12 @@
         padding: var(--spacing-section) var(--spacing-lg) var(--spacing-xxl);
       }
 
-      .grower-logo {
-        margin-bottom: var(--spacing-lg);
-      }
-
-      .grower-logo a {
-        display: inline-block;
-      }
-
-      .grower-logo img {
-        height: auto;
-        max-height: 80px;
-        width: auto;
-        max-width: 240px;
-        filter: brightness(0) invert(1);
-        opacity: 0.95;
-      }
-
       .back-button {
         display: inline-flex;
         align-items: center;
         gap: var(--spacing-xs);
         padding: 0.75rem var(--spacing-md);
+        min-height: 44px; /* Minimum touch target size */
         background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
         border: 2px solid rgba(255, 255, 255, 0.4);
@@ -130,6 +116,9 @@
         appearance: none;
         -webkit-appearance: none;
         -moz-appearance: none;
+        touch-action: manipulation; /* Prevent double-tap zoom */
+        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+        user-select: none; /* Prevent text selection */
       }
 
       .back-button:hover {
@@ -322,20 +311,26 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 20px;
-        height: 20px;
+        width: 44px; /* Minimum touch target size */
+        height: 44px;
+        min-width: 44px;
+        min-height: 44px;
         color: var(--color-text-muted);
         text-decoration: none;
         transition: color 0.2s ease;
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
+        border-radius: var(--radius-sm);
       }
 
       .pdf-link:hover {
         color: var(--color-primary);
+        background: rgba(139, 69, 19, 0.05);
       }
 
       .pdf-link svg {
-        width: 100%;
-        height: 100%;
+        width: 20px;
+        height: 20px;
       }
 
       .lot-card h3 {
@@ -469,6 +464,11 @@
         border-color: var(--color-primary);
         background: var(--color-primary);
         color: var(--color-bg-white);
+        min-height: 44px; /* Minimum touch target size */
+        padding: 0.875rem var(--spacing-lg);
+        touch-action: manipulation;
+        -webkit-tap-highlight-color: rgba(139, 69, 19, 0.2);
+        user-select: none;
       }
 
       .btn-primary:hover {
@@ -484,25 +484,64 @@
       }
 
       @media (max-width: 768px) {
-        .grower-logo img {
-          max-height: 60px;
-          max-width: 180px;
-        }
-
         .hero-content {
           padding: var(--spacing-lg) var(--spacing-md);
         }
 
         .hero-wrapper {
           background-attachment: scroll;
+          min-height: 70vh; /* Reduce height on mobile */
         }
 
         .hero-section {
           padding: var(--spacing-md);
         }
 
+        .hero-section h1 {
+          font-size: clamp(1.75rem, 8vw, 2.5rem); /* Responsive heading */
+        }
+
+        .hero-section p {
+          font-size: clamp(0.9375rem, 4vw, 1rem); /* Ensure readable text */
+        }
+
         .content-section {
           padding: var(--spacing-lg) var(--spacing-md);
+        }
+
+        .back-button {
+          padding: 0.875rem var(--spacing-md);
+          font-size: clamp(0.875rem, 3vw, 1rem);
+        }
+
+        .chip {
+          padding: 0.625rem 1rem; /* Larger touch target */
+          font-size: clamp(0.8125rem, 3vw, 0.875rem);
+        }
+
+        .summary-card {
+          padding: var(--spacing-md);
+        }
+
+        .lot-card {
+          padding: var(--spacing-md);
+        }
+
+        .btn-primary {
+          width: 100%; /* Full width on mobile */
+          padding: 1rem var(--spacing-lg);
+        }
+      }
+
+      /* Prevent horizontal scrolling */
+      @media (max-width: 768px) {
+        body {
+          overflow-x: hidden;
+          position: relative;
+        }
+
+        * {
+          max-width: 100%;
         }
       }
     </style>
@@ -511,19 +550,6 @@
     <div class="hero-wrapper">
       <div class="hero-overlay"></div>
       <div class="hero-content">
-        <div class="grower-logo">
-          <a href="index.html" class="logo" aria-label="Bamberg Global">
-            <img
-              src="bamberg logo vector.png"
-              alt="Bamberg Global"
-              class="logo-image"
-              width="320"
-              height="88"
-              loading="eager"
-            />
-          </a>
-        </div>
-
         <button type="button" class="back-button" id="back-to-growers">
           <svg
             aria-hidden="true"
