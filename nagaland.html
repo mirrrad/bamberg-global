@@ -69,11 +69,25 @@
         padding: var(--spacing-section) var(--spacing-lg);
       }
 
+      .hero-wrapper {
+        border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+        margin-bottom: var(--spacing-xl);
+      }
+
       .content-section {
         max-width: 1100px;
         margin: 0 auto;
         padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
-        background-color: var(--color-bg-white);
+        background-color: #f8f9fa;
+      }
+
+      .summary-section {
+        background: var(--color-bg-white);
+        border: 2px solid var(--color-border-light);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-lg);
+        margin-bottom: var(--spacing-lg);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       }
 
       .back-button {
@@ -172,13 +186,6 @@
         text-align: center;
       }
 
-      .summary-section {
-        background: var(--color-bg-light);
-        border-radius: var(--radius-md);
-        padding: var(--spacing-lg);
-        margin-bottom: var(--spacing-lg);
-      }
-
       .summary-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -213,6 +220,9 @@
         color: var(--color-text-primary);
         margin-bottom: var(--spacing-xs);
         font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .summary-value b {
@@ -539,7 +549,7 @@
       <section class="lots-grid" aria-label="Cupping results">
         <article class="lot-card" data-score="76">
           <div class="lot-header">
-            <h3>Naga PB</h3>
+            <h3>Arabica PB</h3>
             <div class="score-wrapper">
               <span class="score-badge">Score: 76.00</span>
               <a
@@ -580,7 +590,7 @@
 
         <article class="lot-card" data-score="75.5">
           <div class="lot-header">
-            <h3>Naga A</h3>
+            <h3>Arabica A</h3>
             <div class="score-wrapper">
               <span class="score-badge">Score: 75.50</span>
               <a
@@ -621,7 +631,7 @@
 
         <article class="lot-card" data-score="70.5">
           <div class="lot-header">
-            <h3>Naga AA</h3>
+            <h3>Arabica AA</h3>
             <div class="score-wrapper">
               <span class="score-badge">Score: 70.50</span>
               <a

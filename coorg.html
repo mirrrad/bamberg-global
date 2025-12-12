@@ -76,12 +76,22 @@
         background-color: #f8f9fa;
       }
 
+      .hero-wrapper {
+        border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+        margin-bottom: var(--spacing-xl);
+      }
+
       .cupping-section {
         background: var(--color-bg-white);
         border: 2px solid var(--color-border-light);
         border-radius: var(--radius-lg);
         padding: var(--spacing-xl);
         margin-bottom: var(--spacing-xl);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      }
+
+      .cupping-section:last-of-type {
+        margin-bottom: 0;
       }
 
       .back-button {
@@ -177,6 +187,7 @@
         border-radius: var(--radius-md);
         padding: var(--spacing-lg);
         margin-bottom: var(--spacing-lg);
+        border: 1px solid var(--color-border-light);
       }
 
       .cupping-section .summary-section {
@@ -225,6 +236,9 @@
         color: var(--color-text-primary);
         margin-bottom: var(--spacing-xs);
         font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
       }
 
       .summary-value b {
