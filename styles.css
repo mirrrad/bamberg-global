@@ -1643,11 +1643,20 @@ p {
 .custom-map-marker {
   z-index: 1000 !important;
   position: relative !important;
+  background: transparent !important;
+  border: none !important;
 }
 
 .custom-map-marker > div {
   z-index: 1000 !important;
   position: relative !important;
+  pointer-events: none;
+}
+
+/* Ensure Leaflet marker pane is visible */
+.leaflet-marker-pane img,
+.leaflet-marker-pane svg {
+  z-index: 1000 !important;
 }
 
 .contact-hero h2 {
