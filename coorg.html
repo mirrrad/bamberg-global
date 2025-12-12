@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="format-detection" content="telephone=no" />
     <title>Monsooned Malabar — Bamberg Global</title>
     <meta
@@ -19,19 +19,44 @@
     <meta name="apple-mobile-web-app-title" content="Bamberg" />
     <link rel="manifest" href="/favicon/site.webmanifest" />
 
-    <!-- Fonts -->
+    <!-- Performance: Resource Hints -->
+    <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
+    <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <!-- Fonts -->
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap"
       rel="stylesheet"
     />
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
     <style>
-      :root {
-        --grower-overlay: linear-gradient(
+      /* Grower Page Specific Styles */
+      .grower-page {
+        min-height: 100vh;
+        background-color: var(--color-bg-white);
+      }
+
+      .grower-hero {
+        position: relative;
+        background-image: url('coorg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        min-height: 80vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-bottom: 3px solid rgba(255, 255, 255, 0.3);
+      }
+
+      .grower-hero-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
           180deg,
           rgb(14 18 20 / 72%) 0%,
           rgb(14 18 20 / 45%) 35%,
@@ -39,61 +64,13 @@
         );
       }
 
-      body {
-        margin: 0;
-        padding: 0;
-        overflow-x: hidden;
-        background-color: var(--color-bg-light);
-        -webkit-overflow-scrolling: touch; /* Smooth scrolling on iOS */
-        scroll-behavior: smooth;
-      }
-
-      .hero-wrapper {
-        position: relative;
-        background-image: url('coorg.jpg');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        min-height: 80vh;
-      }
-
-      .hero-overlay {
-        position: absolute;
-        inset: 0;
-        background: var(--grower-overlay);
-      }
-
-      .content-section {
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
-        background-color: #f8f9fa;
-      }
-
-      .hero-wrapper {
-        border-bottom: 3px solid rgba(255, 255, 255, 0.3);
-        margin-bottom: var(--spacing-xl);
-      }
-
-      .cupping-section {
-        background: var(--color-bg-white);
-        border: 2px solid var(--color-border-light);
-        border-radius: var(--radius-lg);
-        padding: var(--spacing-xl);
-        margin-bottom: var(--spacing-xl);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      }
-
-      .cupping-section:last-of-type {
-        margin-bottom: 0;
-      }
-
-      .hero-content {
+      .grower-hero-content {
         position: relative;
         z-index: 2;
         max-width: 1100px;
-        margin: 0 auto;
+        width: 100%;
         padding: var(--spacing-section) var(--spacing-lg) var(--spacing-xxl);
+        margin: 0 auto;
       }
 
       .back-button {
@@ -101,7 +78,7 @@
         align-items: center;
         gap: var(--spacing-xs);
         padding: 0.75rem var(--spacing-md);
-        min-height: 44px; /* Minimum touch target size */
+        min-height: 44px;
         background: rgba(255, 255, 255, 0.2);
         backdrop-filter: blur(10px);
         border: 2px solid rgba(255, 255, 255, 0.4);
@@ -115,11 +92,9 @@
         transition: all var(--transition-normal);
         cursor: pointer;
         appearance: none;
-        -webkit-appearance: none;
-        -moz-appearance: none;
-        touch-action: manipulation; /* Prevent double-tap zoom */
+        touch-action: manipulation;
         -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
-        user-select: none; /* Prevent text selection */
+        user-select: none;
       }
 
       .back-button:hover {
@@ -140,6 +115,17 @@
         padding: var(--spacing-xl);
         box-shadow: var(--shadow-lg);
         border: 1px solid rgba(255, 255, 255, 0.25);
+        text-align: left;
+      }
+
+      .hero-section h1 {
+        font-family: var(--font-serif);
+        font-size: var(--font-size-h1);
+        color: var(--color-bg-white);
+        margin: 0 0 var(--spacing-md);
+        text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
       }
 
       .hero-section p {
@@ -153,16 +139,6 @@
 
       .hero-section p:last-of-type {
         margin-bottom: var(--spacing-lg);
-      }
-
-      .hero-section h1 {
-        font-family: var(--font-serif);
-        font-size: var(--font-size-h1);
-        color: var(--color-bg-white);
-        margin: 0 0 var(--spacing-md);
-        text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
       }
 
       .chips {
@@ -188,28 +164,45 @@
         font-weight: 700;
       }
 
+      .content-section {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
+        background-color: var(--color-bg-light);
+      }
+
+      .cupping-section {
+        background: var(--color-bg-white);
+        border: 2px solid var(--color-border-light);
+        border-radius: var(--radius-lg);
+        padding: var(--spacing-xl);
+        margin-bottom: var(--spacing-xl);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .cupping-section:last-of-type {
+        margin-bottom: 0;
+      }
+
+      .section-title {
+        font-family: var(--font-serif);
+        font-size: var(--font-size-h2);
+        color: var(--color-text-primary);
+        margin: 0 0 var(--spacing-lg);
+        text-align: center;
+      }
+
       .summary-section {
         background: #e8e9eb;
         border-radius: var(--radius-md);
         padding: var(--spacing-lg);
         margin-bottom: var(--spacing-lg);
         border: 2px solid #d1d3d6;
-        max-width: 1000px;
-        margin-left: auto;
-        margin-right: auto;
+        width: 100%;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-      }
-
-      .cupping-section .summary-section {
-        margin-bottom: var(--spacing-lg);
-      }
-
-      .summary-title {
-        font-family: var(--font-serif);
-        font-size: var(--font-size-h2);
-        color: var(--color-text-primary);
-        margin: 0 0 var(--spacing-md);
-        text-align: center;
       }
 
       .summary-grid {
@@ -262,35 +255,11 @@
         font-size: var(--font-size-body-sm);
       }
 
-      .section-title {
-        display: flex;
-        align-items: baseline;
-        justify-content: space-between;
-        margin: var(--spacing-xl) 0 var(--spacing-lg);
-        gap: var(--spacing-md);
-      }
-
-      .section-title h2 {
-        font-family: var(--font-serif);
-        font-size: var(--font-size-h2);
-        color: var(--color-text-primary);
-        margin: 0;
-      }
-
-      @media (max-width: 600px) {
-        .section-title {
-          flex-direction: column;
-          align-items: flex-start;
-        }
-      }
-
       .lots-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: var(--spacing-md);
-        max-width: calc(1000px - (var(--spacing-lg) * 2));
-        margin-left: auto;
-        margin-right: auto;
+        width: 100%;
       }
 
       @media (max-width: 900px) {
@@ -331,7 +300,7 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 44px; /* Minimum touch target size */
+        width: 44px;
         height: 44px;
         min-width: 44px;
         min-height: 44px;
@@ -420,28 +389,21 @@
         border-radius: var(--radius-lg);
         padding: var(--spacing-xl);
         display: flex;
+        flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: var(--spacing-lg);
-        flex-wrap: wrap;
-      }
-
-      @media (max-width: 760px) {
-        .cta-section {
-          flex-direction: column;
-          text-align: center;
-        }
-      }
-
-      .cta-content {
         text-align: center;
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .cta-content h3 {
         font-family: var(--font-serif);
         font-size: var(--font-size-h3);
         color: var(--color-text-primary);
-        margin: 0;
+        margin: 0 0 var(--spacing-sm);
       }
 
       .cta-content p {
@@ -454,36 +416,24 @@
         display: flex;
         gap: var(--spacing-sm);
         flex-wrap: wrap;
+        justify-content: center;
       }
 
-      .btn {
+      .btn-primary {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        padding: 0.75rem var(--spacing-md);
+        padding: 0.875rem var(--spacing-lg);
         border-radius: var(--radius-pill);
         border: 2px solid var(--color-primary);
-        background: transparent;
-        color: var(--color-primary);
+        background: var(--color-primary);
+        color: var(--color-bg-white);
         text-decoration: none;
         font-family: var(--font-accent);
         font-weight: 600;
         font-size: var(--font-size-body);
+        min-height: 44px;
         transition: all var(--transition-normal);
-      }
-
-      .btn:hover {
-        background: var(--color-primary);
-        color: var(--color-bg-white);
-        transform: translateY(-2px);
-      }
-
-      .btn-primary {
-        border-color: var(--color-primary);
-        background: var(--color-primary);
-        color: var(--color-bg-white);
-        min-height: 44px; /* Minimum touch target size */
-        padding: 0.875rem var(--spacing-lg);
         touch-action: manipulation;
         -webkit-tap-highlight-color: rgba(139, 69, 19, 0.2);
         user-select: none;
@@ -492,23 +442,24 @@
       .btn-primary:hover {
         background: var(--color-primary-hover);
         border-color: var(--color-primary-hover);
+        transform: translateY(-2px);
       }
 
-      footer {
+      .page-footer {
         margin-top: var(--spacing-xl);
         color: var(--color-text-muted);
         font-size: var(--font-size-body-sm);
         text-align: center;
+        padding: var(--spacing-md) 0;
       }
 
       @media (max-width: 768px) {
-        .hero-content {
-          padding: var(--spacing-lg) var(--spacing-md);
+        .grower-hero {
+          min-height: 70vh;
         }
 
-        .hero-wrapper {
-          background-attachment: scroll;
-          min-height: 70vh; /* Reduce height on mobile */
+        .grower-hero-content {
+          padding: var(--spacing-lg) var(--spacing-md);
         }
 
         .hero-section {
@@ -516,11 +467,11 @@
         }
 
         .hero-section h1 {
-          font-size: clamp(1.75rem, 8vw, 2.5rem); /* Responsive heading */
+          font-size: clamp(1.75rem, 8vw, 2.5rem);
         }
 
         .hero-section p {
-          font-size: clamp(0.9375rem, 4vw, 1rem); /* Ensure readable text */
+          font-size: clamp(0.9375rem, 4vw, 1rem);
         }
 
         .content-section {
@@ -533,421 +484,403 @@
         }
 
         .chip {
-          padding: 0.625rem 1rem; /* Larger touch target */
+          padding: 0.625rem 1rem;
           font-size: clamp(0.8125rem, 3vw, 0.875rem);
         }
 
-        .summary-card {
-          padding: var(--spacing-md);
-        }
-
-        .lot-card {
-          padding: var(--spacing-md);
-        }
-
         .btn-primary {
-          width: 100%; /* Full width on mobile */
+          width: 100%;
           padding: 1rem var(--spacing-lg);
-        }
-      }
-
-      /* Prevent horizontal scrolling */
-      @media (max-width: 768px) {
-        body {
-          overflow-x: hidden;
-          position: relative;
-        }
-
-        * {
-          max-width: 100%;
         }
       }
     </style>
   </head>
   <body>
-    <div class="hero-wrapper">
-      <div class="hero-overlay"></div>
-      <div class="hero-content">
-        <button type="button" class="back-button" id="back-to-growers">
-          <svg
-            aria-hidden="true"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-          >
-            <path d="M19 12H5M12 19l-7-7 7-7" />
-          </svg>
-          Back to Growers
-        </button>
+    <div class="grower-page">
+      <div class="grower-hero">
+        <div class="grower-hero-overlay"></div>
+        <div class="grower-hero-content">
+          <button type="button" class="back-button" id="back-to-growers">
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            >
+              <path d="M19 12H5M12 19l-7-7 7-7" />
+            </svg>
+            Back to Growers
+          </button>
 
-        <section class="hero-section" aria-labelledby="title">
-          <h1 id="title">Monsooned Malabar</h1>
-          <p>
-            Our Monsooned Malabar Arabica and Robusta come from the coastal coffee-growing regions
-            of Karnataka and Kerala, along India's southwestern Malabar Coast. This is one of the
-            most distinctive coffees in the world, shaped not only by where it is grown, but by a
-            rare and traditional monsooning process unique to India.
-          </p>
-          <p>
-            Coffee from this region has been traded internationally for centuries. During sea
-            voyages in the past, beans naturally absorbed moisture from the monsoon winds and sea
-            air, altering their character. Today, this effect is carefully recreated through a
-            controlled post-harvest monsooning process. After primary processing, selected Arabica
-            and Robusta beans are exposed to moisture-laden monsoon winds for several weeks in
-            specially designed, ventilated warehouses. During this time, the beans absorb humidity,
-            swell in size, and change in colour, resulting in a significant transformation of
-            flavour.
-          </p>
-          <p>
-            The coffees are grown across altitudes ranging from
-            <strong>900 to 1,200 metres</strong>, under partial shade, in the fertile laterite and
-            loamy soils of the Western Ghats. The region's high rainfall, warm temperatures, and
-            coastal climate strongly influence both cultivation and the monsooning process.
-          </p>
-          <div class="chips">
-            <span class="chip"><strong>Shade grown</strong> under silver oaks</span>
-            <span class="chip"><strong>Altitude</strong> 900–1,200 m</span>
-            <span class="chip"><strong>Signature</strong> low acidity</span>
-            <span class="chip"><strong>Texture</strong> heavier body</span>
-          </div>
-        </section>
-      </div>
-    </div>
-
-    <div class="content-section">
-      <div class="cupping-section">
-        <section class="summary-section">
-          <h3 class="summary-title">Arabica Cupping Snapshot</h3>
-          <div class="summary-grid">
-            <div class="summary-card">
-              <div class="summary-label">Taste Range</div>
-              <div class="summary-value"><b>67.5–71.25</b> / 100</div>
-              <div class="summary-note">PB scored highest</div>
-            </div>
-            <div class="summary-card">
-              <div class="summary-label">Signature Notes</div>
-              <div class="summary-value">Spice • dark chocolate • citrus</div>
-              <div class="summary-note">Often with dry raisins, brown sugar</div>
-            </div>
-            <div class="summary-card">
-              <div class="summary-label">Best Use</div>
-              <div class="summary-value">Espresso • Blends</div>
-              <div class="summary-note">Adds body and smoothness</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="lots-grid" aria-label="Monsooned Malabar cupping results">
-          <article class="lot-card" data-score="71.25">
-            <div class="lot-header">
-              <h3>Arabica PB</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">71.25</span>
-                <a
-                  href="cupping results/MM Arabica PB.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 71.25%"></div>
-            </div>
-            <p><strong>Profile:</strong> citrus acidity, low-medium body, smooth mouthfeel.</p>
-            <ul>
-              <li>
-                <strong>Aroma:</strong> dry raisins, brown sugar, spice, citrus, dark chocolate
-              </li>
-              <li><strong>Flavour:</strong> spice + dry raisins + dark chocolate; citrus lift</li>
-              <li><strong>Finish:</strong> roasted nuts with a slightly bitter edge</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="69.5">
-            <div class="lot-header">
-              <h3>Arabica A</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">69.50</span>
-                <a
-                  href="cupping results/MM Arabica A.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 69.5%"></div>
-            </div>
+          <section class="hero-section" aria-labelledby="title">
+            <h1 id="title">Monsooned Malabar</h1>
             <p>
-              <strong>Profile:</strong> medium body; citrus acidity; sweet caramel/chocolate frame.
+              Our Monsooned Malabar Arabica and Robusta come from the coastal coffee-growing regions
+              of Karnataka and Kerala, along India's southwestern Malabar Coast. This is one of the
+              most distinctive coffees in the world, shaped not only by where it is grown, but by a
+              rare and traditional monsooning process unique to India.
             </p>
-            <ul>
-              <li>
-                <strong>Aroma:</strong> caramel, brown sugar, chocolate, spice; citrus/stone fruits
-              </li>
-              <li><strong>Flavour:</strong> roasted nuts, citrus, cedar; berry-like hint</li>
-              <li><strong>Finish:</strong> roasted-nuts aftertaste</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="67.5">
-            <div class="lot-header">
-              <h3>Arabica AA</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">67.50</span>
-                <a
-                  href="cupping results/MM Arabica AA.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 67.5%"></div>
-            </div>
             <p>
-              <strong>Profile:</strong> medium body with a slight dry mouthfeel; woody-chocolate
-              lean.
+              Coffee from this region has been traded internationally for centuries. During sea
+              voyages in the past, beans naturally absorbed moisture from the monsoon winds and sea
+              air, altering their character. Today, this effect is carefully recreated through a
+              controlled post-harvest monsooning process. After primary processing, selected Arabica
+              and Robusta beans are exposed to moisture-laden monsoon winds for several weeks in
+              specially designed, ventilated warehouses. During this time, the beans absorb humidity,
+              swell in size, and change in colour, resulting in a significant transformation of
+              flavour.
             </p>
-            <ul>
-              <li><strong>Aroma:</strong> roasted nuts, citrus, chocolate; woody/herbal + spice</li>
-              <li><strong>Flavour:</strong> caramel + dark chocolate; mild berry</li>
-              <li><strong>Finish:</strong> roasted nuts with woody finish</li>
-            </ul>
-          </article>
-        </section>
-      </div>
-
-      <div class="cupping-section">
-        <section class="summary-section">
-          <h3 class="summary-title">Robusta Cupping Snapshot</h3>
-          <div class="summary-grid">
-            <div class="summary-card">
-              <div class="summary-label">Taste Range</div>
-              <div class="summary-value"><b>68.5–70.0</b> / 100</div>
-              <div class="summary-note">PB scored highest</div>
-            </div>
-            <div class="summary-card">
-              <div class="summary-label">Signature Notes</div>
-              <div class="summary-value">Cocoa • roasted nuts • caramel</div>
-              <div class="summary-note">Often with malt, cedar notes</div>
-            </div>
-            <div class="summary-card">
-              <div class="summary-label">Best Use</div>
-              <div class="summary-value">Espresso • Blends</div>
-              <div class="summary-note">Weight + crema builder</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="lots-grid" aria-label="Monsooned Malabar robusta cupping results">
-          <article class="lot-card" data-score="70">
-            <div class="lot-header">
-              <h3>Robusta PB</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">70.00</span>
-                <a
-                  href="cupping results/MM Robusta PB.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 70%"></div>
-            </div>
-            <p><strong>Profile:</strong> low-medium body; sweet with cocoa + roasted depth.</p>
-            <ul>
-              <li><strong>Aroma:</strong> chocolate, caramel, malt; roasted nuts; slight fruity</li>
-              <li><strong>Flavour:</strong> dark chocolate, cocoa, roasted nuts; cedar + malt</li>
-              <li><strong>Finish:</strong> chocolate + nutty aftertaste</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="68.5">
-            <div class="lot-header">
-              <h3>Robusta A</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">68.50</span>
-                <a
-                  href="cupping results/MM Robusta A.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 68.5%"></div>
-            </div>
             <p>
-              <strong>Profile:</strong> slightly thinner body; cocoa-heavy with roasted grain notes.
+              The coffees are grown across altitudes ranging from
+              <strong>900 to 1,200 metres</strong>, under partial shade, in the fertile laterite and
+              loamy soils of the Western Ghats. The region's high rainfall, warm temperatures, and
+              coastal climate strongly influence both cultivation and the monsooning process.
             </p>
-            <ul>
-              <li>
-                <strong>Aroma:</strong> roasted nuts, cocoa, dark chocolate; malt/cereally; cedar
-              </li>
-              <li><strong>Flavour:</strong> roasted nuts + cocoa; slight "immature bean" note</li>
-              <li><strong>Finish:</strong> fast diminishing cocoa-like aftertaste</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="69.5">
-            <div class="lot-header">
-              <h3>Robusta AA</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">69.50</span>
-                <a
-                  href="cupping results/MM Robusta AA.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
+            <div class="chips">
+              <span class="chip"><strong>Shade grown</strong> under silver oaks</span>
+              <span class="chip"><strong>Altitude</strong> 900–1,200 m</span>
+              <span class="chip"><strong>Signature</strong> low acidity</span>
+              <span class="chip"><strong>Texture</strong> heavier body</span>
             </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 69.5%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> caramel-chocolate frame with roasted-nut depth (AA grade).
-            </p>
-            <ul>
-              <li><strong>Best for:</strong> espresso base, crema + body in blends</li>
-              <li>
-                <strong>Expect:</strong> roasted notes, cocoa intensity, low perceived acidity
-              </li>
-              <li><strong>Positioning:</strong> "weight + smoothness" builder</li>
-            </ul>
-          </article>
-        </section>
-      </div>
-
-      <section class="cta-section" aria-label="CTA">
-        <div class="cta-content">
-          <h3>Want these as green coffee samples?</h3>
+          </section>
         </div>
-        <div class="btn-row">
-          <a
-            class="btn btn-primary"
-            href="mailto:sales@bambergglobal.com?subject=Monsooned%20Malabar%20Samples"
-            >Request samples</a
-          >
-        </div>
-      </section>
+      </div>
 
-      <footer>
-        Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research Institute,
-        Coffee Board of India.
-      </footer>
+      <div class="content-section">
+        <div class="cupping-section">
+          <section class="summary-section">
+            <h3 class="section-title">Arabica Cupping Snapshot</h3>
+            <div class="summary-grid">
+              <div class="summary-card">
+                <div class="summary-label">Taste Range</div>
+                <div class="summary-value"><b>67.5–71.25</b> / 100</div>
+                <div class="summary-note">PB scored highest</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Signature Notes</div>
+                <div class="summary-value">Spice • dark chocolate • citrus</div>
+                <div class="summary-note">Often with dry raisins, brown sugar</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Best Use</div>
+                <div class="summary-value">Espresso • Blends</div>
+                <div class="summary-note">Adds body and smoothness</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lots-grid" aria-label="Monsooned Malabar cupping results">
+            <article class="lot-card" data-score="71.25">
+              <div class="lot-header">
+                <h3>Arabica PB</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">71.25</span>
+                  <a
+                    href="cupping results/MM Arabica PB.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 71.25%"></div>
+              </div>
+              <p><strong>Profile:</strong> citrus acidity, low-medium body, smooth mouthfeel.</p>
+              <ul>
+                <li>
+                  <strong>Aroma:</strong> dry raisins, brown sugar, spice, citrus, dark chocolate
+                </li>
+                <li><strong>Flavour:</strong> spice + dry raisins + dark chocolate; citrus lift</li>
+                <li><strong>Finish:</strong> roasted nuts with a slightly bitter edge</li>
+              </ul>
+            </article>
+
+            <article class="lot-card" data-score="69.5">
+              <div class="lot-header">
+                <h3>Arabica A</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">69.50</span>
+                  <a
+                    href="cupping results/MM Arabica A.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 69.5%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> medium body; citrus acidity; sweet caramel/chocolate frame.
+              </p>
+              <ul>
+                <li>
+                  <strong>Aroma:</strong> caramel, brown sugar, chocolate, spice; citrus/stone fruits
+                </li>
+                <li><strong>Flavour:</strong> roasted nuts, citrus, cedar; berry-like hint</li>
+                <li><strong>Finish:</strong> roasted-nuts aftertaste</li>
+              </ul>
+            </article>
+
+            <article class="lot-card" data-score="67.5">
+              <div class="lot-header">
+                <h3>Arabica AA</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">67.50</span>
+                  <a
+                    href="cupping results/MM Arabica AA.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 67.5%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> medium body with a slight dry mouthfeel; woody-chocolate
+                lean.
+              </p>
+              <ul>
+                <li><strong>Aroma:</strong> roasted nuts, citrus, chocolate; woody/herbal + spice</li>
+                <li><strong>Flavour:</strong> caramel + dark chocolate; mild berry</li>
+                <li><strong>Finish:</strong> roasted nuts with woody finish</li>
+              </ul>
+            </article>
+          </section>
+        </div>
+
+        <div class="cupping-section">
+          <section class="summary-section">
+            <h3 class="section-title">Robusta Cupping Snapshot</h3>
+            <div class="summary-grid">
+              <div class="summary-card">
+                <div class="summary-label">Taste Range</div>
+                <div class="summary-value"><b>68.5–70.0</b> / 100</div>
+                <div class="summary-note">PB scored highest</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Signature Notes</div>
+                <div class="summary-value">Cocoa • roasted nuts • caramel</div>
+                <div class="summary-note">Often with malt, cedar notes</div>
+              </div>
+              <div class="summary-card">
+                <div class="summary-label">Best Use</div>
+                <div class="summary-value">Espresso • Blends</div>
+                <div class="summary-note">Weight + crema builder</div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lots-grid" aria-label="Monsooned Malabar robusta cupping results">
+            <article class="lot-card" data-score="70">
+              <div class="lot-header">
+                <h3>Robusta PB</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">70.00</span>
+                  <a
+                    href="cupping results/MM Robusta PB.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 70%"></div>
+              </div>
+              <p><strong>Profile:</strong> low-medium body; sweet with cocoa + roasted depth.</p>
+              <ul>
+                <li><strong>Aroma:</strong> chocolate, caramel, malt; roasted nuts; slight fruity</li>
+                <li><strong>Flavour:</strong> dark chocolate, cocoa, roasted nuts; cedar + malt</li>
+                <li><strong>Finish:</strong> chocolate + nutty aftertaste</li>
+              </ul>
+            </article>
+
+            <article class="lot-card" data-score="68.5">
+              <div class="lot-header">
+                <h3>Robusta A</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">68.50</span>
+                  <a
+                    href="cupping results/MM Robusta A.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 68.5%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> slightly thinner body; cocoa-heavy with roasted grain notes.
+              </p>
+              <ul>
+                <li>
+                  <strong>Aroma:</strong> roasted nuts, cocoa, dark chocolate; malt/cereally; cedar
+                </li>
+                <li><strong>Flavour:</strong> roasted nuts + cocoa; slight "immature bean" note</li>
+                <li><strong>Finish:</strong> fast diminishing cocoa-like aftertaste</li>
+              </ul>
+            </article>
+
+            <article class="lot-card" data-score="69.5">
+              <div class="lot-header">
+                <h3>Robusta AA</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">69.50</span>
+                  <a
+                    href="cupping results/MM Robusta AA.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="View cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 69.5%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> caramel-chocolate frame with roasted-nut depth (AA grade).
+              </p>
+              <ul>
+                <li><strong>Best for:</strong> espresso base, crema + body in blends</li>
+                <li>
+                  <strong>Expect:</strong> roasted notes, cocoa intensity, low perceived acidity
+                </li>
+                <li><strong>Positioning:</strong> "weight + smoothness" builder</li>
+              </ul>
+            </article>
+          </section>
+        </div>
+
+        <section class="cta-section" aria-label="CTA">
+          <div class="cta-content">
+            <h3>Want these as green coffee samples?</h3>
+          </div>
+          <div class="btn-row">
+            <a
+              class="btn-primary"
+              href="mailto:sales@bambergglobal.com?subject=Monsooned%20Malabar%20Samples"
+              >Request samples</a
+            >
+          </div>
+        </section>
+
+        <footer class="page-footer">
+          Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research Institute,
+          Coffee Board of India.
+        </footer>
+      </div>
     </div>
 
     <script>
