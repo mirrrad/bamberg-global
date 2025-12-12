@@ -163,17 +163,15 @@ export function getGrowerConfig(src, title) {
 /**
  * Open URL in new tab with security best practices
  * @param {string} url - URL to open
- * @param {string} fallbackUrl - Fallback URL if popup blocked
+ * @param {string} fallbackUrl - Fallback URL if popup blocked (unused, kept for API compatibility)
  */
 export function openInNewTab(url, fallbackUrl = null) {
   const newWindow = window.open(url, '_blank', 'noopener,noreferrer');
 
-  // If popup blocked, fallback to same tab navigation
+  // If popup blocked, don't redirect main page - let user handle it manually
+  // This prevents accidental redirects when popup blockers are active
   if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-    if (fallbackUrl) {
-      window.location.href = fallbackUrl;
-    } else {
-      window.location.href = url;
-    }
+    console.warn('Popup blocked. Please allow popups or navigate manually.');
+    // Don't redirect - this prevents affecting the main page
   }
 }

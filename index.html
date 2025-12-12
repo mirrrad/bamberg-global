@@ -713,11 +713,12 @@
     </script>
 
     <!-- Scripts -->
-    <!-- Leaflet JS for map (load before modules, no defer to ensure availability) -->
+    <!-- Leaflet JS for map (load before modules, ensure it's ready) -->
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
+      onload="window.leafletLoaded = true;"
     ></script>
     <!-- Main application module -->
     <script type="module" src="js/main.js"></script>

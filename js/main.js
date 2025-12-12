@@ -40,23 +40,24 @@ class App {
       // Initialize map - wait for Leaflet to load
       if (document.getElementById('map')) {
         const initMapWhenReady = () => {
-          if (typeof window.L !== 'undefined') {
+          // Check both window.L and leafletLoaded flag
+          if (typeof window.L !== 'undefined' && window.leafletLoaded) {
             this.modules.map = initMap();
           } else {
             // Wait for Leaflet to load
-            setTimeout(initMapWhenReady, 100);
+            setTimeout(initMapWhenReady, 50);
           }
         };
 
-        // Start checking immediately (Leaflet script loads before modules)
-        initMapWhenReady();
+        // Start checking after a small delay to allow script to execute
+        setTimeout(initMapWhenReady, 100);
 
         // Fallback timeout
         setTimeout(() => {
           if (typeof window.L !== 'undefined' && !this.modules.map) {
             this.modules.map = initMap();
           }
-        }, 2000);
+        }, 3000);
       }
 
       // Application initialized successfully
