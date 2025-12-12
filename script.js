@@ -148,6 +148,17 @@ document.addEventListener('DOMContentLoaded', function () {
   let currentOpenSrc = null;
   function openModal(src, title, desc) {
     if (!modal || !modalContent) return;
+
+    // Prevent modal from opening for Nagaland and Coorg (they use dedicated pages)
+    if (
+      src === 'naga.jpg' ||
+      src === 'coorg.jpg' ||
+      title === 'Naga Arabica' ||
+      title === 'Coorg — Cumbour Plantation'
+    ) {
+      return;
+    }
+
     // If same image is already open, toggle close
     if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
       closeModal();
@@ -190,13 +201,28 @@ document.addEventListener('DOMContentLoaded', function () {
     const isNagaland = src === 'naga.jpg' || title === 'Naga Arabica';
     const isCoorg = src === 'coorg.jpg' || title === 'Coorg — Cumbour Plantation';
 
-    t.addEventListener('click', () => {
+    // Handle both click and touch events for mobile compatibility
+    const handleGrowerClick = (e) => {
+      e.preventDefault();
+      e.stopPropagation();
+      e.stopImmediatePropagation();
+
       if (isNagaland) {
         // Open Nagaland page in new tab
-        window.open('nagaland.html', '_blank', 'noopener,noreferrer');
+        const newWindow = window.open('nagaland.html', '_blank', 'noopener,noreferrer');
+        // If popup blocked, fallback to same tab navigation
+        if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+          window.location.href = 'nagaland.html';
+        }
+        return false;
       } else if (isCoorg) {
         // Open Coorg page in new tab
-        window.open('coorg.html', '_blank', 'noopener,noreferrer');
+        const newWindow = window.open('coorg.html', '_blank', 'noopener,noreferrer');
+        // If popup blocked, fallback to same tab navigation
+        if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+          window.location.href = 'coorg.html';
+        }
+        return false;
       } else {
         // Toggle modal for other growers
         if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
@@ -205,7 +231,10 @@ document.addEventListener('DOMContentLoaded', function () {
           openModal(src, title, desc);
         }
       }
-    });
+    };
+
+    t.addEventListener('click', handleGrowerClick, { capture: true });
+    t.addEventListener('touchend', handleGrowerClick, { capture: true, passive: false });
     t.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
