@@ -46,11 +46,12 @@ body {
 
 .grower-title {
   font-family: var(--font-serif);
-  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-size: var(--font-size-h1); /* Match main page h1: clamp(2.6rem, 5.5vw, 4.8rem) */
   color: var(--color-bg-white);
   margin: 0 0 var(--spacing-sm);
   text-shadow: 0 2px 8px rgb(0 0 0 / 50%);
-  line-height: 1.1;
+  line-height: 1.05; /* Match main page h1 line-height */
+  letter-spacing: -0.02em; /* Match main page heading letter-spacing */
 }
 
 .grower-text {
@@ -66,8 +67,8 @@ body {
 .grower-text p {
   margin: 0 0 var(--spacing-md);
   color: rgb(255 255 255 / 95%);
-  line-height: 1.8;
-  font-size: clamp(1rem, 2.5vw, var(--font-size-body));
+  line-height: 1.6; /* Match main page paragraph line-height */
+  font-size: var(--font-size-body); /* Match main page: 1.15rem */
   font-family: var(--font-sans);
 }
 
@@ -123,14 +124,20 @@ body {
     margin-bottom: var(--spacing-lg);
   }
 
+  .grower-title {
+    /* Ensure title scales properly on mobile */
+    font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+  }
+
   .grower-text {
     padding: var(--spacing-lg) var(--spacing-md);
     border-radius: var(--radius-md);
   }
 
   .grower-text p {
-    line-height: 1.7;
+    line-height: 1.6; /* Maintain consistent line-height on mobile */
     margin-bottom: 1.25rem;
+    font-size: var(--font-size-body); /* Keep same font size on mobile */
   }
 
   .back-button {
@@ -153,11 +160,25 @@ body {
     padding-bottom: var(--spacing-lg);
   }
 
+  .grower-title {
+    /* Optimize for small iPhone screens */
+    font-size: clamp(2rem, 5.5vw, 2.8rem);
+    margin-bottom: var(--spacing-sm);
+  }
+
   .grower-text {
     padding: var(--spacing-md) 1.25rem;
   }
 
+  .grower-text p {
+    /* Ensure readability on small screens */
+    font-size: var(--font-size-body);
+    line-height: 1.6;
+  }
+
   .back-button {
     margin-left: 0;
+    padding: 0.6rem 1rem;
+    font-size: 0.9rem;
   }
 }

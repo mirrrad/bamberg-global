@@ -98,12 +98,35 @@ class Modal {
       // Add single click listener (not capture phase to avoid conflicts)
       newThumb.addEventListener('click', handleGrowerClick, { once: false });
 
-      // For touch devices, use touchstart with preventDefault to avoid double-firing
+      // For touch devices, track movement to distinguish taps from scrolls
       let touchStartTime = 0;
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let touchMoved = false;
+      
       newThumb.addEventListener(
         'touchstart',
-        (_e) => {
+        (e) => {
           touchStartTime = Date.now();
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+          touchMoved = false;
+        },
+        { passive: true }
+      );
+
+      newThumb.addEventListener(
+        'touchmove',
+        (e) => {
+          // Track if touch moved significantly (scrolling)
+          if (touchStartX !== 0 && touchStartY !== 0) {
+            const deltaX = Math.abs(e.touches[0].clientX - touchStartX);
+            const deltaY = Math.abs(e.touches[0].clientY - touchStartY);
+            // If moved more than 10px in any direction, consider it a scroll
+            if (deltaX > 10 || deltaY > 10) {
+              touchMoved = true;
+            }
+          }
         },
         { passive: true }
       );
@@ -111,11 +134,15 @@ class Modal {
       newThumb.addEventListener(
         'touchend',
         (e) => {
-          // Only process if touch was quick (not a scroll)
+          // Only process if touch was quick AND didn't move (actual tap, not scroll)
           const touchDuration = Date.now() - touchStartTime;
-          if (touchDuration < 300) {
+          if (touchDuration < 300 && !touchMoved) {
             handleGrowerClick(e);
           }
+          // Reset tracking
+          touchStartX = 0;
+          touchStartY = 0;
+          touchMoved = false;
         },
         { passive: false }
       );

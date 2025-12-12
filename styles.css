@@ -327,17 +327,10 @@ p {
   text-shadow: 0 1px 4px rgb(0 0 0 / 60%);
 }
 
-/* Better visibility for Quality section button */
+/* Quality section button matches Values section styling */
 .quality-section .btn-translucent,
 .quality-section .btn-secondary.btn-translucent {
-  background: var(--overlay-medium) !important;
-  border-color: var(--color-bg-white) !important;
-  border-width: 2px !important;
-}
-
-.quality-section .btn-translucent:hover,
-.quality-section .btn-secondary.btn-translucent:hover {
-  background: var(--overlay-dark) !important;
+  /* Use same styling as Values section - no overrides needed */
 }
 
 /* Navigation */
