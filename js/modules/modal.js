@@ -103,7 +103,7 @@ class Modal {
       let touchStartX = 0;
       let touchStartY = 0;
       let touchMoved = false;
-      
+
       newThumb.addEventListener(
         'touchstart',
         (e) => {

@@ -41,21 +41,25 @@ body {
 }
 
 .grower-header {
-  margin-bottom: var(--spacing-xl);
+  margin-bottom: var(--spacing-lg);
 }
 
 .grower-title {
   font-family: var(--font-serif);
   font-size: var(--font-size-h1); /* Match main page h1: clamp(2.6rem, 5.5vw, 4.8rem) */
   color: var(--color-bg-white);
-  margin: 0 0 var(--spacing-sm);
+  margin: 0 0 var(--spacing-lg);
   text-shadow: 0 2px 8px rgb(0 0 0 / 50%);
   line-height: 1.05; /* Match main page h1 line-height */
   letter-spacing: -0.02em; /* Match main page heading letter-spacing */
 }
 
 .grower-text {
-  background: linear-gradient(to bottom, var(--overlay-dark), var(--overlay-medium));
+  background: linear-gradient(
+    to bottom,
+    rgb(0 0 0 / 45%),
+    rgb(0 0 0 / 35%)
+  ); /* More translucent - reduced opacity */
   backdrop-filter: blur(10px);
   color: var(--color-bg-white);
   padding: 2.5rem;
@@ -120,13 +124,14 @@ body {
     padding-bottom: var(--spacing-xl);
   }
 
-  .grower-header {
-    margin-bottom: var(--spacing-lg);
-  }
-
   .grower-title {
     /* Ensure title scales properly on mobile */
     font-size: clamp(2.2rem, 5.5vw, 3.2rem);
+    margin-bottom: var(--spacing-md);
+  }
+
+  .grower-header {
+    margin-bottom: var(--spacing-md);
   }
 
   .grower-text {
@@ -163,6 +168,10 @@ body {
   .grower-title {
     /* Optimize for small iPhone screens */
     font-size: clamp(2rem, 5.5vw, 2.8rem);
+    margin-bottom: var(--spacing-sm);
+  }
+
+  .grower-header {
     margin-bottom: var(--spacing-sm);
   }
 
