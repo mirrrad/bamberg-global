@@ -313,7 +313,7 @@ p {
 /* Translucent button variant for image backgrounds */
 .btn-translucent,
 .btn-secondary.btn-translucent {
-  background: var(--overlay-lighter) !important;
+  background: rgb(0 0 0 / 45%) !important; /* More visible than overlay-lighter (28%) */
   color: var(--color-bg-white) !important;
   border-color: rgb(255 255 255 / 90%) !important;
   text-shadow: 0 1px 3px rgb(0 0 0 / 50%);
@@ -321,7 +321,7 @@ p {
 
 .btn-translucent:hover,
 .btn-secondary.btn-translucent:hover {
-  background: rgb(0 0 0 / 42%) !important;
+  background: rgb(0 0 0 / 55%) !important; /* Darker on hover for better contrast */
   color: var(--color-bg-white) !important;
   border-color: var(--color-bg-white) !important;
   text-shadow: 0 1px 4px rgb(0 0 0 / 60%);
