@@ -37,27 +37,9 @@ class App {
       // Initialize scroll manager
       this.modules.scroll = new ScrollManager();
 
-      // Initialize map - wait for Leaflet to load
+      // Initialize map - the initMap function handles waiting for Leaflet internally
       if (document.getElementById('map')) {
-        const initMapWhenReady = () => {
-          // Check both window.L and leafletLoaded flag
-          if (typeof window.L !== 'undefined' && window.leafletLoaded) {
-            this.modules.map = initMap();
-          } else {
-            // Wait for Leaflet to load
-            setTimeout(initMapWhenReady, 50);
-          }
-        };
-
-        // Start checking after a small delay to allow script to execute
-        setTimeout(initMapWhenReady, 100);
-
-        // Fallback timeout
-        setTimeout(() => {
-          if (typeof window.L !== 'undefined' && !this.modules.map) {
-            this.modules.map = initMap();
-          }
-        }, 3000);
+        initMap();
       }
 
       // Application initialized successfully

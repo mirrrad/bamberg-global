@@ -1,7 +1,7 @@
 /**
  * Modal/Lightbox module
  * Handles image modal functionality for grower photos
- * Following Facebook/Google standards for component organization
+ * Completely rewritten to fix double-opening issue
  */
 
 import { CONFIG } from '../core/constants.js';
@@ -18,6 +18,7 @@ class Modal {
     this.growerThumbs = $$(CONFIG.SELECTORS.GROWER_THUMBS);
 
     this.currentOpenSrc = null;
+    this.isProcessing = false; // Flag to prevent double-clicks
     this.init();
   }
 
@@ -45,41 +46,84 @@ class Modal {
 
       const growerConfig = getGrowerConfig(src, title);
 
-      // Handle both click and touch events for mobile compatibility
+      // Single unified handler to prevent double-firing
       const handleGrowerClick = (e) => {
+        // Prevent double-processing
+        if (this.isProcessing) {
+          e.preventDefault();
+          e.stopPropagation();
+          e.stopImmediatePropagation();
+          return false;
+        }
+
+        this.isProcessing = true;
+
+        // Stop all event propagation immediately
         e.preventDefault();
         e.stopPropagation();
         e.stopImmediatePropagation();
 
+        // Reset processing flag after a short delay
+        setTimeout(() => {
+          this.isProcessing = false;
+        }, 300);
+
         if (growerConfig) {
-          // Open dedicated page in new tab
-          openInNewTab(growerConfig.page, growerConfig.page);
+          // For Nagaland and Coorg: open dedicated page in new tab ONLY
+          // Do NOT allow any navigation in current window
+          const newWindow = window.open(growerConfig.page, '_blank', 'noopener,noreferrer');
+
+          if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
+            // Popup blocked - do nothing, don't redirect
+            console.warn('Popup blocked. Please allow popups to view grower page.');
+          }
+
           return false;
         } else {
-          // Toggle modal for other growers
+          // For other growers: show modal
           if (!this.modal.hasAttribute('hidden') && this.currentOpenSrc === src) {
             this.close();
           } else {
             this.open(src, title, desc);
           }
         }
+
+        return false;
       };
 
-      thumb.addEventListener('click', handleGrowerClick, { capture: true });
-      thumb.addEventListener('touchend', handleGrowerClick, { capture: true, passive: false });
+      // Remove any existing listeners first
+      const newThumb = thumb.cloneNode(true);
+      thumb.parentNode.replaceChild(newThumb, thumb);
 
-      thumb.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          if (growerConfig) {
-            openInNewTab(growerConfig.page, growerConfig.page);
-          } else {
-            if (!this.modal.hasAttribute('hidden') && this.currentOpenSrc === src) {
-              this.close();
-            } else {
-              this.open(src, title, desc);
-            }
+      // Add single click listener (not capture phase to avoid conflicts)
+      newThumb.addEventListener('click', handleGrowerClick, { once: false });
+
+      // For touch devices, use touchstart with preventDefault to avoid double-firing
+      let touchStartTime = 0;
+      newThumb.addEventListener(
+        'touchstart',
+        (e) => {
+          touchStartTime = Date.now();
+        },
+        { passive: true }
+      );
+
+      newThumb.addEventListener(
+        'touchend',
+        (e) => {
+          // Only process if touch was quick (not a scroll)
+          const touchDuration = Date.now() - touchStartTime;
+          if (touchDuration < 300) {
+            handleGrowerClick(e);
           }
+        },
+        { passive: false }
+      );
+
+      // Keyboard support
+      newThumb.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+          handleGrowerClick(e);
         }
       });
     });
@@ -89,26 +133,16 @@ class Modal {
    * Initialize close handlers
    */
   initCloseHandlers() {
-    // Close button
     if (this.modalClose) {
       this.modalClose.addEventListener('click', () => {
         this.close();
       });
     }
 
-    // Click outside modal to close
+    // Close on background click
     if (this.modal) {
       this.modal.addEventListener('click', (e) => {
         if (e.target === this.modal) {
-          this.close();
-        }
-      });
-    }
-
-    // Click modal content to close
-    if (this.modalContent) {
-      this.modalContent.addEventListener('click', (e) => {
-        if (e.target === this.modalContent || e.target === this.modalImg) {
           this.close();
         }
       });
@@ -119,7 +153,7 @@ class Modal {
    * Initialize keyboard handlers
    */
   initKeyboardHandlers() {
-    window.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && !this.modal.hasAttribute('hidden')) {
         this.close();
       }
@@ -184,28 +218,11 @@ class Modal {
   close() {
     if (!this.modal) return;
 
-    // Animate out
     this.modal.classList.remove('open');
+    document.body.style.overflow = '';
 
-    // Small delay to allow CSS transition, then hide
     setTimeout(() => {
       this.modal.setAttribute('hidden', '');
-      document.body.style.overflow = '';
-
-      // Clean up
-      if (this.modalImg) {
-        this.modalImg.src = '';
-      }
-      if (this.modalTitle) {
-        this.modalTitle.textContent = '';
-      }
-      if (this.modalDesc) {
-        this.modalDesc.innerHTML = '';
-      }
-      if (this.modalContent) {
-        this.modalContent.style.backgroundImage = '';
-      }
-
       this.currentOpenSrc = null;
     }, CONFIG.ANIMATION.MODAL_CLOSE_DELAY);
   }
