@@ -33,11 +33,10 @@ export function initMap() {
     try {
       const L = window.L;
 
-      // Location coordinates from Google Maps link
-      // https://maps.app.goo.gl/pQGPvioV4SLEa9Jf8
+      // Location coordinates
       const location = {
-        lat: 9.4981,
-        lng: 76.3388,
+        lat: 9.75788823637409,
+        lng: 76.31795392714109,
       };
       const zoomLevel = 15;
 
