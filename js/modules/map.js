@@ -1,10 +1,10 @@
 /**
  * Map module
- * Simplified and reliable implementation
+ * Simple OpenStreetMap implementation with pin marker
  */
 
 /**
- * Initialize map after DOM and Leaflet are fully loaded
+ * Initialize map with OpenStreetMap tiles
  */
 export function initMap() {
   const mapElement = document.getElementById('map');
@@ -14,54 +14,37 @@ export function initMap() {
     return null;
   }
 
-  // Function to check if Leaflet is loaded
-  const isLeafletLoaded = () => {
-    return (
-      typeof window.L !== 'undefined' &&
-      window.L.map &&
-      window.L.tileLayer &&
-      window.L.marker &&
-      window.L.divIcon
-    );
-  };
-
-  // Wait for Leaflet
-  const waitForLeaflet = (callback, attempt = 0, maxAttempts = 50) => {
-    if (isLeafletLoaded()) {
+  // Check if Leaflet is loaded
+  const checkLeaflet = (callback, attempts = 0) => {
+    if (typeof window.L !== 'undefined' && window.L.map) {
       callback();
-      return;
-    }
-
-    if (attempt >= maxAttempts) {
-      console.error('Leaflet library failed to load');
+    } else if (attempts < 50) {
+      setTimeout(() => checkLeaflet(callback, attempts + 1), 100);
+    } else {
+      console.error('Leaflet failed to load');
       mapElement.innerHTML =
-        '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666; font-size: 14px; padding: 1rem;">Map failed to load. Please refresh the page.</div>';
-      return;
+        '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666; padding: 1rem; text-align: center;">Map failed to load. Please refresh the page.</div>';
     }
-
-    setTimeout(() => {
-      waitForLeaflet(callback, attempt + 1, maxAttempts);
-    }, 100);
   };
 
-  waitForLeaflet(() => {
+  checkLeaflet(() => {
     try {
       const L = window.L;
 
-      // Map center coordinates (Thuravoor, Alappuzha, Kerala)
-      const mapCenter = [9.757629019099083, 76.31779143641334];
-      const mapZoom = 15;
+      // Alappuzha, Kerala, India coordinates
+      const alappuzhaCoords = [9.4981, 76.3388];
+      const zoomLevel = 13;
 
-      // Initialize the map
+      // Initialize map
       const map = L.map('map', {
-        center: mapCenter,
-        zoom: mapZoom,
+        center: alappuzhaCoords,
+        zoom: zoomLevel,
         zoomControl: true,
         scrollWheelZoom: true,
       });
 
-      // Add tile layer - use OpenStreetMap as primary
-      const tileLayer = L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      // Add OpenStreetMap tile layer
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
         subdomains: 'abc',
@@ -69,27 +52,25 @@ export function initMap() {
         minZoom: 3,
       }).addTo(map);
 
-      // Create marker icon - use a simple, visible design
-      const markerIcon = L.divIcon({
-        className: 'custom-map-marker',
-        html: '<div style="background-color: #8B4513; width: 32px; height: 32px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.6);"></div>',
-        iconSize: [32, 32],
-        iconAnchor: [16, 16],
-        popupAnchor: [0, -16],
+      // Create pin marker icon
+      const pinIcon = L.divIcon({
+        className: 'map-pin-marker',
+        html: '<div style="background-color: #8B4513; width: 24px; height: 24px; border-radius: 50% 50% 50% 0; border: 3px solid #ffffff; box-shadow: 0 3px 10px rgba(0,0,0,0.5); transform: rotate(-45deg); position: relative;"><div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%) rotate(45deg); width: 8px; height: 8px; background: white; border-radius: 50%;"></div></div>',
+        iconSize: [24, 24],
+        iconAnchor: [12, 24],
+        popupAnchor: [0, -24],
       });
 
-      // Add marker immediately
-      const marker = L.marker(mapCenter, {
-        icon: markerIcon,
-        zIndexOffset: 1000,
+      // Add marker pin
+      const marker = L.marker(alappuzhaCoords, {
+        icon: pinIcon,
       }).addTo(map);
 
-      // Bind and open popup
+      // Add popup
       marker
         .bindPopup(
-          '<div style="font-weight: 600; font-size: 14px; line-height: 1.4; text-align: center;">Bamberg Global<br><span style="font-size: 12px; color: #666;">Thuravoor, Alappuzha, Kerala</span></div>',
+          '<div style="font-weight: 600; font-size: 14px; line-height: 1.4; text-align: center;">Bamberg Global<br><span style="font-size: 12px; color: #666;">Alappuzha, Kerala, India</span></div>',
           {
-            className: 'custom-popup',
             maxWidth: 200,
             closeButton: true,
             autoPan: true,
@@ -97,34 +78,26 @@ export function initMap() {
         )
         .openPopup();
 
-      // Ensure map renders properly
-      const ensureRendering = () => {
+      // Ensure proper rendering
+      setTimeout(() => {
         map.invalidateSize();
-        map.setView(mapCenter, mapZoom, { animate: false });
-        // Ensure popup is open
-        if (!marker.isPopupOpen()) {
-          marker.openPopup();
-        }
-      };
-
-      // Call after map is ready
-      setTimeout(ensureRendering, 100);
-      setTimeout(ensureRendering, 500);
+        map.setView(alappuzhaCoords, zoomLevel);
+      }, 100);
 
       // Handle window resize
       window.addEventListener('resize', () => {
         map.invalidateSize();
       });
 
-      // Store reference
+      // Store references
       window.bambergMap = map;
       window.bambergMapMarker = marker;
 
-      console.log('Map initialized successfully with marker');
+      console.log('Map initialized: Alappuzha, Kerala, India');
     } catch (error) {
       console.error('Error initializing map:', error);
       mapElement.innerHTML =
-        '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666; font-size: 14px; padding: 1rem;">Error loading map. Please refresh the page.</div>';
+        '<div style="display: flex; align-items: center; justify-content: center; height: 100%; color: #666; padding: 1rem; text-align: center;">Error loading map. Please refresh the page.</div>';
     }
   });
 

@@ -1640,20 +1640,24 @@ p {
   z-index: 400 !important;
 }
 
-.custom-map-marker {
+/* Map pin marker styling */
+.map-pin-marker {
   z-index: 1000 !important;
   position: relative !important;
   background: transparent !important;
   border: none !important;
 }
 
-.custom-map-marker > div {
+.map-pin-marker > div {
   z-index: 1000 !important;
   position: relative !important;
-  pointer-events: none;
 }
 
 /* Ensure Leaflet marker pane is visible */
+.leaflet-marker-pane {
+  z-index: 600 !important;
+}
+
 .leaflet-marker-pane img,
 .leaflet-marker-pane svg {
   z-index: 1000 !important;
