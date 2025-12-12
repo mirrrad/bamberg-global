@@ -186,13 +186,17 @@ document.addEventListener('DOMContentLoaded', function () {
     const title = t.dataset && t.dataset.title ? t.dataset.title : t.getAttribute('data-title');
     const desc = t.dataset && t.dataset.desc ? t.dataset.desc : t.getAttribute('data-desc');
 
-    // Check if this is the Nagaland grower - open in new tab
+    // Check if this is a grower that opens in a new tab
     const isNagaland = src === 'naga.jpg' || title === 'Naga Arabica';
+    const isCoorg = src === 'coorg.jpg' || title === 'Coorg — Cumbour Plantation';
 
     t.addEventListener('click', () => {
       if (isNagaland) {
         // Open Nagaland page in new tab
         window.open('nagaland.html', '_blank', 'noopener,noreferrer');
+      } else if (isCoorg) {
+        // Open Coorg page in new tab
+        window.open('coorg.html', '_blank', 'noopener,noreferrer');
       } else {
         // Toggle modal for other growers
         if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
@@ -208,6 +212,9 @@ document.addEventListener('DOMContentLoaded', function () {
         if (isNagaland) {
           // Open Nagaland page in new tab
           window.open('nagaland.html', '_blank', 'noopener,noreferrer');
+        } else if (isCoorg) {
+          // Open Coorg page in new tab
+          window.open('coorg.html', '_blank', 'noopener,noreferrer');
         } else {
           if (!modal.hasAttribute('hidden') && currentOpenSrc === src) closeModal();
           else openModal(src, title, desc);

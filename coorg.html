@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="format-detection" content="telephone=no" />
+    <title>Monsooned Malabar — Bamberg Global</title>
+    <meta
+      name="description"
+      content="Discover Monsooned Malabar coffee from Karnataka and Kerala. A distinctive coffee shaped by traditional monsooning process unique to India."
+    />
+    <link rel="canonical" href="https://www.bambergglobal.com/coorg.html" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css" />
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+      }
+
+      .grower-page {
+        position: relative;
+        min-height: 100vh;
+        background-image: url('coorg.jpg');
+        background-size: cover;
+        background-position: center;
+        background-attachment: fixed;
+        background-repeat: no-repeat;
+      }
+
+      .grower-overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          rgb(0 0 0 / 40%) 0%,
+          rgb(0 0 0 / 20%) 30%,
+          rgb(0 0 0 / 60%) 100%
+        );
+      }
+
+      .grower-content {
+        position: relative;
+        z-index: 2;
+        padding: 6rem 2rem 4rem;
+        max-width: 900px;
+        margin: 0 auto;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      .grower-header {
+        margin-bottom: 3rem;
+      }
+
+      .grower-title {
+        font-family: 'DM Serif Display', Georgia, serif;
+        font-size: clamp(2.5rem, 6vw, 4rem);
+        color: #ffffff;
+        margin: 0 0 1rem;
+        text-shadow: 0 2px 8px rgb(0 0 0 / 50%);
+        line-height: 1.1;
+      }
+
+      .grower-text {
+        background: linear-gradient(to bottom, rgb(0 0 0 / 75%), rgb(0 0 0 / 65%));
+        backdrop-filter: blur(10px);
+        color: #ffffff;
+        padding: 2.5rem;
+        border-radius: 16px;
+        box-shadow: 0 20px 60px rgb(0 0 0 / 40%);
+        flex: 1;
+      }
+
+      .grower-text p {
+        margin: 0 0 1.5rem;
+        color: rgb(255 255 255 / 95%);
+        line-height: 1.8;
+        font-size: clamp(1rem, 2.5vw, 1.15rem);
+        font-family: Manrope, system-ui, sans-serif;
+      }
+
+      .grower-text p:last-child {
+        margin-bottom: 0;
+      }
+
+      .back-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        color: #ffffff;
+        text-decoration: none;
+        font-family: Quicksand, Manrope, sans-serif;
+        font-weight: 600;
+        font-size: 1rem;
+        padding: 0.75rem 1.5rem;
+        background: rgb(255 255 255 / 15%);
+        backdrop-filter: blur(10px);
+        border: 2px solid rgb(255 255 255 / 30%);
+        border-radius: 999px;
+        transition: all 0.3s ease;
+        margin-bottom: 2rem;
+        box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+      }
+
+      .back-button:hover {
+        background: rgb(255 255 255 / 25%);
+        border-color: rgb(255 255 255 / 50%);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
+      }
+
+      .back-button svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      @media (max-width: 768px) {
+        .grower-content {
+          padding: 4rem 1.5rem 3rem;
+        }
+
+        .grower-header {
+          margin-bottom: 2rem;
+        }
+
+        .grower-text {
+          padding: 2rem 1.5rem;
+          border-radius: 12px;
+        }
+
+        .grower-text p {
+          line-height: 1.7;
+          margin-bottom: 1.25rem;
+        }
+
+        .back-button {
+          padding: 0.65rem 1.25rem;
+          font-size: 0.95rem;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .grower-content {
+          padding: 3rem 1rem 2rem;
+        }
+
+        .grower-text {
+          padding: 1.5rem 1.25rem;
+        }
+      }
+
+      /* Disable fixed background on mobile for better performance */
+      @media (max-width: 768px) {
+        .grower-page {
+          background-attachment: scroll;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="grower-page">
+      <div class="grower-overlay"></div>
+      <div class="grower-content">
+        <a href="index.html#growers" class="back-button">
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Back to Growers
+        </a>
+
+        <div class="grower-header">
+          <h1 class="grower-title">Monsooned Malabar (Arabica & Robusta)</h1>
+        </div>
+
+        <div class="grower-text">
+          <p>
+            Our Monsooned Malabar Arabica and Robusta come from the coastal coffee-growing regions
+            of Karnataka and Kerala, along India's southwestern Malabar Coast. This is one of the
+            most distinctive coffees in the world, shaped not only by where it is grown, but by a
+            rare and traditional monsooning process unique to India.
+          </p>
+          <p>
+            Coffee from this region has been traded internationally for centuries. During sea
+            voyages in the past, beans naturally absorbed moisture from the monsoon winds and sea
+            air, altering their character. Today, this effect is carefully recreated through a
+            controlled post-harvest monsooning process. After primary processing, selected Arabica
+            and Robusta beans are exposed to moisture-laden monsoon winds for several weeks in
+            specially designed, ventilated warehouses. During this time, the beans absorb humidity,
+            swell in size, and change in colour, resulting in a significant transformation of
+            flavour.
+          </p>
+          <p>
+            The coffees are grown across altitudes ranging from 900 to 1,200 metres, under partial
+            shade, in the fertile laterite and loamy soils of the Western Ghats. The region's high
+            rainfall, warm temperatures, and coastal climate strongly influence both cultivation and
+            the monsooning process.
+          </p>
+          <p>
+            Monsooned Malabar is known for its low acidity and heavy body. The Arabica typically
+            shows soft earthy notes, mild spice, toasted grain, and dark chocolate, while the
+            Robusta offers greater strength, deeper cocoa bitterness, roasted notes, tobacco, and
+            pronounced body. Both are widely used in espresso and blending, valued for the weight,
+            smoothness, and depth they add to the cup.
+          </p>
+          <p>
+            Each batch of Monsooned Malabar carries forward a centuries-old Indian coffee tradition,
+            shaped by coastal winds, seasonal rains, and careful human intervention. From the
+            Western Ghats to your cup, this coffee reflects a processing method and flavour profile
+            found nowhere else in the world.
+          </p>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
