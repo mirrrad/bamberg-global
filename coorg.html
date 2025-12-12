@@ -61,14 +61,6 @@
         background: var(--grower-overlay);
       }
 
-      .hero-content {
-        position: relative;
-        z-index: 2;
-        max-width: 1100px;
-        margin: 0 auto;
-        padding: var(--spacing-section) var(--spacing-lg);
-      }
-
       .content-section {
         max-width: 1100px;
         margin: 0 auto;
@@ -92,6 +84,31 @@
 
       .cupping-section:last-of-type {
         margin-bottom: 0;
+      }
+
+      .hero-content {
+        position: relative;
+        z-index: 2;
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: var(--spacing-section) var(--spacing-lg) var(--spacing-xxl);
+      }
+
+      .grower-logo {
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .grower-logo a {
+        display: inline-block;
+      }
+
+      .grower-logo img {
+        height: auto;
+        max-height: 80px;
+        width: auto;
+        max-width: 240px;
+        filter: brightness(0) invert(1);
+        opacity: 0.95;
       }
 
       .back-button {
@@ -183,14 +200,15 @@
       }
 
       .summary-section {
-        background: #f0f1f3;
+        background: #e8e9eb;
         border-radius: var(--radius-md);
         padding: var(--spacing-lg);
         margin-bottom: var(--spacing-lg);
-        border: 2px solid var(--color-border-light);
+        border: 2px solid #d1d3d6;
         max-width: 1000px;
         margin-left: auto;
         margin-right: auto;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
       }
 
       .cupping-section .summary-section {
@@ -221,12 +239,13 @@
       }
 
       .summary-card {
-        background: #f8f9fa;
-        border: 2px solid var(--color-border-light);
+        background: var(--color-bg-white);
+        border: 2px solid #d1d3d6;
         border-radius: var(--radius-sm);
         padding: var(--spacing-md);
         text-align: center;
         min-width: 0;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
       }
 
       .summary-label {
@@ -482,6 +501,11 @@
       }
 
       @media (max-width: 768px) {
+        .grower-logo img {
+          max-height: 60px;
+          max-width: 180px;
+        }
+
         .hero-content {
           padding: var(--spacing-lg) var(--spacing-md);
         }
@@ -504,6 +528,19 @@
     <div class="hero-wrapper">
       <div class="hero-overlay"></div>
       <div class="hero-content">
+        <div class="grower-logo">
+          <a href="index.html" class="logo" aria-label="Bamberg Global">
+            <img
+              src="bamberg logo vector.png"
+              alt="Bamberg Global"
+              class="logo-image"
+              width="320"
+              height="88"
+              loading="eager"
+            />
+          </a>
+        </div>
+
         <button type="button" class="back-button" id="back-to-growers">
           <svg
             aria-hidden="true"
@@ -522,22 +559,30 @@
         <section class="hero-section" aria-labelledby="title">
           <h1 id="title">Monsooned Malabar</h1>
           <p>
-            A coffee style found nowhere else: beans from the Malabar coast are "monsooned" in
-            ventilated warehouses, absorbing humid monsoon winds and transforming into a low-acid,
-            heavy-bodied cup. This unique processing method originated in the colonial era when
-            coffee shipped from India to Europe would naturally absorb moisture during the long sea
-            journey, developing distinctive characteristics that became highly prized.
+            Our Monsooned Malabar Arabica and Robusta come from the coastal coffee-growing regions
+            of Karnataka and Kerala, along India's southwestern Malabar Coast. This is one of the
+            most distinctive coffees in the world, shaped not only by where it is grown, but by a
+            rare and traditional monsooning process unique to India.
           </p>
           <p>
-            Today, Monsooned Malabar is intentionally produced by exposing carefully selected green
-            coffee beans to the humid monsoon winds in specially designed warehouses along the
-            Malabar coast. The beans swell, lighten in color, and undergo a chemical transformation
-            that reduces acidity while enhancing body and earthy depth. This process creates a
-            coffee profile that's smooth, heavy-bodied, and ideal for espresso and blending
-            applications.
+            Coffee from this region has been traded internationally for centuries. During sea
+            voyages in the past, beans naturally absorbed moisture from the monsoon winds and sea
+            air, altering their character. Today, this effect is carefully recreated through a
+            controlled post-harvest monsooning process. After primary processing, selected Arabica
+            and Robusta beans are exposed to moisture-laden monsoon winds for several weeks in
+            specially designed, ventilated warehouses. During this time, the beans absorb humidity,
+            swell in size, and change in colour, resulting in a significant transformation of
+            flavour.
+          </p>
+          <p>
+            The coffees are grown across altitudes ranging from
+            <strong>900 to 1,200 metres</strong>, under partial shade, in the fertile laterite and
+            loamy soils of the Western Ghats. The region's high rainfall, warm temperatures, and
+            coastal climate strongly influence both cultivation and the monsooning process.
           </p>
           <div class="chips">
             <span class="chip"><strong>Shade grown</strong> under silver oaks</span>
+            <span class="chip"><strong>Altitude</strong> 900–1,200 m</span>
             <span class="chip"><strong>Signature</strong> low acidity</span>
             <span class="chip"><strong>Texture</strong> heavier body</span>
           </div>
