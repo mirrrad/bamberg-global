@@ -112,6 +112,11 @@
         transition: all 0.3s ease;
         margin-bottom: 2rem;
         box-shadow: 0 4px 12px rgb(0 0 0 / 20%);
+        cursor: pointer;
+        /* Reset button defaults */
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
       }
 
       .back-button:hover {
@@ -173,7 +178,7 @@
     <div class="grower-page">
       <div class="grower-overlay"></div>
       <div class="grower-content">
-        <a href="index.html#growers" class="back-button">
+        <button type="button" class="back-button" id="back-to-growers">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
@@ -186,7 +191,7 @@
             <path d="M19 12H5M12 19l-7-7 7-7" />
           </svg>
           Back to Growers
-        </a>
+        </button>
 
         <div class="grower-header">
           <h1 class="grower-title">Monsooned Malabar (Arabica & Robusta)</h1>
@@ -231,5 +236,26 @@
         </div>
       </div>
     </div>
+    <script>
+      // Switch back to the original tab when clicking "Back to Growers"
+      document.getElementById('back-to-growers').addEventListener('click', function () {
+        if (window.opener) {
+          // Focus the parent window and scroll to growers section
+          window.opener.focus();
+          const growersSection = window.opener.document.getElementById('growers');
+          if (growersSection) {
+            window.opener.scrollTo({
+              top: growersSection.offsetTop - 100,
+              behavior: 'smooth',
+            });
+          }
+          // Close this window/tab
+          window.close();
+        } else {
+          // Fallback: if no opener, navigate normally
+          window.location.href = 'index.html#growers';
+        }
+      });
+    </script>
   </body>
 </html>
