@@ -1124,7 +1124,7 @@ p {
 }
 
 .cert-status.issued {
-  border: 1px solid #90EE90;
+  border: 1px solid #90ee90;
   color: #2d5016;
   background: #e8f5e9;
 }
@@ -1557,17 +1557,17 @@ p {
 }
 
 .social-link-whatsapp {
-  background: #25D366; /* WhatsApp green */
+  background: #25d366; /* WhatsApp green */
 }
 
 .social-link-whatsapp:hover {
-  background: #20BA5A;
+  background: #20ba5a;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgb(0 0 0 / 30%);
 }
 
 .social-link-linkedin {
-  background: #0077B5; /* LinkedIn blue */
+  background: #0077b5; /* LinkedIn blue */
 }
 
 .social-link-linkedin:hover {
@@ -1577,7 +1577,14 @@ p {
 }
 
 .social-link-instagram {
-  background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+  background: linear-gradient(
+    45deg,
+    #f09433 0%,
+    #e6683c 25%,
+    #dc2743 50%,
+    #cc2366 75%,
+    #bc1888 100%
+  );
 }
 
 .social-link-instagram:hover {
@@ -1725,7 +1732,7 @@ p {
   .footer-separator {
     display: none;
   }
-  
+
   .footer-company-ids {
     flex-direction: column;
     gap: 0.25rem;
@@ -1755,7 +1762,7 @@ p {
 
 /* Floating Phone badge - circular button with expand animation */
 .floating-contact {
-  background: #4A90E2; /* Vibrant blue */
+  background: #4a90e2; /* Vibrant blue */
   color: #ffffff;
   width: 48px;
   height: 48px;
@@ -1776,7 +1783,7 @@ p {
 }
 
 .floating-contact:hover {
-  background: #3A7BC8; /* Slightly darker blue on hover */
+  background: #3a7bc8; /* Slightly darker blue on hover */
   transform: translateY(-1px);
   box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
 }
@@ -1805,19 +1812,23 @@ p {
   width: 0;
   overflow: hidden;
   white-space: nowrap;
-  transition: opacity 0.3s ease 0.1s, width 0s ease 0.4s;
+  transition:
+    opacity 0.3s ease 0.1s,
+    width 0s ease 0.4s;
   font-size: 1rem;
 }
 
 .floating-contact.expanded .phone-number-text {
   opacity: 1;
   width: auto;
-  transition: opacity 0.3s ease 0.2s, width 0s ease 0s;
+  transition:
+    opacity 0.3s ease 0.2s,
+    width 0s ease 0s;
 }
 
 /* Floating Email badge - circular button */
 .floating-email {
-  background: #D4A574; /* Ochre/yellow-orange */
+  background: #d4a574; /* Ochre/yellow-orange */
   color: #ffffff;
   width: 48px;
   height: 48px;
@@ -1833,7 +1844,7 @@ p {
 }
 
 .floating-email:hover {
-  background: #C8965A; /* Slightly darker ochre on hover */
+  background: #c8965a; /* Slightly darker ochre on hover */
   transform: translateY(-1px);
   box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
 }
@@ -1846,7 +1857,7 @@ p {
 
 /* Floating WhatsApp badge - circular button */
 .floating-whatsapp {
-  background: #25D366; /* WhatsApp green */
+  background: #25d366; /* WhatsApp green */
   color: #ffffff;
   width: 48px;
   height: 48px;
@@ -1862,7 +1873,7 @@ p {
 }
 
 .floating-whatsapp:hover {
-  background: #20BA5A; /* Slightly darker green on hover */
+  background: #20ba5a; /* Slightly darker green on hover */
   transform: translateY(-1px);
   box-shadow: 0 12px 28px rgb(0 0 0 / 20%);
 }

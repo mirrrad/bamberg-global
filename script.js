@@ -316,12 +316,16 @@ document.addEventListener('DOMContentLoaded', function () {
     });
 
     // Also collapse on scroll
-    window.addEventListener('scroll', function () {
-      if (isExpanded) {
-        isExpanded = false;
-        floatingPhone.classList.remove('expanded');
-        floatingPhone.setAttribute('aria-label', 'Call us');
-      }
-    }, { passive: true });
+    window.addEventListener(
+      'scroll',
+      function () {
+        if (isExpanded) {
+          isExpanded = false;
+          floatingPhone.classList.remove('expanded');
+          floatingPhone.setAttribute('aria-label', 'Call us');
+        }
+      },
+      { passive: true }
+    );
   }
 });
