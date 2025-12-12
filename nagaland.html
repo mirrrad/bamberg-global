@@ -82,12 +82,14 @@
       }
 
       .summary-section {
-        background: var(--color-bg-white);
-        border: 2px solid var(--color-border-light);
-        border-radius: var(--radius-lg);
+        background: #f0f1f3;
+        border-radius: var(--radius-md);
         padding: var(--spacing-lg);
         margin-bottom: var(--spacing-lg);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+        border: 2px solid var(--color-border-light);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .back-button {
@@ -190,6 +192,7 @@
         display: grid;
         grid-template-columns: repeat(3, 1fr);
         gap: var(--spacing-md);
+        align-items: stretch;
       }
 
       @media (max-width: 600px) {
@@ -199,11 +202,12 @@
       }
 
       .summary-card {
-        background: var(--color-bg-white);
-        border: 1px solid var(--color-border-light);
+        background: #f8f9fa;
+        border: 2px solid var(--color-border-light);
         border-radius: var(--radius-sm);
         padding: var(--spacing-md);
         text-align: center;
+        min-width: 0;
       }
 
       .summary-label {
@@ -216,13 +220,11 @@
       }
 
       .summary-value {
-        font-size: var(--font-size-body-lg);
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
         color: var(--color-text-primary);
         margin-bottom: var(--spacing-xs);
         font-weight: 600;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
 
       .summary-value b {
@@ -551,7 +553,7 @@
           <div class="lot-header">
             <h3>Arabica PB</h3>
             <div class="score-wrapper">
-              <span class="score-badge">Score: 76.00</span>
+              <span class="score-badge">76.00</span>
               <a
                 href="cupping results/Naga PB.pdf"
                 class="pdf-link"
@@ -592,7 +594,7 @@
           <div class="lot-header">
             <h3>Arabica A</h3>
             <div class="score-wrapper">
-              <span class="score-badge">Score: 75.50</span>
+              <span class="score-badge">75.50</span>
               <a
                 href="cupping results/Naga A.pdf"
                 class="pdf-link"
@@ -633,7 +635,7 @@
           <div class="lot-header">
             <h3>Arabica AA</h3>
             <div class="score-wrapper">
-              <span class="score-badge">Score: 70.50</span>
+              <span class="score-badge">70.50</span>
               <a
                 href="cupping results/Naga AA.pdf"
                 class="pdf-link"

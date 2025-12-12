@@ -183,11 +183,14 @@
       }
 
       .summary-section {
-        background: var(--color-bg-light);
+        background: #f0f1f3;
         border-radius: var(--radius-md);
         padding: var(--spacing-lg);
         margin-bottom: var(--spacing-lg);
-        border: 1px solid var(--color-border-light);
+        border: 2px solid var(--color-border-light);
+        max-width: 1000px;
+        margin-left: auto;
+        margin-right: auto;
       }
 
       .cupping-section .summary-section {
@@ -204,8 +207,11 @@
 
       .summary-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
+        grid-template-columns: repeat(2, 1fr);
         gap: var(--spacing-md);
+        align-items: stretch;
+        max-width: 700px;
+        margin: 0 auto;
       }
 
       @media (max-width: 600px) {
@@ -215,11 +221,12 @@
       }
 
       .summary-card {
-        background: var(--color-bg-white);
-        border: 1px solid var(--color-border-light);
+        background: #f8f9fa;
+        border: 2px solid var(--color-border-light);
         border-radius: var(--radius-sm);
         padding: var(--spacing-md);
         text-align: center;
+        min-width: 0;
       }
 
       .summary-label {
@@ -232,13 +239,11 @@
       }
 
       .summary-value {
-        font-size: var(--font-size-body-lg);
+        font-size: clamp(0.875rem, 1.5vw, 1rem);
         color: var(--color-text-primary);
         margin-bottom: var(--spacing-xs);
         font-weight: 600;
         white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
       }
 
       .summary-value b {
@@ -532,9 +537,10 @@
             applications.
           </p>
           <div class="chips">
+            <span class="chip"><strong>Shade grown</strong> under forest canopy</span>
+            <span class="chip"><strong>High altitude</strong> 1,300–1,800 m</span>
             <span class="chip"><strong>Signature</strong> low acidity</span>
             <span class="chip"><strong>Texture</strong> heavier body</span>
-            <span class="chip"><strong>Use</strong> espresso + blends</span>
           </div>
         </section>
       </div>
@@ -555,11 +561,6 @@
               <div class="summary-value">Spice • dark chocolate • citrus</div>
               <div class="summary-note">Often with dry raisins, brown sugar</div>
             </div>
-            <div class="summary-card">
-              <div class="summary-label">Best Use</div>
-              <div class="summary-value">Espresso • Blends</div>
-              <div class="summary-note">Adds body and smoothness</div>
-            </div>
           </div>
         </section>
 
@@ -568,7 +569,7 @@
             <div class="lot-header">
               <h3>Arabica PB</h3>
               <div class="score-wrapper">
-                <span class="score-badge">Score: 71.25</span>
+                <span class="score-badge">71.25</span>
                 <a
                   href="cupping results/MM Arabica PB.pdf"
                   class="pdf-link"
@@ -611,7 +612,7 @@
             <div class="lot-header">
               <h3>Arabica A</h3>
               <div class="score-wrapper">
-                <span class="score-badge">Score: 69.50</span>
+                <span class="score-badge">69.50</span>
                 <a
                   href="cupping results/MM Arabica A.pdf"
                   class="pdf-link"
@@ -656,7 +657,7 @@
             <div class="lot-header">
               <h3>Arabica AA</h3>
               <div class="score-wrapper">
-                <span class="score-badge">Score: 67.50</span>
+                <span class="score-badge">67.50</span>
                 <a
                   href="cupping results/MM Arabica AA.pdf"
                   class="pdf-link"
@@ -712,11 +713,6 @@
               <div class="summary-value">Cocoa • roasted nuts • caramel</div>
               <div class="summary-note">Often with malt, cedar notes</div>
             </div>
-            <div class="summary-card">
-              <div class="summary-label">Best Use</div>
-              <div class="summary-value">Espresso • Blends</div>
-              <div class="summary-note">Weight + crema builder</div>
-            </div>
           </div>
         </section>
 
@@ -725,7 +721,7 @@
             <div class="lot-header">
               <h3>Robusta PB</h3>
               <div class="score-wrapper">
-                <span class="score-badge">Score: 70.00</span>
+                <span class="score-badge">70.00</span>
                 <a
                   href="cupping results/MM Robusta PB.pdf"
                   class="pdf-link"
@@ -766,7 +762,7 @@
             <div class="lot-header">
               <h3>Robusta A</h3>
               <div class="score-wrapper">
-                <span class="score-badge">Score: 68.50</span>
+                <span class="score-badge">68.50</span>
                 <a
                   href="cupping results/MM Robusta A.pdf"
                   class="pdf-link"
@@ -811,7 +807,7 @@
             <div class="lot-header">
               <h3>Robusta AA</h3>
               <div class="score-wrapper">
-                <span class="score-badge">Score: 69.50</span>
+                <span class="score-badge">69.50</span>
                 <a
                   href="cupping results/MM Robusta AA.pdf"
                   class="pdf-link"
