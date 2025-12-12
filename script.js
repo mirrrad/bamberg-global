@@ -185,19 +185,33 @@ document.addEventListener('DOMContentLoaded', function () {
     const src = t.getAttribute('data-full');
     const title = t.dataset && t.dataset.title ? t.dataset.title : t.getAttribute('data-title');
     const desc = t.dataset && t.dataset.desc ? t.dataset.desc : t.getAttribute('data-desc');
+
+    // Check if this is the Nagaland grower - open in new tab
+    const isNagaland = src === 'naga.jpg' || title === 'Naga Arabica';
+
     t.addEventListener('click', () => {
-      // toggle if same thumb clicked; open otherwise
-      if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
-        closeModal();
+      if (isNagaland) {
+        // Open Nagaland page in new tab
+        window.open('nagaland.html', '_blank', 'noopener,noreferrer');
       } else {
-        openModal(src, title, desc);
+        // Toggle modal for other growers
+        if (!modal.hasAttribute('hidden') && currentOpenSrc === src) {
+          closeModal();
+        } else {
+          openModal(src, title, desc);
+        }
       }
     });
     t.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
         e.preventDefault();
-        if (!modal.hasAttribute('hidden') && currentOpenSrc === src) closeModal();
-        else openModal(src, title, desc);
+        if (isNagaland) {
+          // Open Nagaland page in new tab
+          window.open('nagaland.html', '_blank', 'noopener,noreferrer');
+        } else {
+          if (!modal.hasAttribute('hidden') && currentOpenSrc === src) closeModal();
+          else openModal(src, title, desc);
+        }
       }
     });
   });
