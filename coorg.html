@@ -64,6 +64,10 @@
         -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
         user-select: none;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        position: fixed;
+        top: 120px;
+        left: var(--spacing-lg);
+        z-index: 999;
       }
 
       .back-button:hover {
@@ -665,8 +669,7 @@
         }
 
         .back-button {
-          position: fixed !important;
-          top: 80px !important;
+          top: 90px !important;
           left: var(--spacing-md) !important;
           padding: 0.875rem var(--spacing-md);
           font-size: clamp(0.875rem, 3vw, 1rem);
@@ -685,12 +688,7 @@
     <div class="grower-page">
       <div class="content-section">
         <!-- Back button positioned absolutely -->
-        <button
-          type="button"
-          class="back-button"
-          id="back-to-growers"
-          style="position: fixed; top: 100px; left: var(--spacing-lg); z-index: 100"
-        >
+        <button type="button" class="back-button" id="back-to-growers">
           <svg
             aria-hidden="true"
             viewBox="0 0 24 24"
