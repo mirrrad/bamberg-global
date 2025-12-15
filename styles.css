@@ -442,10 +442,9 @@ p {
 
 .dropdown-menu {
   position: absolute;
-  top: 100%;
+  top: calc(100% + 0.25rem);
   left: 50%;
   transform: translateX(-50%);
-  margin-top: 0.5rem;
   background: var(--color-bg-white);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
@@ -462,13 +461,11 @@ p {
     transform var(--transition-normal);
   z-index: 1001;
   pointer-events: none;
-  /* Add padding to top to create hover gap */
-  padding-top: 0.75rem;
-  margin-top: 0.25rem;
 }
 
 .nav-item-dropdown:hover .dropdown-menu,
-.nav-item-dropdown.active .dropdown-menu {
+.nav-item-dropdown.active .dropdown-menu,
+.nav-item-dropdown .dropdown-menu:hover {
   opacity: 1;
   visibility: visible;
   transform: translateX(-50%) translateY(0);
@@ -476,7 +473,7 @@ p {
 }
 
 /* Create hover bridge between link and dropdown */
-.nav-item-dropdown::before {
+.nav-item-dropdown::after {
   content: '';
   position: absolute;
   top: 100%;
