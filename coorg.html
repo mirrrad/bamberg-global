@@ -42,67 +42,36 @@
         width: 100%;
       }
 
-      .grower-hero {
-        position: relative;
-        background-image: url('coorg.jpg');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        min-height: 80vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-bottom: 3px solid rgba(255, 255, 255, 0.3);
-      }
-
-      .grower-hero-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgb(14 18 20 / 72%) 0%,
-          rgb(14 18 20 / 45%) 35%,
-          rgb(14 18 20 / 85%) 100%
-        );
-      }
-
-      .grower-hero-content {
-        position: relative;
-        z-index: 2;
-        max-width: 1100px;
-        width: 100%;
-        padding: var(--spacing-section) var(--spacing-lg) var(--spacing-xxl);
-        margin: 0 auto;
-      }
-
       .back-button {
         display: inline-flex;
         align-items: center;
         gap: var(--spacing-xs);
         padding: 0.75rem var(--spacing-md);
         min-height: 44px;
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(10px);
-        border: 2px solid rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(0, 0, 0, 0.1);
         border-radius: var(--radius-pill);
-        color: var(--color-bg-white);
+        color: var(--color-text-primary);
         text-decoration: none;
         font-family: var(--font-accent);
         font-weight: 600;
         font-size: var(--font-size-body);
-        margin-bottom: var(--spacing-lg);
         transition: all var(--transition-normal);
         cursor: pointer;
         appearance: none;
         touch-action: manipulation;
-        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+        -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
         user-select: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       }
 
       .back-button:hover {
-        background: rgba(255, 255, 255, 0.25);
-        border-color: rgba(255, 255, 255, 0.5);
+        background: var(--color-bg-white);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
         transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
       }
 
       .back-button svg {
@@ -110,178 +79,309 @@
         height: 20px;
       }
 
-      .hero-section {
-        background: rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(6px);
-        border-radius: var(--radius-lg);
+      .full-width-image {
+        width: 100%;
+        height: 60vh;
+        min-height: 500px;
+        object-fit: cover;
+        display: block;
+        margin: 0;
+      }
+
+      .image-section {
+        position: relative;
+        width: 100%;
+        margin: 0;
+      }
+
+      .image-overlay-text {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
         padding: var(--spacing-xl);
-        box-shadow: var(--shadow-lg);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        text-align: left;
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+        color: white;
       }
 
-      .hero-section h1 {
-        font-family: var(--font-serif);
-        font-size: var(--font-size-h1);
-        color: var(--color-bg-white);
-        margin: 0 0 var(--spacing-md);
-        text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
+      .image-overlay-text h2 {
+        color: white;
+        margin-bottom: var(--spacing-sm);
+        font-size: clamp(2rem, 5vw, 3rem);
       }
 
-      .hero-section p {
+      .image-overlay-text p {
         color: rgba(255, 255, 255, 0.95);
-        font-size: var(--font-size-body);
-        line-height: 1.7;
-        margin-bottom: var(--spacing-md);
-        text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
-        max-width: 800px;
-      }
-
-      .hero-section p:last-of-type {
-        margin-bottom: var(--spacing-lg);
-      }
-
-      .chips {
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--spacing-xs);
-        margin-top: var(--spacing-md);
-      }
-
-      .chip {
-        background: rgba(255, 255, 255, 0.2);
-        border: 1px solid rgba(255, 255, 255, 0.3);
-        padding: 0.5rem 0.75rem;
-        border-radius: var(--radius-pill);
-        font-size: var(--font-size-body-sm);
-        color: var(--color-bg-white);
-        font-family: var(--font-accent);
-        text-shadow: 0 1px 2px rgb(0 0 0 / 30%);
-      }
-
-      .chip strong {
-        color: var(--color-bg-white);
-        font-weight: 700;
+        margin: 0;
+        max-width: 600px;
       }
 
       .content-section {
-        max-width: 1100px;
+        max-width: 1400px;
         margin: 0 auto;
-        padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
-        background-color: var(--color-bg-light);
-      }
-
-      .cupping-section {
-        background: var(--color-bg-white);
-        border: 2px solid var(--color-border-light);
-        border-radius: var(--radius-lg);
-        padding: var(--spacing-xl);
-        margin-bottom: var(--spacing-xl);
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-        max-width: 1000px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      .cupping-section:last-of-type {
-        margin-bottom: 0;
+        padding: 0;
+        background-color: var(--color-bg-white);
       }
 
       .section-title {
         font-family: var(--font-serif);
         font-size: var(--font-size-h2);
         color: var(--color-text-primary);
-        margin: 0 0 var(--spacing-lg);
-        text-align: center;
+        margin: 0;
+        text-align: left;
+        max-width: 800px;
       }
 
-      .summary-section {
-        background: #e8e9eb;
-        border-radius: var(--radius-md);
-        padding: var(--spacing-lg);
-        margin-bottom: var(--spacing-lg);
-        border: 2px solid #d1d3d6;
+      .text-section {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-lg);
+      }
+
+      .text-section-wide {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-lg);
+      }
+
+      .story-copy h3 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        margin: 0 0 var(--spacing-md);
+        color: var(--color-text-primary);
+        line-height: 1.2;
+      }
+
+      .story-copy p {
+        margin: 0 0 var(--spacing-md);
+        color: var(--color-text-secondary);
+        line-height: 1.85;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+      }
+
+      .story-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      .story-copy p.lead {
+        font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+        line-height: 1.7;
+        color: var(--color-text-primary);
+        font-weight: 300;
+      }
+
+      .story-media {
         width: 100%;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        margin: 0;
+        position: relative;
       }
 
-      .summary-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--spacing-md);
-        align-items: stretch;
+      .story-media img {
         width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
       }
 
-      @media (max-width: 600px) {
-        .summary-grid {
-          grid-template-columns: 1fr;
-        }
+      .split-layout .story-media img {
+        max-height: 500px;
+        object-fit: cover;
       }
 
-      .summary-card {
-        background: var(--color-bg-white);
-        border: 2px solid #d1d3d6;
-        border-radius: var(--radius-sm);
-        padding: var(--spacing-md);
-        text-align: center;
-        min-width: 0;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-      }
-
-      .summary-label {
+      .media-caption {
+        margin-top: var(--spacing-xs);
         color: var(--color-text-muted);
+        font-size: var(--font-size-body-sm);
+        font-style: italic;
+        text-align: center;
+        padding: 0 var(--spacing-lg);
+      }
+
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-lg);
+      }
+
+      .split-layout.reverse {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .split-layout .story-media {
+        order: 2;
+      }
+
+      .split-layout.reverse .story-media {
+        order: 1;
+      }
+
+      .split-layout .story-copy {
+        order: 1;
+      }
+
+      .split-layout.reverse .story-copy {
+        order: 2;
+      }
+
+      .at-a-glance {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-border-light);
+      }
+
+      .glance-item {
+        display: flex;
+        flex-direction: column;
+        gap: var(--spacing-xs);
+      }
+
+      .glance-item .k {
         font-size: var(--font-size-eyebrow);
         text-transform: uppercase;
-        letter-spacing: 0.1em;
-        margin-bottom: var(--spacing-xs);
+        letter-spacing: 0.12em;
+        color: var(--color-text-muted);
         font-family: var(--font-accent);
       }
 
-      .summary-value {
-        font-size: clamp(0.875rem, 1.5vw, 1rem);
+      .glance-item .v {
         color: var(--color-text-primary);
-        margin-bottom: var(--spacing-xs);
         font-weight: 600;
+        line-height: 1.4;
+        font-size: var(--font-size-body);
       }
 
-      .summary-value b {
-        color: var(--color-primary);
-        font-weight: 600;
+      .taste-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
+        margin-top: var(--spacing-md);
       }
 
-      .summary-note {
-        color: var(--color-text-muted);
+      .taste-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: var(--spacing-sm);
+        align-items: center;
+      }
+
+      .taste-row .label {
+        color: var(--color-text-primary);
+        font-family: var(--font-accent);
+        font-weight: 650;
+      }
+
+      .taste-row .bar {
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background: var(--color-bg-light);
+        border: 1px solid var(--color-border-light);
+        overflow: hidden;
+      }
+
+      .taste-row .fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+        border-radius: var(--radius-pill);
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(2, auto);
+        gap: 0;
+        margin: 0;
+        width: 100%;
+      }
+
+      .gallery-grid figure {
+        margin: 0;
+        border-radius: 0;
+        overflow: hidden;
+        border: none;
+        background: transparent;
+        min-height: 300px;
+        position: relative;
+      }
+
+      .gallery-grid .g2 {
+        min-height: 500px;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .gallery-grid .g2 img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-grid figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: var(--spacing-md);
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 100%);
+        color: rgba(255, 255, 255, 0.95);
         font-size: var(--font-size-body-sm);
+      }
+
+      .gallery-grid .g1 {
+        grid-column: 1 / span 6;
+        grid-row: 1;
+      }
+
+      .gallery-grid .g2 {
+        grid-column: 7 / span 6;
+        grid-row: 1 / span 2;
+      }
+
+      .gallery-grid .g3 {
+        grid-column: 1 / span 4;
+        grid-row: 2;
+      }
+
+      .gallery-grid .g4 {
+        grid-column: 5 / span 6;
+        grid-row: 2;
       }
 
       .lots-grid {
         display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--spacing-md);
-        width: 100%;
-      }
-
-      @media (max-width: 900px) {
-        .lots-grid {
-          grid-template-columns: 1fr;
-        }
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin: 0;
+        max-width: 100%;
       }
 
       .lot-card {
-        background: var(--color-bg-white);
-        border: 1px solid var(--color-border-light);
-        border-radius: var(--radius-md);
-        padding: var(--spacing-md);
-        box-shadow: var(--shadow-sm);
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--color-border-light);
+        border-radius: 0;
+        padding: var(--spacing-xl) 0;
+        box-shadow: none;
         transition: all var(--transition-normal);
       }
 
+      .lot-card:last-child {
+        border-bottom: none;
+      }
+
       .lot-card:hover {
-        box-shadow: var(--shadow-md);
-        transform: translateY(-2px);
+        background: transparent;
+        transform: none;
       }
 
       .lot-header {
@@ -302,34 +402,36 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 44px;
-        height: 44px;
-        min-width: 44px;
-        min-height: 44px;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
         color: var(--color-text-muted);
         text-decoration: none;
-        transition: color 0.2s ease;
+        transition: all 0.2s ease;
         touch-action: manipulation;
         -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
         border-radius: var(--radius-sm);
+        background: transparent;
       }
 
       .pdf-link:hover {
         color: var(--color-primary);
-        background: rgba(139, 69, 19, 0.05);
+        background: rgba(139, 69, 19, 0.08);
+        transform: scale(1.05);
       }
 
       .pdf-link svg {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
       }
 
       .lot-card h3 {
         font-family: var(--font-serif);
-        font-size: var(--font-size-h4);
+        font-size: clamp(1.2rem, 1.8vw, 1.6rem);
         color: var(--color-text-primary);
         margin: 0;
-        white-space: nowrap;
+        line-height: 1.2;
       }
 
       .score-badge {
@@ -384,21 +486,34 @@
         font-weight: 600;
       }
 
+      .lot-card details {
+        margin-top: var(--spacing-sm);
+        border-top: 1px solid var(--color-border-light);
+        padding-top: var(--spacing-sm);
+      }
+
+      .lot-card summary {
+        cursor: pointer;
+        font-family: var(--font-accent);
+        font-weight: 650;
+        color: var(--color-text-primary);
+      }
+
+      .lot-card summary:hover {
+        color: var(--color-primary);
+      }
+
       .cta-section {
         margin-top: var(--spacing-xl);
-        background: var(--color-bg-light);
-        border: 1px solid var(--color-border-light);
-        border-radius: var(--radius-lg);
-        padding: var(--spacing-xl);
+        background: transparent;
+        border: none;
+        padding: var(--spacing-xl) 0;
         display: flex;
         flex-direction: column;
         align-items: center;
         justify-content: center;
         gap: var(--spacing-lg);
         text-align: center;
-        max-width: 1000px;
-        margin-left: auto;
-        margin-right: auto;
       }
 
       .cta-content h3 {
@@ -455,45 +570,66 @@
         padding: var(--spacing-md) 0;
       }
 
+      @media (max-width: 900px) {
+        .split-layout,
+        .split-layout.reverse {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-lg);
+        }
+
+        .split-layout .story-media,
+        .split-layout.reverse .story-media {
+          order: 1;
+        }
+
+        .split-layout .story-copy,
+        .split-layout.reverse .story-copy {
+          order: 2;
+        }
+
+        .at-a-glance {
+          grid-template-columns: 1fr;
+        }
+
+        .taste-row {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+
+        .gallery-grid .g1,
+        .gallery-grid .g2,
+        .gallery-grid .g3,
+        .gallery-grid .g4 {
+          grid-column: 1;
+          grid-row: auto;
+          min-height: 300px;
+        }
+
+        .full-width-image {
+          height: 50vh;
+          min-height: 400px;
+        }
+
+        .text-section,
+        .text-section-wide {
+          padding: var(--spacing-xl) var(--spacing-md);
+        }
+      }
+
       @media (max-width: 768px) {
-        .grower-hero {
-          min-height: 70vh;
-        }
-
-        .grower-hero-content {
-          padding: var(--spacing-lg) var(--spacing-md);
-        }
-
-        .hero-section {
-          padding: var(--spacing-md);
-        }
-
-        .hero-section h1 {
-          font-size: clamp(1.75rem, 8vw, 2.5rem);
-        }
-
-        .hero-section p {
-          font-size: clamp(0.9375rem, 4vw, 1rem);
-        }
-
         .content-section {
-          padding: var(--spacing-lg) var(--spacing-md);
+          padding: 0;
           width: 100%;
           box-sizing: border-box;
         }
 
-        .cupping-section {
-          margin-left: 0;
-          margin-right: 0;
-          width: 100%;
-          box-sizing: border-box;
-        }
-
-        .summary-section {
-          margin-left: 0;
-          margin-right: 0;
-          width: 100%;
-          box-sizing: border-box;
+        .split-layout,
+        .split-layout.reverse {
+          padding: var(--spacing-xl) var(--spacing-md);
         }
 
         .lots-grid {
@@ -521,13 +657,11 @@
         }
 
         .back-button {
+          position: fixed !important;
+          top: 80px !important;
+          left: var(--spacing-md) !important;
           padding: 0.875rem var(--spacing-md);
           font-size: clamp(0.875rem, 3vw, 1rem);
-        }
-
-        .chip {
-          padding: 0.625rem 1rem;
-          font-size: clamp(0.8125rem, 3vw, 0.875rem);
         }
 
         .btn-primary {
@@ -539,41 +673,59 @@
   </head>
   <body>
     <div class="grower-page">
-      <div class="grower-hero">
-        <div class="grower-hero-overlay"></div>
-        <div class="grower-hero-content">
-          <button type="button" class="back-button" id="back-to-growers">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            Back to Growers
-          </button>
+      <div class="content-section">
+        <!-- Back button positioned absolutely -->
+        <button
+          type="button"
+          class="back-button"
+          id="back-to-growers"
+          style="position: fixed; top: 100px; left: var(--spacing-lg); z-index: 100"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Back to Growers
+        </button>
 
-          <section class="hero-section" aria-labelledby="title">
-            <h1 id="title">Monsooned Malabar</h1>
+        <!-- Full-width hero image with overlay text -->
+        <div class="image-section">
+          <img
+            src="coorg.jpg"
+            alt="Coffee plantation in Coorg, Karnataka"
+            class="full-width-image"
+            loading="lazy"
+          />
+          <div class="image-overlay-text">
+            <h2>Monsooned Malabar</h2>
             <p>
-              Our Monsooned Malabar Arabica and Robusta come from the coastal coffee-growing regions
-              of Karnataka and Kerala, along India's southwestern Malabar Coast. This is one of the
-              most distinctive coffees in the world, shaped not only by where it is grown, but by a
-              rare and traditional monsooning process unique to India.
+              Coastal-grown Arabica and Robusta from Karnataka and Kerala, transformed through a
+              traditional warehouse monsooning process unique to India.
+            </p>
+          </div>
+        </div>
+
+        <!-- Where it grows section -->
+        <div class="split-layout">
+          <div class="story-copy">
+            <h3>Where it grows</h3>
+            <p class="lead">
+              Our Monsooned Malabar comes from the coastal coffee-growing regions of Karnataka and
+              Kerala, along India's southwestern Malabar Coast.
             </p>
             <p>
               Coffee from this region has been traded internationally for centuries. During sea
               voyages in the past, beans naturally absorbed moisture from the monsoon winds and sea
               air, altering their character. Today, this effect is carefully recreated through a
-              controlled post-harvest monsooning process. After primary processing, selected Arabica
-              and Robusta beans are exposed to moisture-laden monsoon winds for several weeks in
-              specially designed, ventilated warehouses. During this time, the beans absorb
-              humidity, swell in size, and change in colour, resulting in a significant
-              transformation of flavour.
+              controlled post-harvest monsooning process in specially designed, ventilated
+              warehouses.
             </p>
             <p>
               The coffees are grown across altitudes ranging from
@@ -582,42 +734,135 @@
               rainfall, warm temperatures, and coastal climate strongly influence both cultivation
               and the monsooning process.
             </p>
-            <div class="chips">
-              <span class="chip"><strong>Shade grown</strong> under silver oaks</span>
-              <span class="chip"
-                ><strong>Altitude</strong> <span class="no-phone">900–1,200</span> m</span
-              >
-              <span class="chip"><strong>Signature</strong> low acidity</span>
-              <span class="chip"><strong>Texture</strong> heavier body</span>
+
+            <div class="at-a-glance" aria-label="At a glance">
+              <div class="glance-item">
+                <div class="k">Altitude</div>
+                <div class="v"><span class="no-phone">900–1,200</span> m</div>
+              </div>
+              <div class="glance-item">
+                <div class="k">System</div>
+                <div class="v">Shade-grown + monsooning</div>
+              </div>
+              <div class="glance-item">
+                <div class="k">Process</div>
+                <div class="v">Warehouse monsooning (4–6 weeks)</div>
+              </div>
+              <div class="glance-item">
+                <div class="k">Character</div>
+                <div class="v">Low acidity • heavy body • spice</div>
+              </div>
             </div>
-          </section>
+          </div>
+          <div class="story-media">
+            <img
+              src="coorg-detail-1.jpg"
+              alt="Coffee cherries and monsooning process"
+              loading="lazy"
+            />
+            <div class="media-caption">
+              Cumbour Plantation, Coorg — shade-grown coffee before monsooning.
+            </div>
+          </div>
         </div>
-      </div>
 
-      <div class="content-section">
-        <div class="cupping-section">
-          <section class="summary-section">
-            <h3 class="section-title">Arabica Cupping Snapshot</h3>
-            <div class="summary-grid">
-              <div class="summary-card">
-                <div class="summary-label">Taste Range</div>
-                <div class="summary-value"><b>67.5–71.25</b> / 100</div>
-                <div class="summary-note">PB scored highest</div>
+        <!-- Full-width image break -->
+        <div class="image-section">
+          <img
+            src="coorg-gallery-1.jpg"
+            alt="Monsooning warehouse process"
+            class="full-width-image"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- How it tastes section -->
+        <div class="split-layout reverse">
+          <div class="story-media">
+            <img src="coorg-gallery-2.jpg" alt="Coffee tasting and cupping" loading="lazy" />
+            <div class="media-caption">
+              Monsooned beans develop low acidity, heavy body, and distinctive spice notes.
+            </div>
+          </div>
+          <div class="story-copy">
+            <h3>How it tastes</h3>
+            <p class="lead">
+              The monsooning process transforms the coffee, reducing acidity and developing a
+              heavier, smoother body with distinctive spice and dark chocolate notes.
+            </p>
+
+            <div class="taste-grid" aria-label="Tasting attributes">
+              <div class="taste-row">
+                <div class="label">Body & weight</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 85%"></div>
+                </div>
               </div>
-              <div class="summary-card">
-                <div class="summary-label">Signature Notes</div>
-                <div class="summary-value">Spice • dark chocolate • citrus</div>
-                <div class="summary-note">Often with dry raisins, brown sugar</div>
+              <div class="taste-row">
+                <div class="label">Spice complexity</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 75%"></div>
+                </div>
               </div>
-              <div class="summary-card">
-                <div class="summary-label">Best Use</div>
-                <div class="summary-value">Espresso • Blends</div>
-                <div class="summary-note">Adds body and smoothness</div>
+              <div class="taste-row">
+                <div class="label">Dark chocolate</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 70%"></div>
+                </div>
+              </div>
+              <div class="taste-row">
+                <div class="label">Acidity</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 25%"></div>
+                </div>
               </div>
             </div>
-          </section>
 
-          <section class="lots-grid" aria-label="Monsooned Malabar cupping results">
+            <p style="margin-top: var(--spacing-md)">
+              <b>Best use:</b> Espresso and blends, where body, crema, and low acidity add weight
+              and smoothness.
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo gallery -->
+        <div class="text-section-wide">
+          <h2 class="section-title" style="margin-bottom: var(--spacing-lg)">On the ground</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="g1">
+            <img src="coorg-gallery-1.jpg" alt="Coffee plantation landscape" loading="lazy" />
+            <figcaption>Cumbour Plantation — shade-grown coffee under silver oaks.</figcaption>
+          </figure>
+          <figure class="g2">
+            <img src="coorg-gallery-2.jpg" alt="Monsooning warehouse" loading="lazy" />
+            <figcaption>Warehouse monsooning — beans exposed to moisture-laden winds.</figcaption>
+          </figure>
+          <figure class="g3">
+            <img src="coorg-gallery-3.jpg" alt="Coffee processing" loading="lazy" />
+            <figcaption>Processing and quality control.</figcaption>
+          </figure>
+          <figure class="g4">
+            <img src="coorg-gallery-4.jpg" alt="Coffee drying" loading="lazy" />
+            <figcaption>Drying and preparation for export.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Available lots section - Arabica -->
+        <div class="text-section-wide">
+          <h2
+            class="section-title"
+            style="margin-top: var(--spacing-xxl); margin-bottom: var(--spacing-xl)"
+          >
+            Available lots — Arabica
+          </h2>
+        </div>
+        <div class="text-section-wide">
+          <section
+            class="lots-grid"
+            aria-label="Monsooned Malabar Arabica cupping results"
+            style="max-width: 1000px; margin: 0 auto"
+          >
             <article class="lot-card" data-score="71.25">
               <div class="lot-header">
                 <h3>Arabica PB</h3>
@@ -628,7 +873,8 @@
                     class="pdf-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View cupping results PDF"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -652,13 +898,18 @@
                 <div class="score-bar-fill" style="width: 71.25%"></div>
               </div>
               <p><strong>Profile:</strong> citrus acidity, low-medium body, smooth mouthfeel.</p>
-              <ul>
-                <li>
-                  <strong>Aroma:</strong> dry raisins, brown sugar, spice, citrus, dark chocolate
-                </li>
-                <li><strong>Flavour:</strong> spice + dry raisins + dark chocolate; citrus lift</li>
-                <li><strong>Finish:</strong> roasted nuts with a slightly bitter edge</li>
-              </ul>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li>
+                    <strong>Aroma:</strong> dry raisins, brown sugar, spice, citrus, dark chocolate
+                  </li>
+                  <li>
+                    <strong>Flavour:</strong> spice + dry raisins + dark chocolate; citrus lift
+                  </li>
+                  <li><strong>Finish:</strong> roasted nuts with a slightly bitter edge</li>
+                </ul>
+              </details>
             </article>
 
             <article class="lot-card" data-score="69.5">
@@ -671,7 +922,8 @@
                     class="pdf-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View cupping results PDF"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -698,14 +950,17 @@
                 <strong>Profile:</strong> medium body; citrus acidity; sweet caramel/chocolate
                 frame.
               </p>
-              <ul>
-                <li>
-                  <strong>Aroma:</strong> caramel, brown sugar, chocolate, spice; citrus/stone
-                  fruits
-                </li>
-                <li><strong>Flavour:</strong> roasted nuts, citrus, cedar; berry-like hint</li>
-                <li><strong>Finish:</strong> roasted-nuts aftertaste</li>
-              </ul>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li>
+                    <strong>Aroma:</strong> caramel, brown sugar, chocolate, spice; citrus/stone
+                    fruits
+                  </li>
+                  <li><strong>Flavour:</strong> roasted nuts, citrus, cedar; berry-like hint</li>
+                  <li><strong>Finish:</strong> roasted-nuts aftertaste</li>
+                </ul>
+              </details>
             </article>
 
             <article class="lot-card" data-score="67.5">
@@ -718,7 +973,8 @@
                     class="pdf-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View cupping results PDF"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -745,40 +1001,35 @@
                 <strong>Profile:</strong> medium body with a slight dry mouthfeel; woody-chocolate
                 lean.
               </p>
-              <ul>
-                <li>
-                  <strong>Aroma:</strong> roasted nuts, citrus, chocolate; woody/herbal + spice
-                </li>
-                <li><strong>Flavour:</strong> caramel + dark chocolate; mild berry</li>
-                <li><strong>Finish:</strong> roasted nuts with woody finish</li>
-              </ul>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li>
+                    <strong>Aroma:</strong> roasted nuts, citrus, chocolate; woody/herbal + spice
+                  </li>
+                  <li><strong>Flavour:</strong> caramel + dark chocolate; mild berry</li>
+                  <li><strong>Finish:</strong> roasted nuts with woody finish</li>
+                </ul>
+              </details>
             </article>
           </section>
         </div>
 
-        <div class="cupping-section">
-          <section class="summary-section">
-            <h3 class="section-title">Robusta Cupping Snapshot</h3>
-            <div class="summary-grid">
-              <div class="summary-card">
-                <div class="summary-label">Taste Range</div>
-                <div class="summary-value"><b>68.5–70.0</b> / 100</div>
-                <div class="summary-note">PB scored highest</div>
-              </div>
-              <div class="summary-card">
-                <div class="summary-label">Signature Notes</div>
-                <div class="summary-value">Cocoa • roasted nuts • caramel</div>
-                <div class="summary-note">Often with malt, cedar notes</div>
-              </div>
-              <div class="summary-card">
-                <div class="summary-label">Best Use</div>
-                <div class="summary-value">Espresso • Blends</div>
-                <div class="summary-note">Weight + crema builder</div>
-              </div>
-            </div>
-          </section>
-
-          <section class="lots-grid" aria-label="Monsooned Malabar robusta cupping results">
+        <!-- Available lots section - Robusta -->
+        <div class="text-section-wide">
+          <h2
+            class="section-title"
+            style="margin-top: var(--spacing-xxl); margin-bottom: var(--spacing-xl)"
+          >
+            Available lots — Robusta
+          </h2>
+        </div>
+        <div class="text-section-wide">
+          <section
+            class="lots-grid"
+            aria-label="Monsooned Malabar Robusta cupping results"
+            style="max-width: 1000px; margin: 0 auto"
+          >
             <article class="lot-card" data-score="70">
               <div class="lot-header">
                 <h3>Robusta PB</h3>
@@ -789,7 +1040,8 @@
                     class="pdf-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View cupping results PDF"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -813,13 +1065,18 @@
                 <div class="score-bar-fill" style="width: 70%"></div>
               </div>
               <p><strong>Profile:</strong> low-medium body; sweet with cocoa + roasted depth.</p>
-              <ul>
-                <li>
-                  <strong>Aroma:</strong> chocolate, caramel, malt; roasted nuts; slight fruity
-                </li>
-                <li><strong>Flavour:</strong> dark chocolate, cocoa, roasted nuts; cedar + malt</li>
-                <li><strong>Finish:</strong> chocolate + nutty aftertaste</li>
-              </ul>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li>
+                    <strong>Aroma:</strong> chocolate, caramel, malt; roasted nuts; slight fruity
+                  </li>
+                  <li>
+                    <strong>Flavour:</strong> dark chocolate, cocoa, roasted nuts; cedar + malt
+                  </li>
+                  <li><strong>Finish:</strong> chocolate + nutty aftertaste</li>
+                </ul>
+              </details>
             </article>
 
             <article class="lot-card" data-score="68.5">
@@ -832,7 +1089,8 @@
                     class="pdf-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View cupping results PDF"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -859,13 +1117,19 @@
                 <strong>Profile:</strong> slightly thinner body; cocoa-heavy with roasted grain
                 notes.
               </p>
-              <ul>
-                <li>
-                  <strong>Aroma:</strong> roasted nuts, cocoa, dark chocolate; malt/cereally; cedar
-                </li>
-                <li><strong>Flavour:</strong> roasted nuts + cocoa; slight "immature bean" note</li>
-                <li><strong>Finish:</strong> fast diminishing cocoa-like aftertaste</li>
-              </ul>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li>
+                    <strong>Aroma:</strong> roasted nuts, cocoa, dark chocolate; malt/cereally;
+                    cedar
+                  </li>
+                  <li>
+                    <strong>Flavour:</strong> roasted nuts + cocoa; slight "immature bean" note
+                  </li>
+                  <li><strong>Finish:</strong> fast diminishing cocoa-like aftertaste</li>
+                </ul>
+              </details>
             </article>
 
             <article class="lot-card" data-score="69.5">
@@ -878,7 +1142,8 @@
                     class="pdf-link"
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="View cupping results PDF"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -904,34 +1169,43 @@
               <p>
                 <strong>Profile:</strong> caramel-chocolate frame with roasted-nut depth (AA grade).
               </p>
-              <ul>
-                <li><strong>Best for:</strong> espresso base, crema + body in blends</li>
-                <li>
-                  <strong>Expect:</strong> roasted notes, cocoa intensity, low perceived acidity
-                </li>
-                <li><strong>Positioning:</strong> "weight + smoothness" builder</li>
-              </ul>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li><strong>Best for:</strong> espresso base, crema + body in blends</li>
+                  <li>
+                    <strong>Expect:</strong> roasted notes, cocoa intensity, low perceived acidity
+                  </li>
+                  <li><strong>Positioning:</strong> "weight + smoothness" builder</li>
+                </ul>
+              </details>
             </article>
           </section>
         </div>
 
-        <section class="cta-section" aria-label="CTA">
-          <div class="cta-content">
-            <h3>Want these as green coffee samples?</h3>
-          </div>
-          <div class="btn-row">
-            <a
-              class="btn-primary"
-              href="mailto:sales@bambergglobal.com?subject=Monsooned%20Malabar%20Samples"
-              >Request samples</a
-            >
-          </div>
-        </section>
+        <div class="text-section">
+          <section
+            class="cta-section"
+            aria-label="CTA"
+            style="background: transparent; border: none; padding: var(--spacing-xl) 0"
+          >
+            <div class="cta-content">
+              <h3>Want these as green coffee samples?</h3>
+            </div>
+            <div class="btn-row">
+              <a
+                class="btn-primary"
+                href="mailto:sales@bambergglobal.com?subject=Monsooned%20Malabar%20Samples"
+                >Request samples</a
+              >
+            </div>
+          </section>
 
-        <footer class="page-footer">
-          Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research
-          Institute, Coffee Board of India.
-        </footer>
+          <footer class="page-footer">
+            Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research
+            Institute, Coffee Board of India.
+          </footer>
+        </div>
       </div>
     </div>
 
