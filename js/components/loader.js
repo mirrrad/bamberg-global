@@ -54,6 +54,11 @@
         if (componentName === 'header') {
           // Dispatch event so Navigation module can re-initialize if needed
           window.dispatchEvent(new CustomEvent('headerLoaded'));
+
+          // Basic nav toggle for pages without Navigation.js (grower pages)
+          if (!window.App) {
+            initBasicNavToggle();
+          }
         }
       }
     } catch (error) {
@@ -67,6 +72,31 @@
     if (phoneButton) {
       phoneButton.addEventListener('click', function () {
         window.location.href = 'tel:+918848421012';
+      });
+    }
+  };
+
+  // Basic nav toggle for pages without Navigation.js module
+  const initBasicNavToggle = () => {
+    const navToggle = document.getElementById('nav-toggle');
+    const navMenu = document.getElementById('nav-menu');
+
+    if (navToggle && navMenu) {
+      navToggle.addEventListener('click', function () {
+        const isExpanded = navToggle.getAttribute('aria-expanded') === 'true';
+        navToggle.setAttribute('aria-expanded', !isExpanded ? 'true' : 'false');
+        navMenu.classList.toggle('active');
+        navToggle.classList.toggle('active');
+      });
+
+      // Close menu when clicking on a nav link
+      const navLinks = navMenu.querySelectorAll('.nav-link');
+      navLinks.forEach((link) => {
+        link.addEventListener('click', function () {
+          navMenu.classList.remove('active');
+          navToggle.classList.remove('active');
+          navToggle.setAttribute('aria-expanded', 'false');
+        });
       });
     }
   };
