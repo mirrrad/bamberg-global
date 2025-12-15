@@ -86,10 +86,11 @@ class Navigation {
 
     if (!dropdownLink || !dropdownMenu) return;
 
-    // Mobile: toggle on click
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    // Check if mobile
+    const checkMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
-    if (isMobile) {
+    // Mobile: toggle on click, prevent navigation
+    if (checkMobile()) {
       dropdownLink.addEventListener('click', (e) => {
         e.preventDefault();
         e.stopPropagation();
@@ -103,12 +104,9 @@ class Navigation {
         }
       });
     } else {
-      // Desktop: prevent default anchor behavior when dropdown is active
-      dropdownLink.addEventListener('click', (e) => {
-        if (dropdown.classList.contains('active')) {
-          e.preventDefault();
-        }
-      });
+      // Desktop: allow navigation on click, dropdown shows on hover
+      // Don't prevent default - let it navigate to #growers section
+      // Dropdown visibility is handled by CSS :hover
     }
   }
 

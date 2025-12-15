@@ -123,10 +123,11 @@
 
     if (!dropdownLink || !dropdownMenu) return;
 
-    // Mobile: toggle on click
-    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+    // Check if mobile
+    const checkMobile = () => window.matchMedia('(max-width: 768px)').matches;
 
-    if (isMobile) {
+    // Mobile: toggle on click, prevent navigation
+    if (checkMobile()) {
       dropdownLink.addEventListener('click', function (e) {
         e.preventDefault();
         e.stopPropagation();
@@ -139,15 +140,8 @@
           dropdown.classList.remove('active');
         }
       });
-    } else {
-      // Desktop: prevent default anchor behavior on hover
-      dropdownLink.addEventListener('click', function (e) {
-        // Only prevent default if dropdown is visible (hover state)
-        if (dropdown.classList.contains('active')) {
-          e.preventDefault();
-        }
-      });
     }
+    // Desktop: dropdown shows on hover via CSS, clicking navigates normally
   };
 
   // Load components when DOM is ready
