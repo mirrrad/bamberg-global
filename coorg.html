@@ -1178,23 +1178,29 @@
     <div id="shared-contact-floaters"></div>
 
     <script>
-      // Handle back button - close popup window if opened from main page, otherwise navigate
-      document.getElementById('back-to-growers').addEventListener('click', function (e) {
-        if (window.opener) {
-          e.preventDefault();
-          window.opener.focus();
-          const growersSection = window.opener.document.getElementById('growers');
-          if (growersSection) {
-            window.opener.scrollTo({
-              top: growersSection.offsetTop - 100,
-              behavior: 'smooth',
-            });
+      // Header minimize on scroll (similar to main page)
+      (function () {
+        const navbar = document.querySelector('.navbar');
+        if (!navbar) return;
+
+        let lastScrollY = window.scrollY;
+        const scrollThreshold = 100;
+
+        const handleScroll = () => {
+          const currentScrollY = window.scrollY;
+
+          if (currentScrollY > scrollThreshold) {
+            navbar.classList.add('compact');
+          } else {
+            navbar.classList.remove('compact');
           }
-          window.close();
-        } else {
-          window.location.href = 'index.html#growers';
-        }
-      });
+
+          lastScrollY = currentScrollY;
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        handleScroll(); // Initial check
+      })();
     </script>
     <!-- Shared Components Loader -->
     <script src="js/components/loader.js"></script>
