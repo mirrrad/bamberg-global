@@ -91,7 +91,7 @@
         bottom: 0;
         left: 0;
         right: 0;
-        padding: var(--spacing-xl);
+        padding: var(--spacing-lg);
         background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
         color: white;
       }
@@ -111,25 +111,25 @@
       .text-section {
         max-width: 800px;
         margin: 0 auto;
-        padding: var(--spacing-xxl) var(--spacing-lg);
+        padding: var(--spacing-lg) var(--spacing-lg);
       }
 
       .text-section-wide {
         max-width: 1000px;
         margin: 0 auto;
-        padding: var(--spacing-xxl) var(--spacing-lg);
+        padding: var(--spacing-lg) var(--spacing-lg);
       }
 
       .story-copy h3 {
         font-family: var(--font-serif);
         font-size: clamp(1.8rem, 4vw, 2.4rem);
-        margin: 0 0 var(--spacing-md);
+        margin: 0 0 var(--spacing-sm);
         color: var(--color-text-primary);
         line-height: 1.2;
       }
 
       .story-copy p {
-        margin: 0 0 var(--spacing-md);
+        margin: 0 0 var(--spacing-sm);
         color: var(--color-text-secondary);
         line-height: 1.85;
         font-size: clamp(1rem, 2vw, 1.15rem);
@@ -170,17 +170,17 @@
         font-size: var(--font-size-body-sm);
         font-style: italic;
         text-align: center;
-        padding: 0 var(--spacing-lg);
+        padding: 0 var(--spacing-md);
       }
 
       .split-layout {
         display: grid;
         grid-template-columns: 1fr 1fr;
-        gap: var(--spacing-xl);
+        gap: var(--spacing-lg);
         align-items: center;
         max-width: 1200px;
         margin: 0 auto;
-        padding: var(--spacing-xxl) var(--spacing-lg);
+        padding: var(--spacing-xl) var(--spacing-lg);
       }
 
       .split-layout.reverse {
@@ -206,9 +206,9 @@
       .at-a-glance {
         display: grid;
         grid-template-columns: repeat(2, 1fr);
-        gap: var(--spacing-lg);
-        margin-top: var(--spacing-xl);
-        padding-top: var(--spacing-xl);
+        gap: var(--spacing-md);
+        margin-top: var(--spacing-md);
+        padding-top: var(--spacing-md);
         border-top: 1px solid var(--color-border-light);
       }
 
@@ -236,8 +236,8 @@
       .taste-grid {
         display: grid;
         grid-template-columns: 1fr;
-        gap: var(--spacing-sm);
-        margin-top: var(--spacing-md);
+        gap: var(--spacing-xs);
+        margin-top: var(--spacing-sm);
       }
 
       .taste-row {
@@ -399,7 +399,7 @@
         .split-layout,
         .split-layout.reverse {
           grid-template-columns: 1fr;
-          gap: var(--spacing-lg);
+          gap: var(--spacing-md);
         }
 
         .split-layout .story-media,
@@ -441,7 +441,7 @@
 
         .text-section,
         .text-section-wide {
-          padding: var(--spacing-xl) var(--spacing-md);
+          padding: var(--spacing-lg) var(--spacing-md);
         }
       }
 
@@ -724,11 +724,11 @@
       }
 
       .page-footer {
-        margin-top: var(--spacing-xl);
+        margin-top: var(--spacing-lg);
         color: var(--color-text-muted);
         font-size: var(--font-size-body-sm);
         text-align: center;
-        padding: var(--spacing-md) 0;
+        padding: var(--spacing-sm) 0;
       }
 
       @media (max-width: 768px) {
@@ -744,7 +744,7 @@
 
         .split-layout,
         .split-layout.reverse {
-          padding: var(--spacing-xl) var(--spacing-md);
+          padding: var(--spacing-lg) var(--spacing-md);
         }
 
         .summary-section {
@@ -903,7 +903,7 @@
               </div>
             </div>
 
-            <p style="margin-top: var(--spacing-md)">
+            <p style="margin-top: var(--spacing-sm)">
               <b>Best use:</b> Filter and omni-roast formats, where clarity and layered sweetness
               show best.
             </p>
@@ -912,7 +912,7 @@
 
         <!-- Photo gallery -->
         <div class="text-section-wide">
-          <h2 class="section-title" style="margin-bottom: var(--spacing-lg)">On the ground</h2>
+          <h2 class="section-title" style="margin-bottom: var(--spacing-md)">On the ground</h2>
         </div>
         <div class="gallery-grid">
           <figure class="g1">
@@ -937,7 +937,7 @@
         <div class="text-section-wide">
           <h2
             class="section-title"
-            style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md)"
+            style="margin-top: var(--spacing-lg); margin-bottom: var(--spacing-sm)"
           >
             Available lots
           </h2>
@@ -1097,7 +1097,7 @@
           <section
             class="cta-section"
             aria-label="CTA"
-            style="background: transparent; border: none; padding: var(--spacing-xl) 0"
+            style="background: transparent; border: none; padding: var(--spacing-lg) 0"
           >
             <div class="cta-content">
               <h3>Want these as green coffee samples?</h3>
@@ -1144,33 +1144,57 @@
     <div id="shared-contact-floaters"></div>
 
     <script>
-      // Header minimize on scroll (similar to main page)
+      // Header minimize on scroll (similar to main page - fully hide when scrolling down)
       // Wait for header to load dynamically
       function initHeaderScroll() {
         const navbar = document.querySelector('.navbar');
+        const heroSection = document.querySelector('.image-section:first-of-type');
+
         if (!navbar) {
           // Retry if navbar not loaded yet
           setTimeout(initHeaderScroll, 100);
           return;
         }
 
-        let lastScrollY = window.scrollY;
-        const scrollThreshold = 100;
+        if (heroSection && 'IntersectionObserver' in window) {
+          // Use IntersectionObserver for better performance
+          const io = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  navbar.classList.remove('hidden');
+                  navbar.classList.remove('compact');
+                } else {
+                  navbar.classList.add('hidden');
+                }
+              });
+            },
+            { threshold: 0.05 }
+          );
+          io.observe(heroSection);
+        } else {
+          // Fallback: hide on scroll down, show on scroll up
+          let lastScrollY = window.scrollY;
+          const scrollThreshold = 100;
 
-        const handleScroll = () => {
-          const currentScrollY = window.scrollY;
+          const handleScroll = () => {
+            const currentScrollY = window.scrollY;
 
-          if (currentScrollY > scrollThreshold) {
-            navbar.classList.add('compact');
-          } else {
-            navbar.classList.remove('compact');
-          }
+            if (currentScrollY > scrollThreshold && currentScrollY > lastScrollY) {
+              // Scrolling down - hide navbar
+              navbar.classList.add('hidden');
+            } else if (currentScrollY < lastScrollY) {
+              // Scrolling up - show navbar
+              navbar.classList.remove('hidden');
+              navbar.classList.remove('compact');
+            }
 
-          lastScrollY = currentScrollY;
-        };
+            lastScrollY = currentScrollY;
+          };
 
-        window.addEventListener('scroll', handleScroll, { passive: true });
-        handleScroll(); // Initial check
+          window.addEventListener('scroll', handleScroll, { passive: true });
+          handleScroll(); // Initial check
+        }
       }
 
       // Listen for header loaded event
