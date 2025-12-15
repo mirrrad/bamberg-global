@@ -2311,14 +2311,14 @@ p {
   .dropdown-menu {
     position: static;
     transform: none;
-    margin-top: 0;
-    margin-left: 1rem;
+    margin-top: 0.5rem;
+    margin-left: 0;
     margin-bottom: 0.5rem;
-    box-shadow: none;
-    border: none;
-    border-left: 2px solid var(--color-border-light);
-    border-radius: 0;
-    padding-left: 1rem;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-md);
+    padding: 0.5rem 0;
+    background: var(--color-bg-white);
     opacity: 1;
     visibility: visible;
     display: none;
@@ -2330,8 +2330,13 @@ p {
   }
 
   .dropdown-link {
-    padding: 0.5rem 0;
-    font-size: 0.9rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 0.95rem;
+    border-radius: 0;
+  }
+
+  .dropdown-link:hover {
+    background: var(--color-bg-light);
   }
 
   .nav-toggle.active .bar:nth-child(2) {

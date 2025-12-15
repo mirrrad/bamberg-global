@@ -1354,6 +1354,61 @@
         }
       }
 
+      // Gallery modal functionality
+      const galleryItems = document.querySelectorAll('.gallery-item');
+      const modal = document.getElementById('img-modal');
+      const modalContent = document.getElementById('img-modal-content');
+      const modalImg = document.getElementById('img-modal-img');
+      const modalTitle = document.getElementById('img-modal-title');
+      const modalDesc = document.getElementById('img-modal-desc');
+      const modalClose = document.getElementById('img-modal-close');
+
+      function openModal(src, title, desc) {
+        if (!modal || !modalContent) return;
+        modalContent.style.backgroundImage = `url('${src}')`;
+        if (modalImg) modalImg.src = src;
+        if (modalTitle) modalTitle.textContent = title || '';
+        if (modalDesc) modalDesc.innerHTML = desc || '';
+        modal.removeAttribute('hidden');
+        modal.classList.add('open');
+        document.body.style.overflow = 'hidden';
+        if (modalClose) modalClose.focus();
+      }
+
+      function closeModal() {
+        if (!modal) return;
+        modal.setAttribute('hidden', '');
+        modal.classList.remove('open');
+        document.body.style.overflow = '';
+      }
+
+      galleryItems.forEach((item) => {
+        item.addEventListener('click', () => {
+          const src = item.getAttribute('data-src');
+          const title = item.getAttribute('data-title');
+          const desc = item.getAttribute('data-desc');
+          openModal(src, title, desc);
+        });
+      });
+
+      if (modalClose) {
+        modalClose.addEventListener('click', closeModal);
+      }
+
+      if (modal) {
+        modal.addEventListener('click', (e) => {
+          if (e.target === modal) {
+            closeModal();
+          }
+        });
+      }
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modal && !modal.hasAttribute('hidden')) {
+          closeModal();
+        }
+      });
+
       // Listen for header loaded event
       window.addEventListener('headerLoaded', initHeaderScroll);
       // Also try immediately in case header is already loaded
