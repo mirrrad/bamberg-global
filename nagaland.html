@@ -823,6 +823,8 @@
     </style>
   </head>
   <body>
+    <!-- Shared Header (loaded dynamically) -->
+    <div id="shared-header"></div>
     <div class="grower-page">
       <div class="content-section">
         <!-- Back button positioned absolutely -->
@@ -1175,6 +1177,12 @@
       </div>
     </div>
 
+    <!-- Shared Footer (loaded dynamically) -->
+    <div id="shared-footer"></div>
+
+    <!-- Shared Contact Floaters (loaded dynamically) -->
+    <div id="shared-contact-floaters"></div>
+
     <script>
       // Handle back button - close popup window if opened from main page, otherwise navigate
       document.getElementById('back-to-growers').addEventListener('click', function (e) {
@@ -1194,5 +1202,7 @@
         }
       });
     </script>
+    <!-- Shared Components Loader -->
+    <script src="js/components/loader.js"></script>
   </body>
 </html>
