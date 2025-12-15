@@ -69,15 +69,8 @@ class Modal {
         }, 300);
 
         if (growerConfig) {
-          // For Nagaland and Coorg: open dedicated page in new tab ONLY
-          // Do NOT allow any navigation in current window
-          const newWindow = window.open(growerConfig.page, '_blank', 'noopener,noreferrer');
-
-          if (!newWindow || newWindow.closed || typeof newWindow.closed === 'undefined') {
-            // Popup blocked - do nothing, don't redirect
-            console.warn('Popup blocked. Please allow popups to view grower page.');
-          }
-
+          // For Nagaland and Coorg: navigate to dedicated page in same window
+          window.location.href = growerConfig.page;
           return false;
         } else {
           // For other growers: show modal
