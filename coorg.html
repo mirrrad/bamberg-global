@@ -451,18 +451,19 @@
 
       .score-bar {
         height: 8px;
-        background: var(--color-bg-light);
+        background: #e8ddd4;
         border-radius: var(--radius-pill);
         overflow: hidden;
         margin: var(--spacing-xs) 0;
-        border: 1px solid var(--color-border-light);
+        border: 1px solid #d8cfc8;
       }
 
       .score-bar-fill {
         height: 100%;
-        background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+        background: linear-gradient(90deg, #6b3410, var(--color-primary));
         border-radius: var(--radius-pill);
         transition: width 0.6s ease;
+        box-shadow: 0 1px 3px rgba(107, 52, 16, 0.2);
       }
 
       .lot-card p {
