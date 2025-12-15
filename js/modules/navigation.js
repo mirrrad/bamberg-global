@@ -61,12 +61,55 @@ class Navigation {
       this.toggleMobileMenu();
     });
 
-    // Close mobile menu when clicking on a link
+    // Close mobile menu when clicking on a link (except dropdown)
     this.navLinks.forEach((link) => {
-      link.addEventListener('click', () => {
-        this.closeMobileMenu();
-      });
+      if (!link.classList.contains('nav-link-dropdown')) {
+        link.addEventListener('click', () => {
+          this.closeMobileMenu();
+        });
+      }
     });
+
+    // Initialize dropdown menu
+    this.initDropdownMenu();
+  }
+
+  /**
+   * Initialize dropdown menu for Our Growers
+   */
+  initDropdownMenu() {
+    const dropdown = document.querySelector('.nav-item-dropdown');
+    if (!dropdown) return;
+
+    const dropdownLink = dropdown.querySelector('.nav-link-dropdown');
+    const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+
+    if (!dropdownLink || !dropdownMenu) return;
+
+    // Mobile: toggle on click
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    if (isMobile) {
+      dropdownLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+        dropdown.classList.toggle('active');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', (e) => {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('active');
+        }
+      });
+    } else {
+      // Desktop: prevent default anchor behavior when dropdown is active
+      dropdownLink.addEventListener('click', (e) => {
+        if (dropdown.classList.contains('active')) {
+          e.preventDefault();
+        }
+      });
+    }
   }
 
   /**

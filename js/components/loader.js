@@ -58,6 +58,10 @@
           // Re-initialize Navigation module if it exists (for main page)
           if (window.App && window.App.modules && window.App.modules.navigation) {
             window.App.modules.navigation.initNavbarVisibility();
+            // Re-initialize dropdown menu
+            if (window.App.modules.navigation.initDropdownMenu) {
+              window.App.modules.navigation.initDropdownMenu();
+            }
           }
 
           // Basic nav toggle for pages without Navigation.js (grower pages)
@@ -94,14 +98,54 @@
         navToggle.classList.toggle('active');
       });
 
-      // Close menu when clicking on a nav link
-      const navLinks = navMenu.querySelectorAll('.nav-link');
+      // Close menu when clicking on a nav link (except dropdown)
+      const navLinks = navMenu.querySelectorAll('.nav-link:not(.nav-link-dropdown)');
       navLinks.forEach((link) => {
         link.addEventListener('click', function () {
           navMenu.classList.remove('active');
           navToggle.classList.remove('active');
           navToggle.setAttribute('aria-expanded', 'false');
         });
+      });
+
+      // Initialize dropdown menu
+      initDropdownMenu();
+    }
+  };
+
+  // Initialize dropdown menu for Our Growers
+  const initDropdownMenu = () => {
+    const dropdown = document.querySelector('.nav-item-dropdown');
+    if (!dropdown) return;
+
+    const dropdownLink = dropdown.querySelector('.nav-link-dropdown');
+    const dropdownMenu = dropdown.querySelector('.dropdown-menu');
+
+    if (!dropdownLink || !dropdownMenu) return;
+
+    // Mobile: toggle on click
+    const isMobile = window.matchMedia('(max-width: 768px)').matches;
+
+    if (isMobile) {
+      dropdownLink.addEventListener('click', function (e) {
+        e.preventDefault();
+        e.stopPropagation();
+        dropdown.classList.toggle('active');
+      });
+
+      // Close dropdown when clicking outside
+      document.addEventListener('click', function (e) {
+        if (!dropdown.contains(e.target)) {
+          dropdown.classList.remove('active');
+        }
+      });
+    } else {
+      // Desktop: prevent default anchor behavior on hover
+      dropdownLink.addEventListener('click', function (e) {
+        // Only prevent default if dropdown is visible (hover state)
+        if (dropdown.classList.contains('active')) {
+          e.preventDefault();
+        }
       });
     }
   };
