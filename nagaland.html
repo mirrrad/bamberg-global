@@ -265,18 +265,20 @@
         opacity: 0.3;
         transition: opacity var(--transition-normal);
         object-fit: contain;
-        color: var(--color-primary);
+        display: block;
       }
 
       .taste-bean.active {
         opacity: 1;
-        color: var(--color-primary);
+        filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
+          hue-rotate(12deg) brightness(0.55) contrast(1.2);
       }
 
       .taste-bean.half {
         opacity: 0.6;
         position: relative;
-        color: var(--color-primary);
+        filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
+          hue-rotate(12deg) brightness(0.55) contrast(1.2);
       }
 
       .taste-bean.half::after {
