@@ -1145,9 +1145,14 @@
 
     <script>
       // Header minimize on scroll (similar to main page)
-      (function () {
+      // Wait for header to load dynamically
+      function initHeaderScroll() {
         const navbar = document.querySelector('.navbar');
-        if (!navbar) return;
+        if (!navbar) {
+          // Retry if navbar not loaded yet
+          setTimeout(initHeaderScroll, 100);
+          return;
+        }
 
         let lastScrollY = window.scrollY;
         const scrollThreshold = 100;
@@ -1166,7 +1171,16 @@
 
         window.addEventListener('scroll', handleScroll, { passive: true });
         handleScroll(); // Initial check
-      })();
+      }
+
+      // Listen for header loaded event
+      window.addEventListener('headerLoaded', initHeaderScroll);
+      // Also try immediately in case header is already loaded
+      if (document.readyState === 'complete') {
+        initHeaderScroll();
+      } else {
+        window.addEventListener('load', initHeaderScroll);
+      }
     </script>
     <!-- Shared Components Loader -->
     <script src="js/components/loader.js"></script>
