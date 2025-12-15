@@ -25,7 +25,27 @@ class Navigation {
    * Initialize navigation functionality
    */
   init() {
-    if (!this.navToggle || !this.navMenu) return;
+    if (!this.navToggle || !this.navMenu) {
+      // If navbar not loaded yet (dynamically loaded), wait for headerLoaded event
+      window.addEventListener(
+        'headerLoaded',
+        () => {
+          // Re-query elements after header loads
+          this.navbar = $(CONFIG.SELECTORS.NAVBAR);
+          this.navToggle = $(CONFIG.SELECTORS.NAV_TOGGLE);
+          this.navMenu = $(CONFIG.SELECTORS.NAV_MENU);
+          this.navLinks = $$(CONFIG.SELECTORS.NAV_LINKS);
+          if (this.navToggle && this.navMenu) {
+            this.initMobileMenu();
+            this.initSmoothScrolling();
+            this.initScrollSpy();
+            this.initNavbarVisibility();
+          }
+        },
+        { once: true }
+      );
+      return;
+    }
 
     this.initMobileMenu();
     this.initSmoothScrolling();

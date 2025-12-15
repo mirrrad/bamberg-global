@@ -50,14 +50,17 @@ class App {
 }
 
 // Initialize application when DOM is ready
+let app;
 if (document.readyState === 'loading') {
   document.addEventListener('DOMContentLoaded', () => {
-    const app = new App();
+    app = new App();
+    window.App = app; // Make available globally for component loader
     app.init();
   });
 } else {
   // DOM is already ready
-  const app = new App();
+  app = new App();
+  window.App = app; // Make available globally for component loader
   app.init();
 }
 
