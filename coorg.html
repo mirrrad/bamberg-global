@@ -1465,7 +1465,7 @@
         modalContent.style.backgroundImage = `url('${src}')`;
         if (modalImg) modalImg.src = src;
         if (modalTitle) modalTitle.textContent = title || '';
-        if (modalDesc) modalDesc.innerHTML = desc || '';
+        if (modalDesc) modalDesc.innerHTML = ''; // Don't show description, only title
         modal.removeAttribute('hidden');
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';

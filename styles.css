@@ -998,8 +998,7 @@ p {
 }
 
 .img-modal-info #img-modal-desc {
-  max-height: 60vh;
-  overflow-y: auto;
+  display: none; /* Hide description, only show title */
 }
 
 .img-modal-info #img-modal-desc p {
