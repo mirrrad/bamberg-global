@@ -255,21 +255,16 @@
         height: 20px;
         opacity: 0.3;
         transition: opacity var(--transition-normal);
-        filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
-          hue-rotate(12deg) brightness(0.55) contrast(1.2);
+        object-fit: contain;
       }
 
       .taste-bean.active {
         opacity: 1;
-        filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
-          hue-rotate(12deg) brightness(0.55) contrast(1.2);
       }
 
       .taste-bean.half {
         opacity: 0.6;
         position: relative;
-        filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
-          hue-rotate(12deg) brightness(0.55) contrast(1.2);
       }
 
       .taste-bean.half::after {
@@ -902,7 +897,7 @@
                     </g>
                   </svg>
                   <img
-                    src="coffee-bean-icon.svg"
+                    src="coffee-bean-icon-clean.svg"
                     alt=""
                     class="taste-bean half"
                     aria-hidden="true"
@@ -959,7 +954,7 @@
                     </g>
                   </svg>
                   <img
-                    src="coffee-bean-icon.svg"
+                    src="coffee-bean-icon-clean.svg"
                     alt=""
                     class="taste-bean half"
                     aria-hidden="true"
