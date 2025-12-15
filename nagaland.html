@@ -253,18 +253,36 @@
         font-weight: 650;
       }
 
-      .taste-row .bar {
-        height: 10px;
-        border-radius: var(--radius-pill);
-        background: var(--color-bg-light);
-        border: 1px solid var(--color-border-light);
-        overflow: hidden;
+      .taste-beans {
+        display: flex;
+        gap: 0.5rem;
+        align-items: center;
       }
 
-      .taste-row .fill {
-        height: 100%;
-        background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
-        border-radius: var(--radius-pill);
+      .taste-bean {
+        width: 20px;
+        height: 20px;
+        opacity: 0.25;
+        transition: opacity var(--transition-normal);
+      }
+
+      .taste-bean.active {
+        opacity: 1;
+      }
+
+      .taste-bean.half {
+        opacity: 0.6;
+        position: relative;
+      }
+
+      .taste-bean.half::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 50%;
+        background: var(--color-bg-white);
       }
 
       .gallery {
@@ -879,26 +897,222 @@
             <div class="taste-grid" aria-label="Tasting attributes">
               <div class="taste-row">
                 <div class="label">Citrus brightness</div>
-                <div class="bar" aria-hidden="true">
-                  <div class="fill" style="width: 78%"></div>
+                <div class="taste-beans" aria-label="Citrus brightness: 4 out of 5">
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
                 </div>
               </div>
               <div class="taste-row">
                 <div class="label">Berry sweetness</div>
-                <div class="bar" aria-hidden="true">
-                  <div class="fill" style="width: 72%"></div>
+                <div class="taste-beans" aria-label="Berry sweetness: 3.5 out of 5">
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean half"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
                 </div>
               </div>
               <div class="taste-row">
                 <div class="label">Chocolate depth</div>
-                <div class="bar" aria-hidden="true">
-                  <div class="fill" style="width: 66%"></div>
+                <div class="taste-beans" aria-label="Chocolate depth: 3 out of 5">
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
                 </div>
               </div>
               <div class="taste-row">
                 <div class="label">Body</div>
-                <div class="bar" aria-hidden="true">
-                  <div class="fill" style="width: 52%"></div>
+                <div class="taste-beans" aria-label="Body: 2.5 out of 5">
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean active"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean half"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
+                  <svg
+                    class="taste-bean"
+                    viewBox="0 0 24 24"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path
+                      d="M12 2C8.13 2 5 5.13 5 9c0 2.38 1.19 4.47 3 5.74V21c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-6.26c1.81-1.27 3-3.36 3-5.74 0-3.87-3.13-7-7-7zm0 2c2.76 0 5 2.24 5 5 0 1.88-1.12 3.53-2.79 4.29L14 14h-4l-.21-.71C8.12 12.53 7 10.88 7 9c0-2.76 2.24-5 5-5z"
+                    />
+                  </svg>
                 </div>
               </div>
             </div>
