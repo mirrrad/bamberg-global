@@ -332,6 +332,23 @@
         max-width: 100%;
       }
 
+      .lots-container {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        max-width: 1200px;
+        margin: 0 auto;
+        align-items: start;
+      }
+
+      .lots-column h3 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.4rem, 2vw, 1.8rem);
+        color: var(--color-text-primary);
+        margin: 0 0 var(--spacing-md);
+        text-align: left;
+      }
+
       .lot-card {
         background: transparent;
         border: none;
@@ -603,6 +620,11 @@
           padding: var(--spacing-xl) var(--spacing-md);
         }
 
+        .lots-container {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-xl);
+        }
+
         .lots-grid {
           margin-left: 0;
           margin-right: 0;
@@ -792,339 +814,351 @@
           </figure>
         </div>
 
-        <!-- Available lots section - Arabica -->
+        <!-- Available lots section -->
         <div class="text-section-wide">
           <h2
             class="section-title"
-            style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md)"
+            style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-lg)"
           >
-            Available lots — Arabica
+            Available lots
           </h2>
         </div>
         <div class="text-section-wide" style="padding-top: 0; padding-bottom: var(--spacing-md)">
-          <section
-            class="lots-grid"
-            aria-label="Monsooned Malabar Arabica cupping results"
-            style="max-width: 1000px; margin: 0 auto"
-          >
-            <article class="lot-card" data-score="71.25">
-              <div class="lot-header">
-                <h3>Arabica PB</h3>
-                <div class="score-wrapper">
-                  <span class="score-badge">71.25</span>
-                  <a
-                    href="cupping results/MM Arabica PB.pdf"
-                    class="pdf-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Download cupping results PDF"
-                    title="Download cupping results PDF"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                      <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="score-bar" aria-hidden="true">
-                <div class="score-bar-fill" style="width: 71.25%"></div>
-              </div>
-              <p><strong>Profile:</strong> citrus acidity, low-medium body, smooth mouthfeel.</p>
-              <details>
-                <summary>Show tasting details</summary>
-                <ul>
-                  <li>
-                    <strong>Aroma:</strong> dry raisins, brown sugar, spice, citrus, dark chocolate
-                  </li>
-                  <li>
-                    <strong>Flavour:</strong> spice + dry raisins + dark chocolate; citrus lift
-                  </li>
-                  <li><strong>Finish:</strong> roasted nuts with a slightly bitter edge</li>
-                </ul>
-              </details>
-            </article>
+          <div class="lots-container">
+            <div class="lots-column">
+              <h3>Arabica</h3>
+              <section class="lots-grid" aria-label="Monsooned Malabar Arabica cupping results">
+                <article class="lot-card" data-score="71.25">
+                  <div class="lot-header">
+                    <h3>Arabica PB</h3>
+                    <div class="score-wrapper">
+                      <span class="score-badge">71.25</span>
+                      <a
+                        href="cupping results/MM Arabica PB.pdf"
+                        class="pdf-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download cupping results PDF"
+                        title="Download cupping results PDF"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="score-bar" aria-hidden="true">
+                    <div class="score-bar-fill" style="width: 71.25%"></div>
+                  </div>
+                  <p>
+                    <strong>Profile:</strong> citrus acidity, low-medium body, smooth mouthfeel.
+                  </p>
+                  <details>
+                    <summary>Show tasting details</summary>
+                    <ul>
+                      <li>
+                        <strong>Aroma:</strong> dry raisins, brown sugar, spice, citrus, dark
+                        chocolate
+                      </li>
+                      <li>
+                        <strong>Flavour:</strong> spice + dry raisins + dark chocolate; citrus lift
+                      </li>
+                      <li><strong>Finish:</strong> roasted nuts with a slightly bitter edge</li>
+                    </ul>
+                  </details>
+                </article>
 
-            <article class="lot-card" data-score="69.5">
-              <div class="lot-header">
-                <h3>Arabica A</h3>
-                <div class="score-wrapper">
-                  <span class="score-badge">69.50</span>
-                  <a
-                    href="cupping results/MM Arabica A.pdf"
-                    class="pdf-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Download cupping results PDF"
-                    title="Download cupping results PDF"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                      <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="score-bar" aria-hidden="true">
-                <div class="score-bar-fill" style="width: 69.5%"></div>
-              </div>
-              <p>
-                <strong>Profile:</strong> medium body; citrus acidity; sweet caramel/chocolate
-                frame.
-              </p>
-              <details>
-                <summary>Show tasting details</summary>
-                <ul>
-                  <li>
-                    <strong>Aroma:</strong> caramel, brown sugar, chocolate, spice; citrus/stone
-                    fruits
-                  </li>
-                  <li><strong>Flavour:</strong> roasted nuts, citrus, cedar; berry-like hint</li>
-                  <li><strong>Finish:</strong> roasted-nuts aftertaste</li>
-                </ul>
-              </details>
-            </article>
+                <article class="lot-card" data-score="69.5">
+                  <div class="lot-header">
+                    <h3>Arabica A</h3>
+                    <div class="score-wrapper">
+                      <span class="score-badge">69.50</span>
+                      <a
+                        href="cupping results/MM Arabica A.pdf"
+                        class="pdf-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download cupping results PDF"
+                        title="Download cupping results PDF"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="score-bar" aria-hidden="true">
+                    <div class="score-bar-fill" style="width: 69.5%"></div>
+                  </div>
+                  <p>
+                    <strong>Profile:</strong> medium body; citrus acidity; sweet caramel/chocolate
+                    frame.
+                  </p>
+                  <details>
+                    <summary>Show tasting details</summary>
+                    <ul>
+                      <li>
+                        <strong>Aroma:</strong> caramel, brown sugar, chocolate, spice; citrus/stone
+                        fruits
+                      </li>
+                      <li>
+                        <strong>Flavour:</strong> roasted nuts, citrus, cedar; berry-like hint
+                      </li>
+                      <li><strong>Finish:</strong> roasted-nuts aftertaste</li>
+                    </ul>
+                  </details>
+                </article>
 
-            <article class="lot-card" data-score="67.5">
-              <div class="lot-header">
-                <h3>Arabica AA</h3>
-                <div class="score-wrapper">
-                  <span class="score-badge">67.50</span>
-                  <a
-                    href="cupping results/MM Arabica AA.pdf"
-                    class="pdf-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Download cupping results PDF"
-                    title="Download cupping results PDF"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                      <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="score-bar" aria-hidden="true">
-                <div class="score-bar-fill" style="width: 67.5%"></div>
-              </div>
-              <p>
-                <strong>Profile:</strong> medium body with a slight dry mouthfeel; woody-chocolate
-                lean.
-              </p>
-              <details>
-                <summary>Show tasting details</summary>
-                <ul>
-                  <li>
-                    <strong>Aroma:</strong> roasted nuts, citrus, chocolate; woody/herbal + spice
-                  </li>
-                  <li><strong>Flavour:</strong> caramel + dark chocolate; mild berry</li>
-                  <li><strong>Finish:</strong> roasted nuts with woody finish</li>
-                </ul>
-              </details>
-            </article>
-          </section>
-        </div>
+                <article class="lot-card" data-score="67.5">
+                  <div class="lot-header">
+                    <h3>Arabica AA</h3>
+                    <div class="score-wrapper">
+                      <span class="score-badge">67.50</span>
+                      <a
+                        href="cupping results/MM Arabica AA.pdf"
+                        class="pdf-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download cupping results PDF"
+                        title="Download cupping results PDF"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="score-bar" aria-hidden="true">
+                    <div class="score-bar-fill" style="width: 67.5%"></div>
+                  </div>
+                  <p>
+                    <strong>Profile:</strong> medium body with a slight dry mouthfeel;
+                    woody-chocolate lean.
+                  </p>
+                  <details>
+                    <summary>Show tasting details</summary>
+                    <ul>
+                      <li>
+                        <strong>Aroma:</strong> roasted nuts, citrus, chocolate; woody/herbal +
+                        spice
+                      </li>
+                      <li><strong>Flavour:</strong> caramel + dark chocolate; mild berry</li>
+                      <li><strong>Finish:</strong> roasted nuts with woody finish</li>
+                    </ul>
+                  </details>
+                </article>
+              </section>
+            </div>
 
-        <!-- Available lots section - Robusta -->
-        <div class="text-section-wide">
-          <h2
-            class="section-title"
-            style="margin-top: var(--spacing-xl); margin-bottom: var(--spacing-md)"
-          >
-            Available lots — Robusta
-          </h2>
-        </div>
-        <div class="text-section-wide" style="padding-top: 0; padding-bottom: var(--spacing-md)">
-          <section
-            class="lots-grid"
-            aria-label="Monsooned Malabar Robusta cupping results"
-            style="max-width: 1000px; margin: 0 auto"
-          >
-            <article class="lot-card" data-score="70">
-              <div class="lot-header">
-                <h3>Robusta PB</h3>
-                <div class="score-wrapper">
-                  <span class="score-badge">70.00</span>
-                  <a
-                    href="cupping results/MM Robusta PB.pdf"
-                    class="pdf-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Download cupping results PDF"
-                    title="Download cupping results PDF"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                      <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="score-bar" aria-hidden="true">
-                <div class="score-bar-fill" style="width: 70%"></div>
-              </div>
-              <p><strong>Profile:</strong> low-medium body; sweet with cocoa + roasted depth.</p>
-              <details>
-                <summary>Show tasting details</summary>
-                <ul>
-                  <li>
-                    <strong>Aroma:</strong> chocolate, caramel, malt; roasted nuts; slight fruity
-                  </li>
-                  <li>
-                    <strong>Flavour:</strong> dark chocolate, cocoa, roasted nuts; cedar + malt
-                  </li>
-                  <li><strong>Finish:</strong> chocolate + nutty aftertaste</li>
-                </ul>
-              </details>
-            </article>
+            <div class="lots-column">
+              <h3>Robusta</h3>
+              <section class="lots-grid" aria-label="Monsooned Malabar Robusta cupping results">
+                <article class="lot-card" data-score="70">
+                  <div class="lot-header">
+                    <h3>Robusta PB</h3>
+                    <div class="score-wrapper">
+                      <span class="score-badge">70.00</span>
+                      <a
+                        href="cupping results/MM Robusta PB.pdf"
+                        class="pdf-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download cupping results PDF"
+                        title="Download cupping results PDF"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="score-bar" aria-hidden="true">
+                    <div class="score-bar-fill" style="width: 70%"></div>
+                  </div>
+                  <p>
+                    <strong>Profile:</strong> low-medium body; sweet with cocoa + roasted depth.
+                  </p>
+                  <details>
+                    <summary>Show tasting details</summary>
+                    <ul>
+                      <li>
+                        <strong>Aroma:</strong> chocolate, caramel, malt; roasted nuts; slight
+                        fruity
+                      </li>
+                      <li>
+                        <strong>Flavour:</strong> dark chocolate, cocoa, roasted nuts; cedar + malt
+                      </li>
+                      <li><strong>Finish:</strong> chocolate + nutty aftertaste</li>
+                    </ul>
+                  </details>
+                </article>
 
-            <article class="lot-card" data-score="68.5">
-              <div class="lot-header">
-                <h3>Robusta A</h3>
-                <div class="score-wrapper">
-                  <span class="score-badge">68.50</span>
-                  <a
-                    href="cupping results/MM Robusta A.pdf"
-                    class="pdf-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Download cupping results PDF"
-                    title="Download cupping results PDF"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                      <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="score-bar" aria-hidden="true">
-                <div class="score-bar-fill" style="width: 68.5%"></div>
-              </div>
-              <p>
-                <strong>Profile:</strong> slightly thinner body; cocoa-heavy with roasted grain
-                notes.
-              </p>
-              <details>
-                <summary>Show tasting details</summary>
-                <ul>
-                  <li>
-                    <strong>Aroma:</strong> roasted nuts, cocoa, dark chocolate; malt/cereally;
-                    cedar
-                  </li>
-                  <li>
-                    <strong>Flavour:</strong> roasted nuts + cocoa; slight "immature bean" note
-                  </li>
-                  <li><strong>Finish:</strong> fast diminishing cocoa-like aftertaste</li>
-                </ul>
-              </details>
-            </article>
+                <article class="lot-card" data-score="68.5">
+                  <div class="lot-header">
+                    <h3>Robusta A</h3>
+                    <div class="score-wrapper">
+                      <span class="score-badge">68.50</span>
+                      <a
+                        href="cupping results/MM Robusta A.pdf"
+                        class="pdf-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download cupping results PDF"
+                        title="Download cupping results PDF"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="score-bar" aria-hidden="true">
+                    <div class="score-bar-fill" style="width: 68.5%"></div>
+                  </div>
+                  <p>
+                    <strong>Profile:</strong> slightly thinner body; cocoa-heavy with roasted grain
+                    notes.
+                  </p>
+                  <details>
+                    <summary>Show tasting details</summary>
+                    <ul>
+                      <li>
+                        <strong>Aroma:</strong> roasted nuts, cocoa, dark chocolate; malt/cereally;
+                        cedar
+                      </li>
+                      <li>
+                        <strong>Flavour:</strong> roasted nuts + cocoa; slight "immature bean" note
+                      </li>
+                      <li><strong>Finish:</strong> fast diminishing cocoa-like aftertaste</li>
+                    </ul>
+                  </details>
+                </article>
 
-            <article class="lot-card" data-score="69.5">
-              <div class="lot-header">
-                <h3>Robusta AA</h3>
-                <div class="score-wrapper">
-                  <span class="score-badge">69.50</span>
-                  <a
-                    href="cupping results/MM Robusta AA.pdf"
-                    class="pdf-link"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label="Download cupping results PDF"
-                    title="Download cupping results PDF"
-                  >
-                    <svg
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      stroke-width="2"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    >
-                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                      <polyline points="14 2 14 8 20 8"></polyline>
-                      <line x1="16" y1="13" x2="8" y2="13"></line>
-                      <line x1="16" y1="17" x2="8" y2="17"></line>
-                      <polyline points="10 9 9 9 8 9"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-              <div class="score-bar" aria-hidden="true">
-                <div class="score-bar-fill" style="width: 69.5%"></div>
-              </div>
-              <p>
-                <strong>Profile:</strong> caramel-chocolate frame with roasted-nut depth (AA grade).
-              </p>
-              <details>
-                <summary>Show tasting details</summary>
-                <ul>
-                  <li><strong>Best for:</strong> espresso base, crema + body in blends</li>
-                  <li>
-                    <strong>Expect:</strong> roasted notes, cocoa intensity, low perceived acidity
-                  </li>
-                  <li><strong>Positioning:</strong> "weight + smoothness" builder</li>
-                </ul>
-              </details>
-            </article>
-          </section>
+                <article class="lot-card" data-score="69.5">
+                  <div class="lot-header">
+                    <h3>Robusta AA</h3>
+                    <div class="score-wrapper">
+                      <span class="score-badge">69.50</span>
+                      <a
+                        href="cupping results/MM Robusta AA.pdf"
+                        class="pdf-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label="Download cupping results PDF"
+                        title="Download cupping results PDF"
+                      >
+                        <svg
+                          xmlns="http://www.w3.org/2000/svg"
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="2"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        >
+                          <path
+                            d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"
+                          ></path>
+                          <polyline points="14 2 14 8 20 8"></polyline>
+                          <line x1="16" y1="13" x2="8" y2="13"></line>
+                          <line x1="16" y1="17" x2="8" y2="17"></line>
+                          <polyline points="10 9 9 9 8 9"></polyline>
+                        </svg>
+                      </a>
+                    </div>
+                  </div>
+                  <div class="score-bar" aria-hidden="true">
+                    <div class="score-bar-fill" style="width: 69.5%"></div>
+                  </div>
+                  <p>
+                    <strong>Profile:</strong> caramel-chocolate frame with roasted-nut depth (AA
+                    grade).
+                  </p>
+                  <details>
+                    <summary>Show tasting details</summary>
+                    <ul>
+                      <li><strong>Best for:</strong> espresso base, crema + body in blends</li>
+                      <li>
+                        <strong>Expect:</strong> roasted notes, cocoa intensity, low perceived
+                        acidity
+                      </li>
+                      <li><strong>Positioning:</strong> "weight + smoothness" builder</li>
+                    </ul>
+                  </details>
+                </article>
+              </section>
+            </div>
+          </div>
         </div>
 
         <div class="text-section">
