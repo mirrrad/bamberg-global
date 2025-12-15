@@ -1300,6 +1300,31 @@
     <!-- Shared Contact Floaters (loaded dynamically) -->
     <div id="shared-contact-floaters"></div>
 
+    <!-- Back to Top Button -->
+    <button
+      type="button"
+      class="back-to-top"
+      id="back-to-top"
+      aria-label="Back to top"
+      title="Back to top"
+      hidden
+    >
+      <svg
+        class="arrow-icon"
+        aria-hidden="true"
+        viewBox="0 0 24 24"
+        width="20"
+        height="20"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <path d="M18 15l-6-6-6 6" />
+      </svg>
+    </button>
+
     <script>
       // Header minimize on scroll (similar to main page - fully hide when scrolling down)
       // Wait for header to load dynamically
@@ -1408,6 +1433,30 @@
           closeModal();
         }
       });
+
+      // Back to Top Button
+      const backToTopButton = document.getElementById('back-to-top');
+      if (backToTopButton) {
+        const toggleBackToTop = function () {
+          const scrollY = window.pageYOffset || document.documentElement.scrollTop;
+          if (scrollY > 300) {
+            backToTopButton.removeAttribute('hidden');
+          } else {
+            backToTopButton.setAttribute('hidden', '');
+          }
+        };
+
+        toggleBackToTop();
+        window.addEventListener('scroll', toggleBackToTop, { passive: true });
+
+        backToTopButton.addEventListener('click', function (e) {
+          e.preventDefault();
+          window.scrollTo({
+            top: 0,
+            behavior: 'smooth',
+          });
+        });
+      }
 
       // Listen for header loaded event
       window.addEventListener('headerLoaded', initHeaderScroll);
