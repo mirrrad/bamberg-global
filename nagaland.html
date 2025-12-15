@@ -119,6 +119,10 @@
         margin: 0;
       }
 
+      .image-section:first-of-type {
+        margin-top: 100px;
+      }
+
       .image-overlay-text {
         position: absolute;
         bottom: 0;
@@ -771,6 +775,10 @@
           box-sizing: border-box;
         }
 
+        .image-section:first-of-type {
+          margin-top: 80px;
+        }
+
         .split-layout,
         .split-layout.reverse {
           padding: var(--spacing-xl) var(--spacing-md);
@@ -1170,8 +1178,26 @@
           </section>
 
           <footer class="page-footer">
-            Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research
-            Institute, Coffee Board of India.
+            <div
+              style="
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 1rem;
+                flex-wrap: wrap;
+              "
+            >
+              <span>
+                Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research
+                Institute, Coffee Board of India.
+              </span>
+              <img
+                src="coffee board logo.png"
+                alt="Coffee Board of India"
+                style="height: 40px; width: auto; object-fit: contain"
+                loading="lazy"
+              />
+            </div>
           </footer>
         </div>
       </div>
