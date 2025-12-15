@@ -42,67 +42,36 @@
         width: 100%;
       }
 
-      .grower-hero {
-        position: relative;
-        background-image: url('naga.jpg');
-        background-size: cover;
-        background-position: center;
-        background-repeat: no-repeat;
-        min-height: 80vh;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border-bottom: 3px solid rgba(255, 255, 255, 0.3);
-      }
-
-      .grower-hero-overlay {
-        position: absolute;
-        inset: 0;
-        background: linear-gradient(
-          180deg,
-          rgb(14 18 20 / 72%) 0%,
-          rgb(14 18 20 / 45%) 35%,
-          rgb(14 18 20 / 85%) 100%
-        );
-      }
-
-      .grower-hero-content {
-        position: relative;
-        z-index: 2;
-        max-width: 1100px;
-        width: 100%;
-        padding: var(--spacing-section) var(--spacing-lg) var(--spacing-xxl);
-        margin: 0 auto;
-      }
-
       .back-button {
         display: inline-flex;
         align-items: center;
         gap: var(--spacing-xs);
         padding: 0.75rem var(--spacing-md);
         min-height: 44px;
-        background: rgba(255, 255, 255, 0.2);
+        background: rgba(255, 255, 255, 0.95);
         backdrop-filter: blur(10px);
-        border: 2px solid rgba(255, 255, 255, 0.4);
+        border: 1px solid rgba(0, 0, 0, 0.1);
         border-radius: var(--radius-pill);
-        color: var(--color-bg-white);
+        color: var(--color-text-primary);
         text-decoration: none;
         font-family: var(--font-accent);
         font-weight: 600;
         font-size: var(--font-size-body);
-        margin-bottom: var(--spacing-lg);
         transition: all var(--transition-normal);
         cursor: pointer;
         appearance: none;
         touch-action: manipulation;
-        -webkit-tap-highlight-color: rgba(255, 255, 255, 0.2);
+        -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
         user-select: none;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
       }
 
       .back-button:hover {
-        background: rgba(255, 255, 255, 0.25);
-        border-color: rgba(255, 255, 255, 0.5);
+        background: var(--color-bg-white);
+        border-color: var(--color-primary);
+        color: var(--color-primary);
         transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
       }
 
       .back-button svg {
@@ -110,44 +79,403 @@
         height: 20px;
       }
 
-      .hero-section {
-        background: rgba(0, 0, 0, 0.4);
-        backdrop-filter: blur(6px);
-        border-radius: var(--radius-lg);
+      .story {
+        max-width: 100%;
+        margin: 0;
+        display: grid;
+        gap: 0;
+      }
+
+      .story-section {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        align-items: stretch;
+        background: transparent;
+        border: none;
+        border-radius: 0;
+        padding: 0;
+        box-shadow: none;
+        overflow: visible;
+        margin-bottom: 0;
+      }
+
+      .story-section.reverse {
+        grid-template-columns: 1fr;
+      }
+
+      .full-width-image {
+        width: 100%;
+        height: 60vh;
+        min-height: 500px;
+        object-fit: cover;
+        display: block;
+        margin: 0;
+      }
+
+      .image-section {
+        position: relative;
+        width: 100%;
+        margin: 0;
+      }
+
+      .image-overlay-text {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
         padding: var(--spacing-xl);
-        box-shadow: var(--shadow-lg);
-        border: 1px solid rgba(255, 255, 255, 0.25);
-        text-align: left;
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+        color: white;
       }
 
-      .hero-section h1 {
-        font-family: var(--font-serif);
-        font-size: var(--font-size-h1);
-        color: var(--color-bg-white);
-        margin: 0 0 var(--spacing-md);
-        text-shadow: 0 2px 8px rgb(0 0 0 / 60%);
-        line-height: 1.05;
-        letter-spacing: -0.02em;
+      .image-overlay-text h2 {
+        color: white;
+        margin-bottom: var(--spacing-sm);
+        font-size: clamp(2rem, 5vw, 3rem);
       }
 
-      .hero-section p {
+      .image-overlay-text p {
         color: rgba(255, 255, 255, 0.95);
-        font-size: var(--font-size-body);
-        line-height: 1.7;
-        margin-bottom: var(--spacing-md);
-        text-shadow: 0 1px 3px rgb(0 0 0 / 40%);
+        margin: 0;
+        max-width: 600px;
+      }
+
+      .text-section {
         max-width: 800px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-lg);
       }
 
-      .hero-section p:last-of-type {
-        margin-bottom: var(--spacing-lg);
+      .text-section-wide {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-lg);
       }
 
-      .chips {
+      .story-copy h3 {
+        font-family: var(--font-serif);
+        font-size: clamp(1.8rem, 4vw, 2.4rem);
+        margin: 0 0 var(--spacing-md);
+        color: var(--color-text-primary);
+        line-height: 1.2;
+      }
+
+      .story-copy p {
+        margin: 0 0 var(--spacing-md);
+        color: var(--color-text-secondary);
+        line-height: 1.85;
+        font-size: clamp(1rem, 2vw, 1.15rem);
+      }
+
+      .story-copy p:last-child {
+        margin-bottom: 0;
+      }
+
+      .story-copy p.lead {
+        font-size: clamp(1.15rem, 2.5vw, 1.4rem);
+        line-height: 1.7;
+        color: var(--color-text-primary);
+        font-weight: 300;
+      }
+
+      .story-media {
+        width: 100%;
+        margin: 0;
+        position: relative;
+      }
+
+      .story-media img {
+        width: 100%;
+        height: auto;
+        display: block;
+        object-fit: cover;
+      }
+
+      .split-layout .story-media img {
+        max-height: 500px;
+        object-fit: cover;
+      }
+
+      .media-caption {
+        margin-top: var(--spacing-xs);
+        color: var(--color-text-muted);
+        font-size: var(--font-size-body-sm);
+        font-style: italic;
+        text-align: center;
+        padding: 0 var(--spacing-lg);
+      }
+
+      .split-layout {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: var(--spacing-xl);
+        align-items: center;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: var(--spacing-xxl) var(--spacing-lg);
+      }
+
+      .split-layout.reverse {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .split-layout .story-media {
+        order: 2;
+      }
+
+      .split-layout.reverse .story-media {
+        order: 1;
+      }
+
+      .split-layout .story-copy {
+        order: 1;
+      }
+
+      .split-layout.reverse .story-copy {
+        order: 2;
+      }
+
+      .at-a-glance {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--spacing-lg);
+        margin-top: var(--spacing-xl);
+        padding-top: var(--spacing-xl);
+        border-top: 1px solid var(--color-border-light);
+      }
+
+      .glance-item {
         display: flex;
-        flex-wrap: wrap;
+        flex-direction: column;
         gap: var(--spacing-xs);
+      }
+
+      .glance-item .k {
+        font-size: var(--font-size-eyebrow);
+        text-transform: uppercase;
+        letter-spacing: 0.12em;
+        color: var(--color-text-muted);
+        font-family: var(--font-accent);
+      }
+
+      .glance-item .v {
+        color: var(--color-text-primary);
+        font-weight: 600;
+        line-height: 1.4;
+        font-size: var(--font-size-body);
+      }
+
+      .taste-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: var(--spacing-sm);
         margin-top: var(--spacing-md);
+      }
+
+      .taste-row {
+        display: grid;
+        grid-template-columns: 160px 1fr;
+        gap: var(--spacing-sm);
+        align-items: center;
+      }
+
+      .taste-row .label {
+        color: var(--color-text-primary);
+        font-family: var(--font-accent);
+        font-weight: 650;
+      }
+
+      .taste-row .bar {
+        height: 10px;
+        border-radius: var(--radius-pill);
+        background: var(--color-bg-light);
+        border: 1px solid var(--color-border-light);
+        overflow: hidden;
+      }
+
+      .taste-row .fill {
+        height: 100%;
+        background: linear-gradient(90deg, var(--color-primary), var(--color-primary-hover));
+        border-radius: var(--radius-pill);
+      }
+
+      .gallery {
+        background: transparent;
+        border: none;
+        padding: 0;
+        box-shadow: none;
+      }
+
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(12, 1fr);
+        grid-template-rows: repeat(2, auto);
+        gap: 0;
+        margin: 0;
+        width: 100%;
+      }
+
+      .gallery-grid figure {
+        margin: 0;
+        border-radius: 0;
+        overflow: hidden;
+        border: none;
+        background: transparent;
+        min-height: 300px;
+        position: relative;
+      }
+
+      .gallery-grid .g2 {
+        min-height: 500px;
+      }
+
+      .gallery-grid img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .gallery-grid .g2 img {
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .gallery-grid figcaption {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        padding: var(--spacing-md);
+        background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 100%);
+        color: rgba(255, 255, 255, 0.95);
+        font-size: var(--font-size-body-sm);
+      }
+
+      .gallery-grid .g1 {
+        grid-column: 1 / span 6;
+        grid-row: 1;
+      }
+
+      .gallery-grid .g2 {
+        grid-column: 7 / span 6;
+        grid-row: 1 / span 2;
+      }
+
+      .gallery-grid .g3 {
+        grid-column: 1 / span 4;
+        grid-row: 2;
+      }
+
+      .gallery-grid .g4 {
+        grid-column: 5 / span 6;
+        grid-row: 2;
+      }
+
+      .lots-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        margin: 0;
+        max-width: 100%;
+      }
+
+      .lot-card details {
+        margin-top: var(--spacing-sm);
+        border-top: 1px solid var(--color-border-light);
+        padding-top: var(--spacing-sm);
+      }
+
+      .lot-card summary {
+        cursor: pointer;
+        font-family: var(--font-accent);
+        font-weight: 650;
+        color: var(--color-text-primary);
+      }
+
+      .lot-card summary:hover {
+        color: var(--color-primary);
+      }
+
+      .lot-actions {
+        display: flex;
+        gap: var(--spacing-sm);
+        flex-wrap: wrap;
+        margin-top: var(--spacing-sm);
+      }
+
+      .btn-secondary {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 0.75rem var(--spacing-md);
+        border-radius: var(--radius-pill);
+        border: 2px solid var(--color-border-light);
+        background: transparent;
+        color: var(--color-text-primary);
+        text-decoration: none;
+        font-family: var(--font-accent);
+        font-weight: 650;
+        font-size: var(--font-size-body);
+        min-height: 44px;
+        transition: all var(--transition-normal);
+      }
+
+      .btn-secondary:hover {
+        border-color: var(--color-primary);
+        color: var(--color-primary);
+        transform: translateY(-2px);
+      }
+
+      @media (max-width: 900px) {
+        .split-layout,
+        .split-layout.reverse {
+          grid-template-columns: 1fr;
+          gap: var(--spacing-lg);
+        }
+
+        .split-layout .story-media,
+        .split-layout.reverse .story-media {
+          order: 1;
+        }
+
+        .split-layout .story-copy,
+        .split-layout.reverse .story-copy {
+          order: 2;
+        }
+
+        .at-a-glance {
+          grid-template-columns: 1fr;
+        }
+
+        .taste-row {
+          grid-template-columns: 1fr;
+        }
+
+        .gallery-grid {
+          grid-template-columns: 1fr;
+          grid-template-rows: auto;
+        }
+
+        .gallery-grid .g1,
+        .gallery-grid .g2,
+        .gallery-grid .g3,
+        .gallery-grid .g4 {
+          grid-column: 1;
+          grid-row: auto;
+          min-height: 300px;
+        }
+
+        .full-width-image {
+          height: 50vh;
+          min-height: 400px;
+        }
+
+        .text-section,
+        .text-section-wide {
+          padding: var(--spacing-xl) var(--spacing-md);
+        }
       }
 
       .chip {
@@ -167,18 +495,19 @@
       }
 
       .content-section {
-        max-width: 1100px;
+        max-width: 1400px;
         margin: 0 auto;
-        padding: var(--spacing-xl) var(--spacing-lg) var(--spacing-xxl);
-        background-color: var(--color-bg-light);
+        padding: 0;
+        background-color: var(--color-bg-white);
       }
 
       .section-title {
         font-family: var(--font-serif);
         font-size: var(--font-size-h2);
         color: var(--color-text-primary);
-        margin: 0 0 var(--spacing-lg);
-        text-align: center;
+        margin: 0;
+        text-align: left;
+        max-width: 800px;
       }
 
       .summary-section {
@@ -243,33 +572,23 @@
         font-size: var(--font-size-body-sm);
       }
 
-      .lots-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: var(--spacing-md);
-        max-width: 1000px;
-        margin-left: auto;
-        margin-right: auto;
-      }
-
-      @media (max-width: 900px) {
-        .lots-grid {
-          grid-template-columns: 1fr;
-        }
-      }
-
       .lot-card {
-        background: var(--color-bg-white);
-        border: 1px solid var(--color-border-light);
-        border-radius: var(--radius-md);
-        padding: var(--spacing-md);
-        box-shadow: var(--shadow-sm);
+        background: transparent;
+        border: none;
+        border-bottom: 1px solid var(--color-border-light);
+        border-radius: 0;
+        padding: var(--spacing-xl) 0;
+        box-shadow: none;
         transition: all var(--transition-normal);
       }
 
+      .lot-card:last-child {
+        border-bottom: none;
+      }
+
       .lot-card:hover {
-        box-shadow: var(--shadow-md);
-        transform: translateY(-2px);
+        background: transparent;
+        transform: none;
       }
 
       .lot-header {
@@ -290,26 +609,28 @@
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        width: 44px;
-        height: 44px;
-        min-width: 44px;
-        min-height: 44px;
+        width: 36px;
+        height: 36px;
+        min-width: 36px;
+        min-height: 36px;
         color: var(--color-text-muted);
         text-decoration: none;
-        transition: color 0.2s ease;
+        transition: all 0.2s ease;
         touch-action: manipulation;
         -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
         border-radius: var(--radius-sm);
+        background: transparent;
       }
 
       .pdf-link:hover {
         color: var(--color-primary);
-        background: rgba(139, 69, 19, 0.05);
+        background: rgba(139, 69, 19, 0.08);
+        transform: scale(1.05);
       }
 
       .pdf-link svg {
-        width: 20px;
-        height: 20px;
+        width: 18px;
+        height: 18px;
       }
 
       .lot-card h3 {
@@ -444,30 +765,15 @@
       }
 
       @media (max-width: 768px) {
-        .grower-hero {
-          min-height: 70vh;
-        }
-
-        .grower-hero-content {
-          padding: var(--spacing-lg) var(--spacing-md);
-        }
-
-        .hero-section {
-          padding: var(--spacing-md);
-        }
-
-        .hero-section h1 {
-          font-size: clamp(1.75rem, 8vw, 2.5rem);
-        }
-
-        .hero-section p {
-          font-size: clamp(0.9375rem, 4vw, 1rem);
-        }
-
         .content-section {
-          padding: var(--spacing-lg) var(--spacing-md);
+          padding: 0;
           width: 100%;
           box-sizing: border-box;
+        }
+
+        .split-layout,
+        .split-layout.reverse {
+          padding: var(--spacing-xl) var(--spacing-md);
         }
 
         .summary-section {
@@ -502,13 +808,11 @@
         }
 
         .back-button {
+          position: fixed !important;
+          top: 80px !important;
+          left: var(--spacing-md) !important;
           padding: 0.875rem var(--spacing-md);
           font-size: clamp(0.875rem, 3vw, 1rem);
-        }
-
-        .chip {
-          padding: 0.625rem 1rem;
-          font-size: clamp(0.8125rem, 3vw, 0.875rem);
         }
 
         .btn-primary {
@@ -520,223 +824,354 @@
   </head>
   <body>
     <div class="grower-page">
-      <div class="grower-hero">
-        <div class="grower-hero-overlay"></div>
-        <div class="grower-hero-content">
-          <button type="button" class="back-button" id="back-to-growers">
-            <svg
-              aria-hidden="true"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M19 12H5M12 19l-7-7 7-7" />
-            </svg>
-            Back to Growers
-          </button>
+      <div class="content-section">
+        <!-- Back button positioned absolutely -->
+        <button
+          type="button"
+          class="back-button"
+          id="back-to-growers"
+          style="position: fixed; top: 100px; left: var(--spacing-lg); z-index: 100"
+        >
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M19 12H5M12 19l-7-7 7-7" />
+          </svg>
+          Back to Growers
+        </button>
 
-          <section class="hero-section" aria-labelledby="title">
-            <h1 id="title">Naga Hills Arabica</h1>
+        <!-- Full-width hero image with overlay text -->
+        <div class="image-section">
+          <img
+            src="naga.jpg"
+            alt="Coffee landscape in Nagaland"
+            class="full-width-image"
+            loading="lazy"
+          />
+          <div class="image-overlay-text">
+            <h2>Nagaland, in a cup</h2>
             <p>
-              From Pangti village (Wokha district), Nagaland — high-altitude Arabica grown under
-              forest shade, organically cultivated by a network of smallholder farmers (many
-              women-led). Located near the Doyang River in the Amur Falcon migratory corridor, this
-              region represents a unique intersection of ecology and agriculture.
+              High-altitude Arabica from Pangti village, grown under forest shade by smallholder
+              farmers in the Amur Falcon migratory corridor.
+            </p>
+          </div>
+        </div>
+
+        <!-- Where it grows section -->
+        <div class="split-layout">
+          <div class="story-copy">
+            <h3>Where it grows</h3>
+            <p class="lead">
+              Pangti sits in the Wokha district near the Doyang River—an ecology-forward landscape
+              known for the Amur Falcon migratory corridor.
             </p>
             <p>
-              Coffee was introduced here in the 1980s, but commercial cultivation accelerated only
-              in the last decade. With elevations around
-              <strong><span class="no-phone">1,300–1,800</span> m</strong>, slow cherry maturation,
-              and intercropping (ginger, pineapple, black cardamom), Nagaland coffees often show
-              bright citrus and fruit complexity.
+              The coffee here is grown by smallholder farmers (many women-led) under forest shade.
+              Elevation and slow cherry maturation help preserve bright acidity and fruit structure,
+              while intercropping (ginger, pineapple, black cardamom) adds a distinct sense of
+              place.
             </p>
-            <div class="chips">
-              <span class="chip"><strong>Shade grown</strong> under forest canopy</span>
-              <span class="chip"
-                ><strong>High altitude</strong> <span class="no-phone">1,300–1,800</span> m</span
-              >
-              <span class="chip"><strong>Organic</strong> (no synthetics)</span>
+
+            <div class="at-a-glance" aria-label="At a glance">
+              <div class="glance-item">
+                <div class="k">Altitude</div>
+                <div class="v">1,300–1,800 m</div>
+              </div>
+              <div class="glance-item">
+                <div class="k">System</div>
+                <div class="v">Forest shade + intercrops</div>
+              </div>
+              <div class="glance-item">
+                <div class="k">Farmers</div>
+                <div class="v">Smallholders (women-led network)</div>
+              </div>
+              <div class="glance-item">
+                <div class="k">Character</div>
+                <div class="v">Citrus • berries • chocolate</div>
+              </div>
             </div>
+          </div>
+          <div class="story-media">
+            <img
+              src="naga-detail-1.jpg"
+              alt="Coffee cherries and processing in Nagaland"
+              loading="lazy"
+            />
+            <div class="media-caption">Pangti, Wokha — high-altitude shade-grown Arabica.</div>
+          </div>
+        </div>
+
+        <!-- Full-width image break -->
+        <div class="image-section">
+          <img
+            src="naga-gallery-1.jpg"
+            alt="Farmers working with coffee"
+            class="full-width-image"
+            loading="lazy"
+          />
+        </div>
+
+        <!-- How it tastes section -->
+        <div class="split-layout reverse">
+          <div class="story-media">
+            <img src="naga-gallery-2.jpg" alt="Coffee tasting and cupping" loading="lazy" />
+            <div class="media-caption">
+              Tasting notes reveal bright citrus, berry sweetness, and chocolate depth.
+            </div>
+          </div>
+          <div class="story-copy">
+            <h3>How it tastes</h3>
+            <p class="lead">
+              These lots tend to read as clean, bright, and fruit-structured—often layered with
+              caramel sweetness and cocoa.
+            </p>
+
+            <div class="taste-grid" aria-label="Tasting attributes">
+              <div class="taste-row">
+                <div class="label">Citrus brightness</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 78%"></div>
+                </div>
+              </div>
+              <div class="taste-row">
+                <div class="label">Berry sweetness</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 72%"></div>
+                </div>
+              </div>
+              <div class="taste-row">
+                <div class="label">Chocolate depth</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 66%"></div>
+                </div>
+              </div>
+              <div class="taste-row">
+                <div class="label">Body</div>
+                <div class="bar" aria-hidden="true">
+                  <div class="fill" style="width: 52%"></div>
+                </div>
+              </div>
+            </div>
+
+            <p style="margin-top: var(--spacing-md)">
+              <b>Best use:</b> Filter and omni-roast formats, where clarity and layered sweetness
+              show best.
+            </p>
+          </div>
+        </div>
+
+        <!-- Photo gallery -->
+        <div class="text-section-wide">
+          <h2 class="section-title" style="margin-bottom: var(--spacing-lg)">On the ground</h2>
+        </div>
+        <div class="gallery-grid">
+          <figure class="g1">
+            <img src="naga-gallery-1.jpg" alt="Farmers sorting coffee cherries" loading="lazy" />
+            <figcaption>Farm-side work: harvesting, sorting, and care.</figcaption>
+          </figure>
+          <figure class="g2">
+            <img src="naga-gallery-2.jpg" alt="Forest shade coffee plot" loading="lazy" />
+            <figcaption>Forest shade + mixed canopy.</figcaption>
+          </figure>
+          <figure class="g3">
+            <img src="naga-gallery-3.jpg" alt="Doyang river landscape" loading="lazy" />
+            <figcaption>Doyang River region &amp; migration corridor.</figcaption>
+          </figure>
+          <figure class="g4">
+            <img src="naga-gallery-4.jpg" alt="Coffee drying or processing" loading="lazy" />
+            <figcaption>Processing / drying moments.</figcaption>
+          </figure>
+        </div>
+
+        <!-- Available lots section -->
+        <div class="text-section-wide">
+          <h2
+            class="section-title"
+            style="margin-top: var(--spacing-xxl); margin-bottom: var(--spacing-xl)"
+          >
+            Available lots
+          </h2>
+        </div>
+        <div class="text-section-wide">
+          <section
+            class="lots-grid"
+            aria-label="Cupping results"
+            style="max-width: 1000px; margin: 0 auto"
+          >
+            <article class="lot-card" data-score="76">
+              <div class="lot-header">
+                <h3>Arabica PB</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">76.00</span>
+                  <a
+                    href="cupping results/Naga PB.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 76%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> bright citrus acidity, low-medium body, smooth mouthfeel.
+              </p>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li><strong>Aroma:</strong> roasted nuts, cereally, berry-like, chocolaty</li>
+                  <li>
+                    <strong>Flavour:</strong> roasted nuts, citrus, lemon, berries; sweet chocolate
+                  </li>
+                  <li><strong>Finish:</strong> caramel + berry finish</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="lot-card" data-score="75.5">
+              <div class="lot-header">
+                <h3>Arabica A</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">75.50</span>
+                  <a
+                    href="cupping results/Naga A.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 75.5%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> low-medium body, smooth mouthfeel, fruit-forward clarity.
+              </p>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li><strong>Aroma:</strong> stone fruits, cane sugar, chocolate</li>
+                  <li><strong>Flavour:</strong> brown sugar, dark berries, lemon, grapefruit</li>
+                  <li><strong>Finish:</strong> dark berries + chocolate</li>
+                </ul>
+              </details>
+            </article>
+
+            <article class="lot-card" data-score="70.5">
+              <div class="lot-header">
+                <h3>Arabica AA</h3>
+                <div class="score-wrapper">
+                  <span class="score-badge">70.50</span>
+                  <a
+                    href="cupping results/Naga AA.pdf"
+                    class="pdf-link"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Download cupping results PDF"
+                    title="Download cupping results PDF"
+                  >
+                    <svg
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    >
+                      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                      <polyline points="14 2 14 8 20 8"></polyline>
+                      <line x1="16" y1="13" x2="8" y2="13"></line>
+                      <line x1="16" y1="17" x2="8" y2="17"></line>
+                      <polyline points="10 9 9 9 8 9"></polyline>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+              <div class="score-bar" aria-hidden="true">
+                <div class="score-bar-fill" style="width: 70.5%"></div>
+              </div>
+              <p>
+                <strong>Profile:</strong> medium body with a drier mouthfeel; cocoa-forward finish.
+              </p>
+              <details>
+                <summary>Show tasting details</summary>
+                <ul>
+                  <li><strong>Aroma:</strong> fruity caramel, brown sugar, berry-like</li>
+                  <li><strong>Flavour:</strong> dark grapes, chocolaty, winey</li>
+                  <li><strong>Finish:</strong> bitter-chocolate aftertaste</li>
+                </ul>
+              </details>
+            </article>
           </section>
         </div>
-      </div>
 
-      <div class="content-section">
-        <h2 class="section-title">Arabica Cupping Snapshot</h2>
+        <div class="text-section">
+          <section
+            class="cta-section"
+            aria-label="CTA"
+            style="background: transparent; border: none; padding: var(--spacing-xl) 0"
+          >
+            <div class="cta-content">
+              <h3>Want these as green coffee samples?</h3>
+            </div>
+            <div class="btn-row">
+              <a
+                class="btn-primary"
+                href="mailto:sales@bambergglobal.com?subject=Nagaland%20Arabica%20Samples"
+                >Request samples</a
+              >
+            </div>
+          </section>
 
-        <section class="summary-section">
-          <div class="summary-grid">
-            <div class="summary-card">
-              <div class="summary-label">Taste Range</div>
-              <div class="summary-value"><b>70.5–76.0</b> / 100</div>
-              <div class="summary-note">PB scored highest</div>
-            </div>
-            <div class="summary-card">
-              <div class="summary-label">Signature Notes</div>
-              <div class="summary-value">Citrus • berries • chocolate</div>
-              <div class="summary-note">Often layered with caramel</div>
-            </div>
-            <div class="summary-card">
-              <div class="summary-label">Best Use</div>
-              <div class="summary-value">Filter • Omni-roast</div>
-              <div class="summary-note">PB shines with clarity</div>
-            </div>
-          </div>
-        </section>
-
-        <section class="lots-grid" aria-label="Cupping results">
-          <article class="lot-card" data-score="76">
-            <div class="lot-header">
-              <h3>Arabica PB</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">76.00</span>
-                <a
-                  href="cupping results/Naga PB.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 76%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> bright citrus acidity, low-medium body, smooth mouthfeel.
-            </p>
-            <ul>
-              <li><strong>Aroma:</strong> roasted nuts, cereally, berry-like, chocolaty</li>
-              <li>
-                <strong>Flavour:</strong> roasted nuts, citrus, lemon, berries; sweet chocolate
-              </li>
-              <li><strong>Finish:</strong> caramel + berry finish</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="75.5">
-            <div class="lot-header">
-              <h3>Arabica A</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">75.50</span>
-                <a
-                  href="cupping results/Naga A.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 75.5%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> low-medium body, smooth mouthfeel, fruit-forward clarity.
-            </p>
-            <ul>
-              <li><strong>Aroma:</strong> stone fruits, cane sugar, chocolate</li>
-              <li><strong>Flavour:</strong> brown sugar, dark berries, lemon, grapefruit</li>
-              <li><strong>Finish:</strong> dark berries + chocolate</li>
-            </ul>
-          </article>
-
-          <article class="lot-card" data-score="70.5">
-            <div class="lot-header">
-              <h3>Arabica AA</h3>
-              <div class="score-wrapper">
-                <span class="score-badge">70.50</span>
-                <a
-                  href="cupping results/Naga AA.pdf"
-                  class="pdf-link"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="View cupping results PDF"
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  >
-                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
-                    <polyline points="14 2 14 8 20 8"></polyline>
-                    <line x1="16" y1="13" x2="8" y2="13"></line>
-                    <line x1="16" y1="17" x2="8" y2="17"></line>
-                    <polyline points="10 9 9 9 8 9"></polyline>
-                  </svg>
-                </a>
-              </div>
-            </div>
-            <div class="score-bar" aria-hidden="true">
-              <div class="score-bar-fill" style="width: 70.5%"></div>
-            </div>
-            <p>
-              <strong>Profile:</strong> medium body with a drier mouthfeel; cocoa-forward finish.
-            </p>
-            <ul>
-              <li><strong>Aroma:</strong> fruity caramel, brown sugar, berry-like</li>
-              <li><strong>Flavour:</strong> dark grapes, chocolaty, winey</li>
-              <li><strong>Finish:</strong> bitter-chocolate aftertaste</li>
-            </ul>
-          </article>
-        </section>
-
-        <section class="cta-section" aria-label="CTA">
-          <div class="cta-content">
-            <h3>Want these as green coffee samples?</h3>
-          </div>
-          <div class="btn-row">
-            <a
-              class="btn-primary"
-              href="mailto:sales@bambergglobal.com?subject=Nagaland%20Arabica%20Samples"
-              >Request samples</a
-            >
-          </div>
-        </section>
-
-        <footer class="page-footer">
-          Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research
-          Institute, Coffee Board of India.
-        </footer>
+          <footer class="page-footer">
+            Cupping scores evaluated by the Coffee Quality Division, Central Coffee Research
+            Institute, Coffee Board of India.
+          </footer>
+        </div>
       </div>
     </div>
 
