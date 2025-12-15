@@ -55,6 +55,11 @@
           // Dispatch event so Navigation module can re-initialize if needed
           window.dispatchEvent(new CustomEvent('headerLoaded'));
 
+          // Re-initialize Navigation module if it exists (for main page)
+          if (window.App && window.App.modules && window.App.modules.navigation) {
+            window.App.modules.navigation.initNavbarVisibility();
+          }
+
           // Basic nav toggle for pages without Navigation.js (grower pages)
           if (!window.App) {
             initBasicNavToggle();

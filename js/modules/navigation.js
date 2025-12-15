@@ -149,7 +149,14 @@ class Navigation {
    * Initialize navbar visibility based on scroll position
    */
   initNavbarVisibility() {
-    if (!this.navbar || !this.heroSection) return;
+    // Wait for navbar to be available (in case it's loaded dynamically)
+    if (!this.navbar) {
+      // Retry if navbar not loaded yet (for dynamically loaded headers)
+      setTimeout(() => this.initNavbarVisibility(), 100);
+      return;
+    }
+
+    if (!this.heroSection) return;
 
     if (supportsIntersectionObserver()) {
       const io = new IntersectionObserver(
@@ -159,7 +166,9 @@ class Navigation {
               this.navbar.classList.remove('hidden');
               this.navbar.classList.remove('compact');
             } else {
+              // Fully hide navbar when scrolling past hero section
               this.navbar.classList.add('hidden');
+              this.navbar.classList.remove('compact');
             }
           });
         },
@@ -173,7 +182,9 @@ class Navigation {
         const pastHero = window.pageYOffset > threshold;
 
         if (pastHero) {
+          // Fully hide navbar when past hero section
           this.navbar.classList.add('hidden');
+          this.navbar.classList.remove('compact');
         } else {
           this.navbar.classList.remove('hidden');
           this.navbar.classList.remove('compact');
