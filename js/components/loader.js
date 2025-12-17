@@ -49,6 +49,12 @@
         // Re-initialize any scripts that depend on the loaded content
         if (componentName === 'contact-floaters') {
           initContactFloaters();
+          decodeEmailLinks(); // Decode email addresses after loading
+        }
+
+        // Decode email links after header loads (in case email is in header)
+        if (componentName === 'header') {
+          decodeEmailLinks();
         }
 
         if (componentName === 'header') {
@@ -73,6 +79,29 @@
     } catch (error) {
       console.error(`Error loading ${componentName}:`, error);
     }
+  };
+
+  // Decode email links (anti-spam protection)
+  const decodeEmailLinks = () => {
+    const emailLinks = document.querySelectorAll('.email-link[data-email]');
+    emailLinks.forEach((link) => {
+      const obfuscated = link.getAttribute('data-email');
+      if (obfuscated) {
+        const decoded = obfuscated.replace(/\[at\]/g, '@').replace(/\[dot\]/g, '.');
+        const subject = link.getAttribute('data-subject');
+        // Build mailto URL with optional subject
+        const mailtoUrl = subject ? `mailto:${decoded}?subject=${subject}` : `mailto:${decoded}`;
+        link.href = mailtoUrl;
+        // Update aria-label if it contains the email
+        const ariaLabel = link.getAttribute('aria-label');
+        if (ariaLabel && ariaLabel.includes('@')) {
+          link.setAttribute(
+            'aria-label',
+            ariaLabel.replace(/contact@bambergglobal\.com/g, decoded)
+          );
+        }
+      }
+    });
   };
 
   // Initialize contact floaters functionality

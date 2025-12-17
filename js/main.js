@@ -24,10 +24,38 @@ class App {
   }
 
   /**
+   * Initialize email link decoding (anti-spam)
+   */
+  initEmailDecoding() {
+    const emailLinks = document.querySelectorAll('.email-link[data-email]');
+    emailLinks.forEach((link) => {
+      const obfuscated = link.getAttribute('data-email');
+      if (obfuscated) {
+        const decoded = obfuscated.replace(/\[at\]/g, '@').replace(/\[dot\]/g, '.');
+        const subject = link.getAttribute('data-subject');
+        // Build mailto URL with optional subject
+        const mailtoUrl = subject ? `mailto:${decoded}?subject=${subject}` : `mailto:${decoded}`;
+        link.href = mailtoUrl;
+        // Update aria-label if it contains the email
+        const ariaLabel = link.getAttribute('aria-label');
+        if (ariaLabel && ariaLabel.includes('@')) {
+          link.setAttribute(
+            'aria-label',
+            ariaLabel.replace(/contact@bambergglobal\.com/g, decoded)
+          );
+        }
+      }
+    });
+  }
+
+  /**
    * Initialize application
    */
   init() {
     try {
+      // Decode email addresses (anti-spam protection)
+      this.initEmailDecoding();
+
       // Initialize navigation
       this.modules.navigation = new Navigation();
 
