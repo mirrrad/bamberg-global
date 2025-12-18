@@ -86,28 +86,14 @@ class Navigation {
 
     if (!dropdownLink || !dropdownMenu) return;
 
-    // Check if mobile
-    const checkMobile = () => window.matchMedia('(max-width: 768px)').matches;
-
-    // Mobile: toggle on click, prevent navigation
-    if (checkMobile()) {
-      dropdownLink.addEventListener('click', (e) => {
-        e.preventDefault();
-        e.stopPropagation();
-        dropdown.classList.toggle('active');
-      });
-
-      // Close dropdown when clicking outside
-      document.addEventListener('click', (e) => {
-        if (!dropdown.contains(e.target)) {
-          dropdown.classList.remove('active');
-        }
-      });
-    } else {
-      // Desktop: allow navigation on click, dropdown shows on hover
-      // Don't prevent default - let it navigate to #growers section
-      // Dropdown visibility is handled by CSS :hover
-    }
+    // Always allow navigation to #growers section on click
+    // The link should work like other navigation links
+    // Dropdown menu shows on hover (desktop) or can be accessed via submenu items
+    
+    // Close mobile menu when navigating
+    dropdownLink.addEventListener('click', () => {
+      this.closeMobileMenu();
+    });
   }
 
   /**
@@ -146,13 +132,42 @@ class Navigation {
         const href = link.getAttribute('href');
         if (!href || href === '#') return;
 
-        const targetElement = $(href);
+        // Extract anchor hash from href (handles both "#section" and "index.html#section")
+        const hashMatch = href.match(/#(.+)$/);
+        if (!hashMatch) return;
+
+        const targetId = `#${hashMatch[1]}`;
+        const targetElement = $(targetId);
         if (!targetElement) return;
 
         e.preventDefault();
         this.handleAnchorClick(targetElement);
       });
     });
+
+    // Also handle nav-link-dropdown (Our Growers) to ensure it navigates
+    const growersLink = document.querySelector('.nav-link-dropdown[href*="#growers"]');
+    if (growersLink) {
+      growersLink.addEventListener('click', (e) => {
+        const href = growersLink.getAttribute('href');
+        const hashMatch = href.match(/#(.+)$/);
+        if (!hashMatch) return;
+
+        const targetId = `#${hashMatch[1]}`;
+        const targetElement = $(targetId);
+        if (!targetElement) {
+          // If not on index.html, navigate to index.html first
+          if (href.includes('index.html')) {
+            window.location.href = href;
+            return;
+          }
+          return;
+        }
+
+        e.preventDefault();
+        this.handleAnchorClick(targetElement);
+      });
+    }
   }
 
   /**
