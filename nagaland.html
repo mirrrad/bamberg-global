@@ -1439,15 +1439,27 @@
         }
       });
 
-      // Back to Top Button
+      // Back to Top Button (shared logic with floating actions)
       const backToTopButton = document.getElementById('back-to-top');
+      const floatingActions = document.querySelector('.floating-actions');
+      
       if (backToTopButton) {
         const toggleBackToTop = function () {
           const scrollY = window.pageYOffset || document.documentElement.scrollTop;
           if (scrollY > 300) {
             backToTopButton.removeAttribute('hidden');
+            // Add class to body to trigger CSS for moving floating actions up
+            document.body.classList.add('back-to-top-visible');
+            // Also add class to floating actions container for more reliable targeting
+            if (floatingActions) {
+              floatingActions.classList.add('back-to-top-active');
+            }
           } else {
             backToTopButton.setAttribute('hidden', '');
+            document.body.classList.remove('back-to-top-visible');
+            if (floatingActions) {
+              floatingActions.classList.remove('back-to-top-active');
+            }
           }
         };
 
