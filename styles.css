@@ -377,13 +377,13 @@ p {
   line-height: 0; /* Remove extra space below image */
 }
 
-/* Logo Image - Desktop: 70% of original size (320x88 → 224x62) */
+/* Logo Image - Desktop */
 .logo-image {
   display: block;
   height: auto;
   width: auto;
-  max-width: 224px; /* 70% of 320px */
-  max-height: 62px;  /* 70% of 88px */
+  max-width: 224px;
+  max-height: 62px;
   object-fit: contain;
   transition:
     max-width var(--transition-normal),
@@ -413,8 +413,8 @@ p {
 }
 
 .navbar.compact .logo-image {
-  max-width: 156px; /* ~70% of compact size */
-  max-height: 43px;  /* ~70% of compact size */
+  max-width: 156px;
+  max-height: 43px;
 }
 
 /* ============================================
