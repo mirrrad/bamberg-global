@@ -8,6 +8,7 @@ import Navigation from './modules/navigation.js';
 import Modal from './modules/modal.js';
 import ScrollManager from './modules/scroll.js';
 import { initMap } from './modules/map.js';
+import ProgressiveImages from './modules/progressive-images.js';
 
 /**
  * Application class
@@ -20,6 +21,7 @@ class App {
       modal: null,
       scroll: null,
       map: null,
+      progressiveImages: null,
     };
   }
 
@@ -69,6 +71,9 @@ class App {
       if (document.getElementById('map')) {
         initMap();
       }
+
+      // Initialize progressive image loading
+      this.modules.progressiveImages = new ProgressiveImages();
 
       // Application initialized successfully
     } catch (error) {
