@@ -350,10 +350,12 @@ p {
   z-index: 1000;
   border-bottom: 1px solid rgb(0 0 0 / 10%);
   box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
+  opacity: 1;
   
   /* Smooth transitions for all properties */
   transition:
     transform var(--transition-normal),
+    opacity var(--transition-normal),
     box-shadow var(--transition-normal);
 }
 
@@ -389,7 +391,17 @@ p {
 }
 
 /* ============================================
-   Compact State - Minimized Header
+   Hidden State - Minimize to Zero
+   ============================================ */
+
+.navbar.hidden {
+  transform: translateY(-100%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ============================================
+   Compact State - Minimized Header (for future use)
    ============================================ */
 
 .navbar.compact {

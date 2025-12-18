@@ -165,9 +165,9 @@ class Navigation {
       this.navbar.classList.remove('hidden');
       this.navbar.classList.remove('compact');
     } else if (this.navbar) {
-      // Make navbar compact when navigating to other sections
-      this.navbar.classList.remove('hidden');
-      this.navbar.classList.add('compact');
+      // Hide navbar completely when navigating to other sections
+      this.navbar.classList.add('hidden');
+      this.navbar.classList.remove('compact');
     }
 
     // Use requestAnimationFrame to ensure DOM updates before calculating scroll
@@ -230,9 +230,9 @@ class Navigation {
               this.navbar.classList.remove('hidden');
               this.navbar.classList.remove('compact');
             } else {
-              // Make navbar compact when scrolling past hero section
-              this.navbar.classList.remove('hidden');
-              this.navbar.classList.add('compact');
+              // Hide navbar completely when scrolling past hero section
+              this.navbar.classList.add('hidden');
+              this.navbar.classList.remove('compact');
             }
           });
         },
@@ -246,9 +246,9 @@ class Navigation {
         const pastHero = window.pageYOffset > threshold;
 
         if (pastHero) {
-          // Make navbar compact when past hero section
-          this.navbar.classList.remove('hidden');
-          this.navbar.classList.add('compact');
+          // Hide navbar completely when past hero section
+          this.navbar.classList.add('hidden');
+          this.navbar.classList.remove('compact');
         } else {
           // Show full navbar when on hero section
           this.navbar.classList.remove('hidden');
