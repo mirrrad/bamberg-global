@@ -2123,34 +2123,22 @@ p {
 /* Floating Actions Container - Vertical Stack */
 .floating-actions {
   position: fixed;
-  top: 85px; /* sit just below the navbar (reduced from 96px for compact header) */
-  right: 20px;
+  bottom: 84px; /* Positioned above scroll-to-top button: 24px (button bottom) + 48px (button height) + 12px (gap) = 84px */
+  right: 20px; /* Aligned with hamburger icon position */
   z-index: 1100;
   display: flex;
   flex-direction: column;
-  gap: 12px; /* Equal spacing between all buttons */
+  gap: 12px; /* Equal spacing between all buttons - matches gap to scroll-to-top */
   align-items: flex-end;
-  justify-content: flex-start;
+  justify-content: flex-end;
 }
 
-
 .navbar.compact ~ .floating-actions {
-  top: 70px; /* Adjusted for compact header */
+  bottom: 84px; /* Same position regardless of navbar state */
 }
 
 .navbar.hidden ~ .floating-actions {
-  top: 20px;
-}
-
-/* When hamburger is visible, adjust spacing for visual coherence */
-@media (max-width: 1200px) {
-  .floating-actions {
-    top: 77px; /* Adjusted to create equal 12px gap from hamburger button */
-  }
-
-  .navbar.compact ~ .floating-actions {
-    top: 62px; /* Adjusted for compact header */
-  }
+  bottom: 84px; /* Same position regardless of navbar state */
 }
 
 /* Floating Phone badge - circular button with expand animation */
@@ -2280,12 +2268,12 @@ p {
 /* Responsive adjustments for floating buttons */
 @media (max-width: 768px) {
   .floating-actions {
-    top: 77px; /* Adjusted to maintain equal spacing with hamburger on mobile */
-    right: 12px;
+    bottom: 76px; /* Positioned above scroll-to-top: 16px (button bottom) + 44px (button height) + 12px (gap) + 4px (spacing) = 76px */
+    right: 12px; /* Slightly adjusted for mobile but still aligned with hamburger */
     gap: 12px;
     flex-direction: column;
     align-items: flex-end;
-    justify-content: flex-start;
+    justify-content: flex-end;
   }
 
   .floating-contact,
@@ -2315,10 +2303,11 @@ p {
 }
 
 /* Back to Top Button */
+/* Center-aligned with floating actions and hamburger menu */
 .back-to-top {
   position: fixed;
   bottom: 24px;
-  right: 20px;
+  right: 20px; /* Aligned with hamburger icon position */
   z-index: 1100;
   background: rgb(0 0 0 / 28%);
   backdrop-filter: blur(10px);
@@ -2336,19 +2325,19 @@ p {
   transition: all 0.3s ease;
   opacity: 0;
   visibility: hidden;
-  transform: translateY(10px);
+  transform: translateY(10px); /* Slide up on show */
 }
 
 .back-to-top:not([hidden]) {
   opacity: 1;
   visibility: visible;
-  transform: translateY(0);
+  transform: translateY(0); /* No vertical offset */
 }
 
 .back-to-top:hover {
   background: rgb(0 0 0 / 42%);
   border-color: #ffffff;
-  transform: translateY(-2px);
+  transform: translateY(-2px); /* Lift on hover */
   box-shadow: 0 6px 16px rgb(0 0 0 / 20%);
 }
 
@@ -2395,7 +2384,7 @@ p {
   .nav-toggle {
     display: flex;
     position: absolute;
-    right: 20px; /* Align with floating buttons right position */
+    right: 20px; /* Aligned with floating buttons and scroll-to-top */
     top: 50%;
     transform: translateY(-50%); /* Center vertically in header */
     z-index: 1001;
@@ -2515,7 +2504,7 @@ p {
 
   .back-to-top {
     bottom: 16px;
-    right: 12px;
+    right: 12px; /* Aligned with hamburger icon position on mobile */
     width: 44px;
     height: 44px;
   }
