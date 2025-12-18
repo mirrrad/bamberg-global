@@ -63,9 +63,11 @@ export function initMap() {
       }).addTo(map);
 
       // Create custom marker icon (brown pin matching site theme)
+      // Note: Using inline style with CSS variable would require getComputedStyle,
+      // so we use the brand color directly to match --color-primary: #8b4513
       const markerIcon = L.divIcon({
         className: 'map-pin-marker',
-        html: '<div style="background-color: #8B4513; width: 28px; height: 28px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>',
+        html: '<div style="background-color: #8b4513; width: 28px; height: 28px; border-radius: 50%; border: 4px solid #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.5);"></div>',
         iconSize: [28, 28],
         iconAnchor: [14, 14],
         popupAnchor: [0, -14],

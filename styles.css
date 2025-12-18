@@ -645,7 +645,7 @@ p {
 
 .quality-section .section-arrow::before,
 .team .section-arrow::before {
-  color: #8b4513;
+  color: var(--color-primary);
 }
 
 /* Make section arrows simple chevrons (no circular background) */
@@ -661,7 +661,7 @@ p {
 }
 
 .section-arrow::before {
-  color: #8b4513;
+  color: var(--color-primary);
   font-size: 18px;
   top: 0;
   position: relative;
@@ -1342,9 +1342,9 @@ p {
   font-size: 0.82rem;
   padding: 4px 10px;
   border-radius: 999px;
-  border: 1px solid #d6a36c;
-  color: #8b4513;
-  background: #fff5ea;
+  border: 1px solid var(--color-warning-border);
+  color: var(--color-primary);
+  background: var(--color-warning);
   margin-top: auto; /* push to bottom for alignment across cards */
 }
 
@@ -1353,9 +1353,9 @@ p {
 }
 
 .cert-status.issued {
-  border: 1px solid #90ee90;
-  color: #2d5016;
-  background: #e8f5e9;
+  border: 1px solid var(--color-success);
+  color: var(--color-success-dark);
+  background: var(--color-success-light);
 }
 
 .cert-status.issued::before {
@@ -1364,7 +1364,7 @@ p {
 
 .cert-more {
   font-weight: 700;
-  color: #8b4513;
+  color: var(--color-primary);
   margin-bottom: 0.1rem;
 }
 
@@ -1377,12 +1377,12 @@ p {
 /* FAQ Section */
 .faq-section {
   padding: 6rem 0;
-  background-color: #fafafa;
+  background-color: var(--color-bg-lighter);
 }
 
 .faq-section h2 {
   text-align: center;
-  color: #333333;
+  color: var(--color-text-secondary);
   margin-bottom: 3rem;
 }
 
@@ -1395,32 +1395,32 @@ p {
 }
 
 .faq-item {
-  background: white;
+  background: var(--color-bg-white);
   padding: 2rem;
   border-radius: 12px;
   box-shadow: 0 10px 30px rgb(0 0 0 / 10%);
 }
 
 .faq-item h4 {
-  color: #8b4513;
+  color: var(--color-primary);
   margin-bottom: 1rem;
   font-size: 1.1rem;
 }
 
 .faq-item p {
-  color: #666666;
+  color: var(--color-text-muted);
   margin: 0;
 }
 
 /* Testimonials Section */
 .testimonials-section {
   padding: 6rem 0;
-  background-color: white;
+  background-color: var(--color-bg-white);
 }
 
 .testimonials-section h2 {
   text-align: center;
-  color: #333333;
+  color: var(--color-text-secondary);
   margin-bottom: 3rem;
 }
 
@@ -1431,7 +1431,7 @@ p {
 }
 
 .testimonial-item {
-  background: #f8f8f8;
+  background: var(--color-bg-light);
   padding: 2rem;
   border-radius: 12px;
   text-align: center;
@@ -1443,13 +1443,13 @@ p {
 }
 
 .testimonial-item p {
-  color: #666666;
+  color: var(--color-text-muted);
   font-style: italic;
   margin-bottom: 1rem;
 }
 
 .testimonial-item h5 {
-  color: #8b4513;
+  color: var(--color-primary);
   font-weight: 600;
   margin: 0;
 }
@@ -1933,8 +1933,8 @@ p {
 /* Footer */
 .footer {
   /* match the brown used by floating contact */
-  background-color: #8b4513;
-  color: white;
+  background-color: var(--color-primary);
+  color: var(--color-bg-white);
   padding: 3rem 0 1rem;
 }
 
@@ -1947,7 +1947,7 @@ p {
 }
 
 .footer-section h4 {
-  color: #ffffff;
+  color: var(--color-bg-white);
   margin-bottom: 0.9rem;
   font-size: 1.06rem;
   letter-spacing: 0.06em; /* subtle editorial touch */
