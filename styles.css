@@ -351,7 +351,7 @@ p {
   border-bottom: 1px solid rgb(0 0 0 / 10%);
   box-shadow: 0 2px 8px rgb(0 0 0 / 5%);
   opacity: 1;
-  
+
   /* Smooth transitions for all properties */
   transition:
     transform var(--transition-normal),
@@ -383,7 +383,7 @@ p {
   height: auto;
   width: auto;
   max-width: 320px; /* Full original size */
-  max-height: 88px;  /* Full original size */
+  max-height: 88px; /* Full original size */
   object-fit: contain;
   transition:
     max-width var(--transition-normal),
