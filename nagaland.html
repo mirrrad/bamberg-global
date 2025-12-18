@@ -1328,7 +1328,7 @@
     </button>
 
     <script>
-      // Header minimize on scroll (similar to main page - fully hide when scrolling down)
+      // Header minimize on scroll (make compact when scrolling past hero section)
       // Wait for header to load dynamically
       function initHeaderScroll() {
         const navbar = document.querySelector('.navbar');
@@ -1349,7 +1349,9 @@
                   navbar.classList.remove('hidden');
                   navbar.classList.remove('compact');
                 } else {
-                  navbar.classList.add('hidden');
+                  // Make navbar compact when scrolling past hero section
+                  navbar.classList.remove('hidden');
+                  navbar.classList.add('compact');
                 }
               });
             },
@@ -1357,7 +1359,7 @@
           );
           io.observe(heroSection);
         } else {
-          // Fallback: hide on scroll down, show on scroll up
+          // Fallback: make compact on scroll down, show full on scroll up
           let lastScrollY = window.scrollY;
           const scrollThreshold = 100;
 
@@ -1365,10 +1367,11 @@
             const currentScrollY = window.scrollY;
 
             if (currentScrollY > scrollThreshold && currentScrollY > lastScrollY) {
-              // Scrolling down - hide navbar
-              navbar.classList.add('hidden');
+              // Scrolling down - make navbar compact
+              navbar.classList.remove('hidden');
+              navbar.classList.add('compact');
             } else if (currentScrollY < lastScrollY) {
-              // Scrolling up - show navbar
+              // Scrolling up - show full navbar
               navbar.classList.remove('hidden');
               navbar.classList.remove('compact');
             }
