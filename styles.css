@@ -2308,14 +2308,15 @@ p {
     padding: 0.6rem 1.75rem;
   }
 
+  /* Logo remains full size on tablet */
   .logo-image {
-    max-width: 200px;
-    max-height: 55px;
+    max-width: 320px;
+    max-height: 88px;
   }
 
   .navbar.compact .logo-image {
-    max-width: 150px;
-    max-height: 42px;
+    max-width: 156px;
+    max-height: 43px;
   }
 
   .nav-menu {
@@ -2332,16 +2333,16 @@ p {
     background: linear-gradient(135deg, rgb(255 255 255 / 48%) 0%, rgb(255 255 255 / 38%) 100%);
   }
 
-  /* Mobile Logo - Responsive sizing */
+  /* Mobile Logo - Full size */
   .logo-image {
-    max-width: 180px; /* Smaller for mobile */
-    max-height: 50px;
+    max-width: 320px; /* Full size on mobile too */
+    max-height: 88px;
   }
 
   /* Mobile Compact State */
   .navbar.compact .logo-image {
-    max-width: 140px;
-    max-height: 39px;
+    max-width: 156px;
+    max-height: 43px;
   }
 
   .navbar.compact .nav-container {
