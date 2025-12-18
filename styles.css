@@ -364,8 +364,8 @@ p {
 }
 
 .navbar.compact .logo-image {
-  max-height: 72px;
-  max-width: 260px;
+  max-height: 50px;
+  max-width: 182px;
 }
 
 .navbar.hidden {
@@ -381,9 +381,9 @@ p {
 .logo-image {
   display: block;
   height: auto;
-  max-height: 132px;
+  max-height: 92px;
   width: auto;
-  max-width: 380px;
+  max-width: 266px;
   object-fit: contain;
 }
 
@@ -2264,8 +2264,8 @@ p {
   }
 
   .logo-image {
-    max-height: 72px;
-    max-width: 240px;
+    max-height: 50px;
+    max-width: 168px;
   }
 
   .back-to-top {
