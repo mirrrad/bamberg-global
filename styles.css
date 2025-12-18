@@ -2164,22 +2164,29 @@ p {
 /* Floating Actions Container - Vertical Stack */
 .floating-actions {
   position: fixed;
-  bottom: 84px; /* Positioned above scroll-to-top button: 24px (button bottom) + 48px (button height) + 12px (gap) = 84px */
+  bottom: 24px; /* Start at bottom right when page first loads */
   right: 20px; /* Aligned with hamburger icon position */
   z-index: 1100;
   display: flex;
   flex-direction: column;
-  gap: 12px; /* Equal spacing between all buttons - matches gap to scroll-to-top */
+  gap: 12px; /* Equal spacing between all buttons */
   align-items: flex-end;
   justify-content: flex-end;
+  transition: bottom 0.3s ease; /* Smooth transition when moving up */
+}
+
+/* Move up when back-to-top button is visible */
+.back-to-top-active,
+body.back-to-top-visible .floating-actions {
+  bottom: 84px !important; /* Move up: 24px (button bottom) + 48px (button height) + 12px (gap) = 84px */
 }
 
 .navbar.compact ~ .floating-actions {
-  bottom: 84px; /* Same position regardless of navbar state */
+  bottom: 24px; /* Start at bottom */
 }
 
 .navbar.hidden ~ .floating-actions {
-  bottom: 84px; /* Same position regardless of navbar state */
+  bottom: 24px; /* Start at bottom */
 }
 
 /* Floating Phone badge - circular button with expand animation */
@@ -2309,12 +2316,18 @@ p {
 /* Responsive adjustments for floating buttons */
 @media (max-width: 768px) {
   .floating-actions {
-    bottom: 76px; /* Positioned above scroll-to-top: 16px (button bottom) + 44px (button height) + 12px (gap) + 4px (spacing) = 76px */
+    bottom: 16px; /* Start at bottom right on mobile when page first loads */
     right: 12px; /* Slightly adjusted for mobile but still aligned with hamburger */
     gap: 12px;
     flex-direction: column;
     align-items: flex-end;
     justify-content: flex-end;
+  }
+
+  /* Move up when back-to-top button is visible on mobile */
+  .back-to-top-active,
+  body.back-to-top-visible .floating-actions {
+    bottom: 76px !important; /* Move up: 16px (button bottom) + 44px (button height) + 12px (gap) + 4px (spacing) = 76px */
   }
 
   .floating-contact,

@@ -32,13 +32,25 @@ class ScrollManager {
   initBackToTop() {
     if (!this.backToTopButton) return;
 
+    const floatingActions = document.querySelector('.floating-actions');
+
     const toggleBackToTop = throttle(() => {
       const scrollY = getScrollPosition();
 
       if (scrollY > CONFIG.SCROLL.BACK_TO_TOP_THRESHOLD) {
         this.backToTopButton.removeAttribute('hidden');
+        // Add class to body to trigger CSS for moving floating actions up
+        document.body.classList.add('back-to-top-visible');
+        // Also add class to floating actions container for more reliable targeting
+        if (floatingActions) {
+          floatingActions.classList.add('back-to-top-active');
+        }
       } else {
         this.backToTopButton.setAttribute('hidden', '');
+        document.body.classList.remove('back-to-top-visible');
+        if (floatingActions) {
+          floatingActions.classList.remove('back-to-top-active');
+        }
       }
     }, 100);
 
