@@ -35,9 +35,11 @@ class ProgressiveImages {
   findImages() {
     // Find regular img tags with data-src or src attributes
     const imgTags = $$('img[data-progressive], img[src]:not([data-no-progressive])');
-    
+
     // Find elements with background-image that should be progressive
-    const bgImages = $$('[data-bg-progressive], [style*="background-image"]:not([data-no-progressive])');
+    const bgImages = $$(
+      '[data-bg-progressive], [style*="background-image"]:not([data-no-progressive])'
+    );
 
     // Process img tags
     imgTags.forEach((img) => {
@@ -54,8 +56,9 @@ class ProgressiveImages {
 
     // Process background images
     bgImages.forEach((el) => {
-      const bgSrc = el.getAttribute('data-bg-src') || 
-                    el.style.backgroundImage.match(/url\(['"]?([^'"]+)['"]?\)/)?.[1];
+      const bgSrc =
+        el.getAttribute('data-bg-src') ||
+        el.style.backgroundImage.match(/url\(['"]?([^'"]+)['"]?\)/)?.[1];
       if (bgSrc && !bgSrc.startsWith('data:') && !bgSrc.startsWith('http')) {
         this.images.push({
           element: el,
@@ -76,10 +79,10 @@ class ProgressiveImages {
     // Create a low-res version by loading the image through a canvas
     // For now, we'll use a technique that loads the image at 10% quality
     // In production, you might want to use a CDN service like Cloudinary or ImageKit
-    
+
     // Option 1: Use a service (uncomment if you have one)
     // return `${originalSrc}?w=20&q=20&blur=10`; // Cloudinary example
-    
+
     // Option 2: Create a blurred placeholder by loading the actual image at low quality
     // We'll load it immediately but at a very small size
     return originalSrc; // Will be loaded at low quality initially
@@ -98,7 +101,7 @@ class ProgressiveImages {
         if (!element.hasAttribute('data-original-src')) {
           element.setAttribute('data-original-src', fullSrc);
         }
-        
+
         // Load low-quality version first
         this.loadLowQualityImage(element, fullSrc, 'img');
         element.classList.add('progressive-image');
@@ -107,7 +110,7 @@ class ProgressiveImages {
         if (!element.hasAttribute('data-original-bg')) {
           element.setAttribute('data-original-bg', fullSrc);
         }
-        
+
         // Load low-quality background first
         this.loadLowQualityImage(element, fullSrc, 'background');
         element.classList.add('progressive-bg');
@@ -123,23 +126,23 @@ class ProgressiveImages {
   loadLowQualityImage(element, fullSrc, type) {
     // Create a temporary image to load the full image
     const img = new Image();
-    
+
     img.onload = () => {
       // Create a low-quality version using canvas
       const canvas = document.createElement('canvas');
       const ctx = canvas.getContext('2d');
-      
+
       // Set canvas to small size (5% of original for maximum bandwidth savings)
       const scale = 0.05;
       canvas.width = Math.max(1, Math.floor(img.width * scale));
       canvas.height = Math.max(1, Math.floor(img.height * scale));
-      
+
       // Draw image at low resolution
       ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-      
+
       // Convert to data URL with low JPEG quality
       const lowQualityDataUrl = canvas.toDataURL('image/jpeg', 0.3);
-      
+
       // Apply low-quality version with blur effect
       if (type === 'img') {
         element.src = lowQualityDataUrl;
@@ -155,17 +158,18 @@ class ProgressiveImages {
         element.style.opacity = '0.8';
       }
     };
-    
+
     img.onerror = () => {
       // If load fails, use a simple gray placeholder
-      const placeholder = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmNWY1ZjUiLz48L3N2Zz4=';
+      const placeholder =
+        'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPjxyZWN0IHdpZHRoPSIxMDAlIiBoZWlnaHQ9IjEwMCUiIGZpbGw9IiNmNWY1ZjUiLz48L3N2Zz4=';
       if (type === 'img') {
         element.src = placeholder;
       } else {
         element.style.backgroundImage = `url('${placeholder}')`;
       }
     };
-    
+
     // Load the full image to create low-res version
     // Note: In production, you'd want actual low-res files or use a CDN service
     img.src = fullSrc;
@@ -211,10 +215,10 @@ class ProgressiveImages {
    */
   loadFullImage(imageData) {
     const { element, type, fullSrc } = imageData;
-    
+
     // Preload the full image
     const img = new Image();
-    
+
     img.onload = () => {
       // Image loaded successfully, replace placeholder with smooth transition
       if (type === 'img') {
@@ -234,7 +238,7 @@ class ProgressiveImages {
           element.classList.add('progressive-loaded');
         }, 50);
       }
-      
+
       imageData.loaded = true;
     };
 

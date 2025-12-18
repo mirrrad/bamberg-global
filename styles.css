@@ -1023,7 +1023,9 @@ p {
   font-size: 0.95rem;
   text-decoration: none;
   margin-top: 0.5rem;
-  transition: color var(--transition-normal), transform var(--transition-fast);
+  transition:
+    color var(--transition-normal),
+    transform var(--transition-fast);
   font-family: var(--font-accent);
 }
 

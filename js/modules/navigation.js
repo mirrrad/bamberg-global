@@ -89,7 +89,7 @@ class Navigation {
     // Always allow navigation to #growers section on click
     // The link should work like other navigation links
     // Dropdown menu shows on hover (desktop) or can be accessed via submenu items
-    
+
     // Close mobile menu when navigating
     dropdownLink.addEventListener('click', () => {
       this.closeMobileMenu();

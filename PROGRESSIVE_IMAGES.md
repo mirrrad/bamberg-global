@@ -13,6 +13,7 @@ This module implements progressive image loading to improve page load performanc
 ### Automatic Detection
 
 The module automatically detects and processes:
+
 - `<img>` tags with `src` attribute (except those with `data-no-progressive`)
 - Elements with `data-progressive` attribute
 - Elements with `data-bg-progressive` attribute (for background images)
