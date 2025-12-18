@@ -452,6 +452,26 @@ p {
   transition: gap var(--transition-normal);
 }
 
+/* Ensure nav items are visible by default */
+.nav-item-1,
+.nav-item-2,
+.nav-item-3,
+.nav-item-4,
+.nav-item-5,
+.nav-item-6,
+.nav-item-7 {
+  display: flex; /* Use flex for nav-item-dropdown, block for nav-link */
+}
+
+.nav-link.nav-item-1,
+.nav-link.nav-item-2,
+.nav-link.nav-item-3,
+.nav-link.nav-item-5,
+.nav-link.nav-item-6,
+.nav-link.nav-item-7 {
+  display: block;
+}
+
 /* Slightly reduce gap when compact */
 .navbar.compact .nav-menu {
   gap: 2rem;
@@ -2432,9 +2452,8 @@ body.back-to-top-visible .floating-actions {
 /* ============================================
    Responsive Design - Mobile
    ============================================ */
-/* Switch to hamburger menu before items break into two lines
-   This ensures menu goes directly from one line to hamburger without breaking */
-@media (max-width: 1200px) {
+/* Progressive overflow: Show hamburger early and hide items from right to left */
+@media (max-width: 1400px) {
   .nav-toggle {
     display: flex;
     position: absolute;
@@ -2459,6 +2478,57 @@ body.back-to-top-visible .floating-actions {
     padding-right: 88px; /* Space for hamburger button (48px) + gap (20px) + margin (20px) */
   }
 
+  /* Hide items progressively from right to left */
+  /* Hide Contact us first */
+  .nav-item-7 {
+    display: none;
+  }
+}
+
+@media (max-width: 1300px) {
+  /* Hide Team */
+  .nav-item-6 {
+    display: none;
+  }
+}
+
+@media (max-width: 1200px) {
+  /* Hide Quality */
+  .nav-item-5 {
+    display: none;
+  }
+}
+
+@media (max-width: 1100px) {
+  /* Hide Our Growers */
+  .nav-item-4 {
+    display: none;
+  }
+}
+
+@media (max-width: 1000px) {
+  /* Hide Values */
+  .nav-item-3 {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  /* Hide About us */
+  .nav-item-2 {
+    display: none;
+  }
+}
+
+@media (max-width: 800px) {
+  /* Hide Home - all items now in hamburger */
+  .nav-item-1 {
+    display: none;
+  }
+}
+
+/* When all items are hidden (below 800px), show hamburger menu as overlay */
+@media (max-width: 800px) {
   .nav-menu {
     position: fixed;
     top: 65px;
@@ -2477,12 +2547,65 @@ body.back-to-top-visible .floating-actions {
   .nav-menu.active {
     left: 0;
   }
+}
+
+/* Tablet/iPad: When hamburger menu is active, show hidden items as overlay */
+/* Between 800px-1400px: Some items visible in nav bar, hidden ones appear in hamburger */
+@media (max-width: 1400px) and (min-width: 801px) {
+  /* When hamburger menu is active, show as overlay with all items */
+  .nav-menu.active {
+    position: fixed;
+    top: 65px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: auto;
+    min-width: 280px;
+    max-width: 90vw;
+    height: auto;
+    max-height: calc(100vh - 65px);
+    background-color: var(--color-bg-white);
+    flex-direction: column;
+    justify-content: start;
+    align-items: center;
+    padding: 2rem 2.5rem;
+    border-radius: var(--radius-md);
+    box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+    z-index: 1000;
+  }
+
+  /* When menu is not active, keep visible items in nav bar (normal flex layout) */
+  .nav-menu:not(.active) {
+    position: static;
+    flex-direction: row;
+    width: auto;
+    height: auto;
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+  }
 
   /* Adjust menu position when navbar is compact */
-  .navbar.compact ~ * .nav-menu,
-  .navbar.compact .nav-menu {
+  .navbar.compact .nav-menu.active {
     top: 55px; /* Smaller top offset when compact */
+    max-height: calc(100vh - 55px);
   }
+
+  /* When menu is active, show all items regardless of screen size */
+  .nav-menu.active .nav-item-1,
+  .nav-menu.active .nav-item-2,
+  .nav-menu.active .nav-item-3,
+  .nav-menu.active .nav-item-4,
+  .nav-menu.active .nav-item-5,
+  .nav-menu.active .nav-item-6,
+  .nav-menu.active .nav-item-7 {
+    display: block !important;
+  }
+
+  .nav-menu.active .nav-item-dropdown {
+    display: flex !important;
+  }
+}
 
   .nav-link {
     width: 100%;
@@ -2579,6 +2702,20 @@ body.back-to-top-visible .floating-actions {
 
   .navbar.compact .nav-container {
     padding: 0.4rem 1.5rem; /* Reduced for compact state */
+  }
+
+  /* Mobile: Keep menu full width */
+  .nav-menu {
+    width: 100% !important;
+    left: -100% !important;
+    border-radius: 0;
+    padding: 2rem 1.5rem;
+    max-width: 100%;
+  }
+
+  .nav-menu.active {
+    left: 0 !important;
+    transform: none !important;
   }
 
   /* Adjust menu position when navbar is compact (menu styles already defined at 1200px breakpoint) */
