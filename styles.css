@@ -377,13 +377,13 @@ p {
   line-height: 0; /* Remove extra space below image */
 }
 
-/* Logo Image - Desktop */
+/* Logo Image - Desktop (Full Size) */
 .logo-image {
   display: block;
   height: auto;
   width: auto;
-  max-width: 224px;
-  max-height: 62px;
+  max-width: 320px; /* Full original size */
+  max-height: 88px;  /* Full original size */
   object-fit: contain;
   transition:
     max-width var(--transition-normal),
