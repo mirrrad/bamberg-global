@@ -1973,6 +1973,9 @@ p {
   font-weight: 500;
   font-size: 1.2rem;
   line-height: 1.5;
+  word-break: break-word;
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 .contact-text a:hover {
