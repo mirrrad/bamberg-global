@@ -98,37 +98,12 @@ class Navigation {
 
   /**
    * Toggle mobile menu
-   * When opened, shows all nav items (including those hidden by CSS overflow)
+   * CSS handles showing/hiding nav items based on .active class
    */
   toggleMobileMenu() {
     if (!this.navMenu || !this.navToggle) return;
 
-    const wasOpen = this.isMenuOpen;
     this.isMenuOpen = !this.isMenuOpen;
-
-    if (this.isMenuOpen) {
-      // Show all nav items in the menu (they may be hidden in the nav bar by CSS)
-      const allNavItems = this.navMenu.querySelectorAll(
-        '.nav-item-1, .nav-item-2, .nav-item-3, .nav-item-4, .nav-item-5, .nav-item-6, .nav-item-7'
-      );
-      allNavItems.forEach((item) => {
-        // Force display when menu is open, overriding CSS media query hides
-        item.style.display = '';
-        if (item.classList.contains('nav-item-dropdown')) {
-          item.style.display = 'flex';
-        } else {
-          item.style.display = 'block';
-        }
-      });
-    } else {
-      // When closing, let CSS media queries control visibility again
-      const allNavItems = this.navMenu.querySelectorAll(
-        '.nav-item-1, .nav-item-2, .nav-item-3, .nav-item-4, .nav-item-5, .nav-item-6, .nav-item-7'
-      );
-      allNavItems.forEach((item) => {
-        item.style.display = ''; // Reset to let CSS control
-      });
-    }
 
     this.navMenu.classList.toggle('active');
     this.navToggle.classList.toggle('active');
@@ -147,14 +122,6 @@ class Navigation {
    */
   closeMobileMenu() {
     if (!this.isMenuOpen) return;
-
-    // Reset item visibility to let CSS control
-    const allNavItems = this.navMenu.querySelectorAll(
-      '.nav-item-1, .nav-item-2, .nav-item-3, .nav-item-4, .nav-item-5, .nav-item-6, .nav-item-7'
-    );
-    allNavItems.forEach((item) => {
-      item.style.display = ''; // Let CSS media queries control visibility
-    });
 
     this.isMenuOpen = false;
     this.navMenu.classList.remove('active');
