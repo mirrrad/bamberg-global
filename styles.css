@@ -486,6 +486,8 @@ p {
   min-height: 44px;
   display: inline-flex;
   align-items: center;
+  padding: 0.35rem 0;
+  line-height: 1.4;
 }
 
 .nav-link:hover {
@@ -516,10 +518,13 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
+  line-height: 1.4;
 }
 
 .dropdown-arrow {
   transition: transform var(--transition-normal);
+  display: block;
+  margin-top: 1px; /* nudge into vertical alignment with text */
 }
 
 .nav-item-dropdown:hover .dropdown-arrow,
@@ -665,6 +670,7 @@ p {
   object-fit: cover;
   object-position: center;
   display: block;
+  image-rendering: auto;
 }
 
 .hero-overlay {
