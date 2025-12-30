@@ -2,7 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
     <meta name="format-detection" content="telephone=no" />
     <title>Bamberg Global — Indian Organic Food Brands &amp; Exports</title>
     <meta
@@ -45,14 +48,27 @@
     <link rel="dns-prefetch" href="https://fonts.googleapis.com" />
     <link rel="dns-prefetch" href="https://fonts.gstatic.com" />
     <link rel="dns-prefetch" href="https://unpkg.com" />
+    <link rel="dns-prefetch" href="https://tile.openstreetmap.org" />
+    <link rel="dns-prefetch" href="https://a.tile.openstreetmap.org" />
+    <link rel="preconnect" href="https://tile.openstreetmap.org" crossorigin />
+    <link rel="preconnect" href="https://a.tile.openstreetmap.org" crossorigin />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="hero-background.jpg" fetchpriority="high" />
 
     <!-- Fonts -->
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@300;400;500;600;700&family=Quicksand:wght@500;600;700&family=Kalam:wght@300;400;700&display=swap"
+      />
+    </noscript>
 
     <!-- Styles -->
     <link rel="stylesheet" href="styles.css" />
@@ -96,14 +112,23 @@
       </svg>
     </button>
 
-    <!-- Hero Section -->
-    <main id="main-content">
-      <section id="home" class="hero">
-        <div class="hero-background">
-          <div class="hero-overlay"></div>
-        </div>
-        <div class="hero-content">
-          <h1 class="hero-title">
+      <!-- Hero Section -->
+      <main id="main-content">
+        <section id="home" class="hero">
+          <div class="hero-background">
+            <img
+              src="hero-background.jpg"
+              alt=""
+              class="hero-bg-img"
+              loading="eager"
+              fetchpriority="high"
+              width="6000"
+              height="3376"
+            />
+            <div class="hero-overlay"></div>
+          </div>
+          <div class="hero-content">
+            <h1 class="hero-title">
             Ethically Crafted, Thoughtfully Sourced<br />Your Joy, Our Commitment
           </h1>
           <p class="hero-subtitle">From India to the world: clean-label food that earns trust</p>
@@ -653,6 +678,7 @@
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin="anonymous"
+      defer
     ></script>
     <!-- Main application module -->
     <script type="module" src="js/main.js"></script>
