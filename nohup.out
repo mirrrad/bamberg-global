@@ -1,0 +1,211 @@
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/main.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/components/loader.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/modules/modal.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/modules/navigation.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/modules/scroll.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/modules/map.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/modules/progressive-images.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/core/constants.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/core/utils.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/components/header.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /assets/images/pages/home/hero-background.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/components/footer.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /js/components/contact-floaters.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /assets/images/pages/coorg/coorg.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /assets/images/logos/Logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:46] "GET /assets/images/pages/nagaland/naga.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/pages/home/contact.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/pages/home/about-photo.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/pages/home/values-photo.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/pages/home/quality.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/pages/home/origin-photo.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/favicons/favicon.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:47] "GET /assets/images/favicons/apple-touch-icon.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:53] "GET /assets/images/logos/dpiit-india-startup-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:53] "GET /assets/images/logos/iec-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:53] "GET /assets/images/logos/coffee-board-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:53] "GET /assets/images/logos/ksum-logo.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:54] "GET /assets/images/logos/fssai-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:54] "GET /assets/images/logos/npop-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:54] "GET /assets/images/logos/apeda-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:55] "GET /assets/images/team/mithun.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:31:55] "GET /assets/images/team/anoop.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:06] "GET /coorg.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:06] "GET /grower-page.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:06] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:06] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:06] "GET /assets/images/pages/coorg/coorg-detail-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:06] "GET /assets/images/pages/coorg/coorg-gallery-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:07] "GET /assets/images/pages/coorg/coorg-gallery-2.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:07] "GET /assets/images/pages/coorg/coorg-gallery-4.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:22] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:24] "GET /nagaland.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:24] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:24] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:24] "GET /assets/images/pages/nagaland/naga-detail-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:24] "GET /assets/images/pages/nagaland/naga-gallery-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:25] "GET /assets/images/pages/nagaland/naga-gallery-2.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:26] "GET /assets/images/pages/nagaland/naga-gallery-3.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:26] "GET /assets/images/pages/nagaland/naga-gallery-4.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:40] "GET /coorg.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:40] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:40] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:32:45] "GET /assets/images/pages/coorg/coorg-gallery-3.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:33:53] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:33:53] "GET /styles.css HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:33:53] "GET /js/components/header.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:15] "GET /coorg.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:15] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:15] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:23] "GET /nagaland.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:23] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:34:35] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:24] "GET /nagaland.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:24] "GET /styles.css HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:24] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:24] "GET /js/components/header.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:30] "GET /coorg.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:30] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /coorg.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /js/components/loader.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /grower-page.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /assets/images/pages/coorg/coorg.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /assets/images/pages/coorg/coorg-detail-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /assets/images/pages/coorg/coorg-gallery-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /js/components/header.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /js/components/footer.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /js/components/contact-floaters.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:57] "GET /assets/images/logos/Logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:58] "GET /assets/images/favicons/apple-touch-icon.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:58] "GET /assets/images/favicons/favicon.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:58] "GET /assets/images/pages/coorg/coorg-gallery-2.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:37:59] "GET /assets/images/pages/coorg/coorg-gallery-4.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:38:07] "GET /grower-page.css HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:38:07] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:38:08] "GET /nagaland.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /nagaland.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /grower-page.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /js/components/loader.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/pages/nagaland/naga.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/pages/nagaland/naga-detail-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/pages/nagaland/naga-gallery-1.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /js/components/header.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /js/components/footer.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /js/components/contact-floaters.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/logos/Logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/favicons/apple-touch-icon.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:45] "GET /assets/images/favicons/favicon.svg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:46] "GET /assets/images/pages/nagaland/naga-gallery-2.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:46] "GET /assets/images/pages/nagaland/naga-gallery-3.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:46] "GET /assets/images/pages/nagaland/naga-gallery-4.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:42:52] "GET /assets/images/logos/coffee-board-logo.png HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:43:09] "GET /coorg.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:43:09] "GET /grower-page.css HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:43:09] "GET /assets/images/icons/coffee-bean-icon-clean.svg HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:43:17] "GET /index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 00:43:17] "GET /js/main.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] "GET /js/components/header.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] "GET /js/components/footer.html HTTP/1.1" 404 -
+----------------------------------------
+Exception occurred during processing of request from ('::ffff:127.0.0.1', 58198, 0, 0)
+----------------------------------------
+Exception occurred during processing of request from ('::ffff:127.0.0.1', 58199, 0, 0)
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] "GET /js/components/contact-floaters.html HTTP/1.1" 404 -
+Traceback (most recent call last):
+Traceback (most recent call last):
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 719, in send_head
+    f = open(path, 'rb')
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 719, in send_head
+    f = open(path, 'rb')
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/mrk/Documents/BB Website/bamberg-global-2/js/components/header.html'
+FileNotFoundError: [Errno 2] No such file or directory: '/Users/mrk/Documents/BB Website/bamberg-global-2/js/components/footer.html'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+
+During handling of the above exception, another exception occurred:
+
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 664, in do_GET
+    f = self.send_head()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 721, in send_head
+    self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 489, in send_error
+    self.wfile.write(body)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+Traceback (most recent call last):
+BrokenPipeError: [Errno 32] Broken pipe
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 683, in process_request_thread
+    self.finish_request(request, client_address)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 360, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 660, in __init__
+    super().__init__(*args, **kwargs)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 747, in __init__
+    self.handle()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 434, in handle
+    self.handle_one_request()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 422, in handle_one_request
+    method()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 664, in do_GET
+    f = self.send_head()
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 721, in send_head
+    self.send_error(HTTPStatus.NOT_FOUND, "File not found")
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/http/server.py", line 489, in send_error
+    self.wfile.write(body)
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/socketserver.py", line 826, in write
+    self._sock.sendall(b)
+----------------------------------------
+BrokenPipeError: [Errno 32] Broken pipe
+----------------------------------------
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:44] "GET /assets/images/team/anoop.jpg HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:54] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:54] "GET /index.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:54] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:54] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:56] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:56] "GET /index.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:56] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:06:56] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:07:34] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:07:34] "GET /index.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:07:34] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:07:34] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:31] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:31] "GET /index.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:31] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:31] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:34] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:34] "GET /index.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:34] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:34] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:40] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:46] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:08:47] "GET / HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:09:00] "GET / HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:09:00] "GET / HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:09:01] "GET / HTTP/1.1" 200 -

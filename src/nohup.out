@@ -1,0 +1,241 @@
+::ffff:127.0.0.1 - - [31/Dec/2025 01:10:54] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:10:54] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:10:54] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:10:55] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:10:55] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:10:55] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/ HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /css/styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /js/modules/progressive-images.js HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /css/assets/images/pages/home/contact.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /css/assets/images/pages/home/about-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /css/assets/images/pages/home/values-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /css/assets/images/pages/home/quality.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /css/assets/images/pages/home/origin-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /js/components/header.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /js/components/footer.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:02] "GET /pages/assets/images/logos/Logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/dpiit-india-startup-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/coffee-board-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/iec-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/ksum-logo.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/fssai-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/npop-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:09] "GET /pages/assets/images/logos/apeda-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:10] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:10] "GET /pages/assets/images/team/anoop.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:10] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:11:10] "GET /pages/assets/images/team/mithun.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:12:53] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:12:53] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:12:53] "GET /favicon.ico HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:12:59] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/index.html HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:20] "GET /pages/assets/images/logos/Logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/ksum-logo.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/coffee-board-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/dpiit-india-startup-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/iec-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/fssai-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/npop-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/logos/apeda-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/team/mithun.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:13:23] "GET /pages/assets/images/team/anoop.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:38] "GET /pages/index.html HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:38] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:38] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:38] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:38] "GET /pages/assets/images/logos/dpiit-india-startup-logo.png HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:38] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:38] "GET /pages/assets/images/team/anoop.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:38] "GET /js/main.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:38] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:38] "GET /pages/assets/images/team/mithun.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/components/loader.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/logos/iec-logo.png HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/logos/coffee-board-logo.png HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/modules/navigation.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/modules/modal.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/modules/scroll.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/modules/map.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/modules/progressive-images.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/core/constants.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] "GET /js/core/utils.js HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/logos/ksum-logo.svg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/logos/fssai-logo.png HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/logos/npop-logo.png HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/logos/apeda-logo.png HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /css/styles.css HTTP/1.1" 200 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /css/assets/images/pages/home/about-photo.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /css/assets/images/pages/home/values-photo.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /css/assets/images/pages/home/quality.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /css/assets/images/pages/home/origin-photo.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /css/assets/images/pages/home/contact.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/header.html HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/footer.html HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:39] "GET /pages/contact-floaters.html HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:40] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:40] "GET /pages/assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::1 - - [31/Dec/2025 01:14:40] code 404, message File not found
+::1 - - [31/Dec/2025 01:14:40] "GET /pages/assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /css/styles.css HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /css/assets/images/pages/home/contact.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /css/assets/images/pages/home/about-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /css/assets/images/pages/home/quality.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /css/assets/images/pages/home/origin-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /css/assets/images/pages/home/values-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:16] "GET /js/components/header.html HTTP/1.1" 304 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:17] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:17] "GET /assets/images/logos/Logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET / HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/main.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/components/loader.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/modules/navigation.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/modules/modal.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/modules/scroll.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/modules/map.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/modules/progressive-images.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/core/constants.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:18] "GET /js/core/utils.js HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /css/styles.css HTTP/1.1" 200 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /footer.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /header.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /contact-floaters.html HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /assets/images/pages/home/hero-background.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /css/assets/images/pages/home/contact.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /css/assets/images/pages/home/about-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /css/assets/images/pages/home/values-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /css/assets/images/pages/home/quality.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /css/assets/images/pages/home/origin-photo.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /assets/images/favicons/apple-touch-icon.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:19] "GET /assets/images/favicons/favicon.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/pages/coorg/coorg.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/pages/nagaland/naga.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/iec-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/coffee-board-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/dpiit-india-startup-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/ksum-logo.svg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/fssai-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/npop-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/logos/apeda-logo.png HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/team/anoop.jpg HTTP/1.1" 404 -
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] code 404, message File not found
+::ffff:127.0.0.1 - - [31/Dec/2025 01:19:22] "GET /assets/images/team/mithun.jpg HTTP/1.1" 404 -
