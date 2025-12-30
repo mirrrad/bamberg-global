@@ -483,11 +483,11 @@ p {
   transition: color var(--transition-normal);
   position: relative;
   font-size: 1.05rem; /* slight increase for balance */
-  min-height: 44px;
+  min-height: 40px;
   display: inline-flex;
   align-items: center;
-  padding: 0.35rem 0;
-  line-height: 1.4;
+  padding: 0.2rem 0;
+  line-height: 1.3;
 }
 
 .nav-link:hover {
@@ -518,13 +518,13 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  line-height: 1.4;
+  line-height: 1.3;
 }
 
 .dropdown-arrow {
   transition: transform var(--transition-normal);
   display: block;
-  margin-top: 1px; /* nudge into vertical alignment with text */
+  margin-top: 0; /* nudge into vertical alignment with text */
 }
 
 .nav-item-dropdown:hover .dropdown-arrow,
