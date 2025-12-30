@@ -6,6 +6,12 @@
   to = "/favicon/favicon.ico?v=2"
   status = 301
 
+# Serve legacy /pages/* to the new structure under /src/pages/*
+[[redirects]]
+  from = "/pages/*"
+  to = "/src/pages/:splat"
+  status = 200
+
 [[redirects]]
   from = "/*"
   to = "/index.html"
