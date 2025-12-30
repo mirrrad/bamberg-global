@@ -427,7 +427,9 @@ body {
   opacity: 1;
   -webkit-mask-image: linear-gradient(to right, var(--color-primary) 50%, transparent 50%);
   mask-image: linear-gradient(to right, var(--color-primary) 50%, transparent 50%);
-  fill: var(--color-bg-white); /* Fill the whole bean with off-white, mask will cover half with primary */
+  fill: var(
+    --color-bg-white
+  ); /* Fill the whole bean with off-white, mask will cover half with primary */
 }
 
 .gallery-grid {

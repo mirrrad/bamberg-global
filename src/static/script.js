@@ -151,8 +151,8 @@ document.addEventListener('DOMContentLoaded', function () {
 
     // Prevent modal from opening for Nagaland and Coorg (they use dedicated pages)
     if (
-src === 'assets/images/pages/nagaland/naga.jpg' ||
-src === 'assets/images/pages/coorg/coorg.jpg' ||
+      src === 'assets/images/pages/nagaland/naga.jpg' ||
+      src === 'assets/images/pages/coorg/coorg.jpg' ||
       title === 'Naga Arabica' ||
       title === 'Coorg — Cumbour Plantation'
     ) {
@@ -199,7 +199,8 @@ src === 'assets/images/pages/coorg/coorg.jpg' ||
 
     // Check if this is a grower that opens in a new tab
     const isNagaland = src === 'assets/images/pages/nagaland/naga.jpg' || title === 'Naga Arabica';
-    const isCoorg = src === 'assets/images/pages/coorg/coorg.jpg' || title === 'Coorg — Cumbour Plantation';
+    const isCoorg =
+      src === 'assets/images/pages/coorg/coorg.jpg' || title === 'Coorg — Cumbour Plantation';
 
     // Handle both click and touch events for mobile compatibility
     const handleGrowerClick = (e) => {

@@ -6,8 +6,6 @@
 (function () {
   'use strict';
 
-
-
   // Load component HTML into target element
   const loadComponent = async (componentName, targetId) => {
     try {
