@@ -668,7 +668,9 @@
             src="coorg.jpg"
             alt="Coffee plantation in Coorg, Karnataka"
             class="full-width-image"
-            loading="lazy"
+            loading="eager"
+            width="6000"
+            height="4000"
           />
           <div class="image-overlay-text">
             <h2>Monsooned Malabar</h2>
@@ -726,6 +728,8 @@
               src="coorg-detail-1.jpg"
               alt="Coffee cherries and monsooning process"
               loading="lazy"
+              width="4032"
+              height="3024"
             />
             <div class="media-caption">
               Cumbour Plantation, Coorg — shade-grown coffee before monsooning.
@@ -740,13 +744,21 @@
             alt="Monsooning warehouse process"
             class="full-width-image"
             loading="lazy"
+            width="4000"
+            height="3000"
           />
         </div>
 
         <!-- How it tastes section -->
         <div class="split-layout reverse">
           <div class="story-media">
-            <img src="coorg-gallery-2.jpg" alt="Coffee tasting and cupping" loading="lazy" />
+            <img
+              src="coorg-gallery-2.jpg"
+              alt="Coffee tasting and cupping"
+              loading="lazy"
+              width="4000"
+              height="3000"
+            />
             <div class="media-caption">
               Monsooned beans develop low acidity, heavy body, and distinctive spice notes.
             </div>
@@ -919,7 +931,13 @@
             data-title="Shade grown under Silver Oak trees"
             data-desc="Shade grown under Silver Oak trees"
           >
-            <img src="coorg-gallery-2.jpg" alt="Monsooning warehouse" loading="lazy" />
+            <img
+              src="coorg-gallery-2.jpg"
+              alt="Monsooning warehouse"
+              loading="lazy"
+              width="4000"
+              height="3000"
+            />
             <figcaption>Shade grown under Silver Oak trees</figcaption>
           </figure>
           <figure
@@ -928,7 +946,13 @@
             data-title="Warehouse Monsooning"
             data-desc="Warehouse Monsooning"
           >
-            <img src="coorg-gallery-1.jpg" alt="Coffee plantation landscape" loading="lazy" />
+            <img
+              src="coorg-gallery-1.jpg"
+              alt="Coffee plantation landscape"
+              loading="lazy"
+              width="4000"
+              height="3000"
+            />
             <figcaption>Warehouse Monsooning</figcaption>
           </figure>
           <figure
@@ -937,7 +961,13 @@
             data-title="Initial Processing"
             data-desc="Initial Processing"
           >
-            <img src="coorg-gallery-3.jpg" alt="Coffee processing" loading="lazy" />
+            <img
+              src="coorg-gallery-3.jpg"
+              alt="Coffee processing"
+              loading="lazy"
+              width="4032"
+              height="3024"
+            />
             <figcaption>Initial Processing</figcaption>
           </figure>
           <figure
@@ -946,7 +976,13 @@
             data-title="Drying"
             data-desc="Drying"
           >
-            <img src="coorg-gallery-4.jpg" alt="Coffee drying" loading="lazy" />
+            <img
+              src="coorg-gallery-4.jpg"
+              alt="Coffee drying"
+              loading="lazy"
+              width="4032"
+              height="3024"
+            />
             <figcaption>Drying</figcaption>
           </figure>
         </div>
@@ -1470,7 +1506,7 @@
         modalContent.style.backgroundImage = `url('${src}')`;
         if (modalImg) modalImg.src = src;
         if (modalTitle) modalTitle.textContent = title || '';
-        if (modalDesc) modalDesc.innerHTML = ''; // Don't show description, only title
+        if (modalDesc) modalDesc.textContent = desc || '';
         modal.removeAttribute('hidden');
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
