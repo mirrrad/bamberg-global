@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Bamberg Global Invoice Header</title>
+    <link rel="stylesheet" href="../../styles/tokens.css" />
+    <style>
+      body {
+        margin: 0;
+        font-family: var(--font-body, 'Inter', sans-serif);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 20px 24px;
+        border-bottom: 1px solid var(--color-stone, #d8d2c8);
+        background: #ffffff;
+      }
+      .logo {
+        height: 56px;
+      }
+      .stamp {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border: 1px solid var(--color-coffee, #6b4a3a);
+        border-radius: 12px;
+        color: var(--color-coffee, #6b4a3a);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+      }
+      .stamp img {
+        height: 28px;
+        width: 28px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <img src="../../assets/logo/wordmark.png" alt="Bamberg Global" class="logo" />
+      <div class="stamp">
+        <img src="../../assets/logo/mini-mark.png" alt="Bamberg mini mark" />
+        Export Ready
+      </div>
+    </div>
+  </body>
+</html>
