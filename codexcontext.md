@@ -9,6 +9,7 @@
 ## Architecture
 
 ### File Structure
+
 ```
 /
 ├── index.html              # Main homepage (SPA)
@@ -42,6 +43,7 @@
 **ES6 Modules:** All JavaScript uses ES6 `import`/`export`. Entry point is `js/main.js` which initializes all modules.
 
 **App Class:** `js/main.js` exports an `App` class that manages module lifecycle:
+
 - Navigation (mobile menu, smooth scrolling, scroll spy)
 - Modal (image lightbox)
 - ScrollManager (back-to-top button, scroll animations)
@@ -53,6 +55,7 @@
 ## Key Patterns & Conventions
 
 ### JavaScript
+
 - **Class-based modules:** Each feature is a class (Navigation, Modal, etc.)
 - **Constants:** All selectors, config in `js/core/constants.js` (CONFIG object)
 - **Utilities:** DOM helpers (`$`, `$$`), performance (`throttle`, `debounce`) in `js/core/utils.js`
@@ -62,12 +65,14 @@
 - **Accessibility:** ARIA attributes, keyboard navigation, focus management
 
 ### CSS
+
 - **CSS Variables:** Design tokens in `:root` (colors, fonts, spacing, shadows)
 - **Mobile-first:** Responsive design with breakpoints (480px, 768px, 900px, 1200px)
 - **BEM-like naming:** Classes use descriptive names (`.grower-card`, `.nav-link`)
 - **Design system:** See `docs/refactor/DESIGN_SYSTEM.md` for full token list
 
 ### HTML
+
 - **Semantic HTML:** `<main>`, `<nav>`, `<section>`, proper landmarks
 - **Accessibility:** ARIA labels, `aria-expanded` for toggles, skip links
 - **Performance:** `loading="lazy"` on images, `fetchpriority="high"` on hero
@@ -76,6 +81,7 @@
 ## Design System
 
 ### Colors
+
 - **Primary:** `#8b4513` (SaddleBrown) - brand color
 - **Text:** `#2f2f2f` (primary), `#666666` (muted)
 - **Backgrounds:** `#ffffff`, `#f8f8f8`, `#fafafa`
@@ -83,6 +89,7 @@
 - **Floating actions:** Phone blue, email ochre, WhatsApp green
 
 ### Typography
+
 - **Serif:** `DM Serif Display` - headings
 - **Sans:** `Manrope` - body text
 - **Accent:** `Quicksand` - buttons, nav
@@ -90,12 +97,14 @@
 - **Sizes:** Responsive with `clamp()` (H1: 2.6rem-4.8rem, H2: 2.8rem-3.6rem)
 
 ### Spacing
+
 - Scale: 0.5rem (XS) → 1rem (SM) → 1.5rem (MD) → 2rem (LG) → 3rem (XL) → 4rem (XXL)
 - Section padding: 6rem-8rem vertical
 
 ## Key Features
 
 ### Navigation
+
 - **Mobile menu:** Toggle button with `aria-expanded`, closes on link click
 - **Smooth scrolling:** Anchor links scroll smoothly with offset for navbar
 - **Scroll spy:** Highlights active nav link based on scroll position
@@ -103,27 +112,32 @@
 - **Dropdown:** "Our Growers" dropdown (hover on desktop, click on mobile)
 
 ### Modal/Lightbox
+
 - **Image modal:** Fullscreen lightbox for grower photos
 - **Special handling:** Coorg and Nagaland thumbnails navigate to dedicated pages instead of opening modal
 - **Keyboard:** ESC to close, focus management
 - **Touch:** Distinguishes taps from scrolls on mobile
 
 ### Progressive Images
+
 - **Blur-up effect:** Low-res placeholder (5% scale, blurred) → full-res on scroll
 - **IntersectionObserver:** Lazy loads images when near viewport
 - **Fallback:** Loads all images immediately if IntersectionObserver unsupported
 
 ### Dynamic Components
+
 - **Header/Footer:** Loaded via `loader.js` from `js/components/*.html`
 - **Path resolution:** Automatically adjusts paths for nested pages (e.g., `coorg.html`)
 - **Link fixing:** Converts `index.html#section` to `#section` on index page
 - **Event dispatch:** Fires `headerLoaded` event for modules to re-initialize
 
 ### Contact Floaters
+
 - **Floating buttons:** Phone, email, WhatsApp (bottom-right on mobile, fixed on desktop)
 - **Email obfuscation:** `[at]` and `[dot]` replaced with `@` and `.` on load (anti-spam)
 
 ### Map
+
 - **Leaflet:** OpenStreetMap integration
 - **Lazy initialization:** Only initializes if `#map` element exists
 - **External dependency:** Loaded from CDN with integrity hash
@@ -131,6 +145,7 @@
 ## Configuration
 
 ### CONFIG Object (`js/core/constants.js`)
+
 ```javascript
 CONFIG = {
   ANIMATION: { MODAL_CLOSE_DELAY, SCROLL_DURATION, TRANSITION_DURATION },
@@ -143,6 +158,7 @@ CONFIG = {
 ```
 
 ### Netlify Config
+
 - **Security headers:** CSP, X-Frame-Options, HSTS, etc.
 - **Cache headers:** Long cache for static assets (CSS, JS, images, fonts)
 - **Redirects:** SPA routing (all routes → index.html), favicon redirect
@@ -150,6 +166,7 @@ CONFIG = {
 ## Development Workflow
 
 ### Scripts (`package.json`)
+
 - `npm run lint` - ESLint check
 - `npm run lint:fix` - ESLint auto-fix
 - `npm run format` - Prettier format
@@ -159,12 +176,14 @@ CONFIG = {
 - `npm run precommit` - Pre-commit checks
 
 ### Code Quality
+
 - **ESLint:** Configured for browser environment
 - **Prettier:** Code formatting
 - **Stylelint:** CSS linting (standard rules)
 - **HTML Validate:** HTML validation
 
 ### Browser Support
+
 - **Modern browsers:** ES6 modules required (Chrome 61+, Firefox 60+, Safari 10.1+, Edge 16+)
 - **Fallback:** Warning message for non-ES6 browsers
 - **Progressive enhancement:** Features degrade gracefully
@@ -172,28 +191,33 @@ CONFIG = {
 ## Important Notes
 
 ### Grower Pages
+
 - **Coorg & Nagaland:** Have dedicated pages (`coorg.html`, `nagaland.html`)
 - **Thumbnail behavior:** Clicking thumbnails navigates to page (not modal)
 - **Shared styles:** Both use `grower-page.css` for consistency
 
 ### Email Protection
+
 - **Obfuscation:** Email addresses use `[at]` and `[dot]` in HTML
 - **Decoding:** JavaScript replaces on load (in `main.js` and `loader.js`)
 - **Multiple locations:** Both App class and loader handle decoding
 
 ### Image Loading
+
 - **Hero image:** `fetchpriority="high"`, `loading="eager"` (above fold)
 - **Other images:** `loading="lazy"` (below fold)
 - **Progressive:** Images with `data-progressive` or without `data-no-progressive` use blur-up
 - **Cert logos:** Use `data-no-progressive` to skip progressive loading
 
 ### Accessibility
+
 - **ARIA:** Proper labels, `aria-expanded` for toggles, `aria-hidden` for decorative
 - **Keyboard:** Full keyboard navigation, focus management in modals
 - **Semantic HTML:** Proper landmarks, skip links
 - **Screen readers:** Alt text, descriptive labels
 
 ### Performance
+
 - **Resource hints:** `dns-prefetch`, `preconnect` for external resources
 - **Lazy loading:** Images, IntersectionObserver for scroll-based loading
 - **Throttling:** Scroll events throttled (100ms)
@@ -202,23 +226,27 @@ CONFIG = {
 ## Common Tasks
 
 ### Adding a New Module
+
 1. Create class in `js/modules/`
 2. Import in `js/main.js`
 3. Initialize in `App.init()`
 4. Add to `App.modules` object
 
 ### Adding a New Grower
+
 1. Add config to `CONFIG.GROWERS` in `constants.js`
 2. Add thumbnail card in `index.html` (growers section)
 3. Create dedicated page (e.g., `grower-name.html`)
 4. Update `getGrowerConfig()` in `utils.js` if needed
 
 ### Modifying Navigation
+
 - **Selectors:** Update `CONFIG.SELECTORS` in `constants.js`
 - **Behavior:** Modify `Navigation` class in `js/modules/navigation.js`
 - **HTML:** Update `js/components/header.html`
 
 ### Styling Changes
+
 - **Use CSS variables:** Check `styles.css` `:root` for available tokens
 - **Responsive:** Use mobile-first approach, test at breakpoints
 - **Design system:** Follow patterns in `docs/refactor/DESIGN_SYSTEM.md`
@@ -242,4 +270,3 @@ CONFIG = {
 - `docs/refactor/DESIGN_SYSTEM.md` - Design tokens and patterns
 - `docs/refactor/REFACTOR_SUMMARY.md` - Code standards implementation
 - `PROGRESSIVE_IMAGES.md` - Progressive image loading details
-

@@ -9,13 +9,7 @@
       "lower",
       {
         "ignoreProperties": ["font-family"],
-        "ignoreKeywords": [
-          "Georgia",
-          "Manrope",
-          "Roboto",
-          "Quicksand",
-          "Kalam"
-        ]
+        "ignoreKeywords": ["Georgia", "Manrope", "Roboto", "Quicksand", "Kalam"]
       }
     ],
     "selector-max-id": null,

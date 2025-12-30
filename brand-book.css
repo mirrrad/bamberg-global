@@ -1,132 +1,147 @@
 :root {
-    --brand-book-text: #2f2f2f;
-    --brand-book-muted: #666666;
-    --brand-book-bg: #ffffff;
-    --brand-book-border: #eeeeee;
-    --brand-book-header-bg: #f8f8f8;
+  --brand-book-text: #2f2f2f;
+  --brand-book-muted: #666666;
+  --brand-book-bg: #ffffff;
+  --brand-book-border: #eeeeee;
+  --brand-book-header-bg: #f8f8f8;
 }
 
 body {
-    font-family: 'Manrope', sans-serif;
-    color: var(--brand-book-text);
-    background-color: var(--brand-book-bg);
-    line-height: 1.6;
+  font-family: Manrope, sans-serif;
+  color: var(--brand-book-text);
+  background-color: var(--brand-book-bg);
+  line-height: 1.6;
 }
 
 .brand-book-container {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 2rem;
 }
 
 .brand-book-header {
-    background-color: var(--brand-book-header-bg);
-    padding: 2rem;
-    text-align: center;
-    margin-bottom: 3rem;
-    border-radius: 8px;
+  background-color: var(--brand-book-header-bg);
+  padding: 2rem;
+  text-align: center;
+  margin-bottom: 3rem;
+  border-radius: 8px;
 }
 
 .brand-book-header h1 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2.5rem;
-    margin: 0;
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+  margin: 0;
 }
 
 .brand-book-header p {
-    font-size: 1.1rem;
-    color: var(--brand-book-muted);
-    margin: 0.5rem 0 0;
+  font-size: 1.1rem;
+  color: var(--brand-book-muted);
+  margin: 0.5rem 0 0;
 }
 
 section {
-    margin-bottom: 4rem;
+  margin-bottom: 4rem;
 }
 
 h2 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 2rem;
-    border-bottom: 1px solid var(--brand-book-border);
-    padding-bottom: 0.5rem;
-    margin-bottom: 2rem;
+  font-family: 'DM Serif Display', serif;
+  font-size: 2rem;
+  border-bottom: 1px solid var(--brand-book-border);
+  padding-bottom: 0.5rem;
+  margin-bottom: 2rem;
 }
 
 h3 {
-    font-family: 'DM Serif Display', serif;
-    font-size: 1.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.5rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
 }
 
 .swatch-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
-    gap: 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 1.5rem;
 }
 
 .color-swatch-wrapper {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
 .color-swatch {
-    width: 100px;
-    height: 100px;
-    border-radius: 50%;
-    margin-bottom: 1rem;
-    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  margin-bottom: 1rem;
+  box-shadow: 0 4px 6px rgb(0 0 0 / 10%);
 }
 
 .color-info {
-    text-align: center;
+  text-align: center;
 }
 
 .color-name {
-    display: block;
-    font-weight: bold;
-    font-family: 'Quicksand', sans-serif;
+  display: block;
+  font-weight: bold;
+  font-family: Quicksand, sans-serif;
 }
 
 .color-hex {
-    font-size: 0.9rem;
-    color: var(--brand-book-muted);
+  font-size: 0.9rem;
+  color: var(--brand-book-muted);
 }
 
 .font-specimen {
-    padding: 1.5rem;
-    border: 1px solid var(--brand-book-border);
-    border-radius: 8px;
-    margin-bottom: 1.5rem;
+  padding: 1.5rem;
+  border: 1px solid var(--brand-book-border);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
 }
 
 .font-specimen p {
-    margin: 0;
+  margin: 0;
 }
 
 .font-role {
-    font-size: 0.9rem;
-    color: var(--brand-book-muted);
-    margin-top: 0.5rem !important;
+  font-size: 0.9rem;
+  color: var(--brand-book-muted);
+  margin-top: 0.5rem !important;
 }
 
-.font-dm-serif { font-family: 'DM Serif Display', serif; font-size: 2.5rem; }
-.font-manrope { font-family: 'Manrope', sans-serif; font-size: 1.2rem; }
-.font-quicksand { font-family: 'Quicksand', sans-serif; font-size: 1.2rem; }
-.font-kalam { font-family: 'Kalam', cursive; font-size: 1.5rem; }
+.font-dm-serif {
+  font-family: 'DM Serif Display', serif;
+  font-size: 2.5rem;
+}
+
+.font-manrope {
+  font-family: Manrope, sans-serif;
+  font-size: 1.2rem;
+}
+
+.font-quicksand {
+  font-family: Quicksand, sans-serif;
+  font-size: 1.2rem;
+}
+
+.font-kalam {
+  font-family: Kalam, cursive;
+  font-size: 1.5rem;
+}
 
 .spacing-scale {
-    display: flex;
-    align-items: center;
-    gap: 1.5rem;
-    flex-wrap: wrap;
-    padding: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  padding: 1rem;
 }
 
 .spacing-block {
-    background-color: #8b4513;
+  background-color: #8b4513;
 }
 
 .spacing-scale span {
-    font-family: 'Quicksand', sans-serif;
+  font-family: Quicksand, sans-serif;
 }

@@ -120,10 +120,8 @@ body {
 
 @media (max-width: 768px) {
   .grower-content {
-    padding:
-      max(2rem, calc(1.5rem + env(safe-area-inset-top)))
-      max(1.5rem, calc(1.5rem + env(safe-area-inset-right)))
-      var(--spacing-xl)
+    padding: max(2rem, calc(1.5rem + env(safe-area-inset-top)))
+      max(1.5rem, calc(1.5rem + env(safe-area-inset-right))) var(--spacing-xl)
       max(1.5rem, calc(1.5rem + env(safe-area-inset-left)));
   }
 
@@ -154,7 +152,6 @@ body {
     margin-left: 0;
   }
 
-
   /* Disable fixed background on mobile for better performance */
   .grower-page {
     background-attachment: scroll;
@@ -163,10 +160,8 @@ body {
 
 @media (max-width: 480px) {
   .grower-content {
-    padding:
-      max(1.5rem, calc(1rem + env(safe-area-inset-top)))
-      max(1.25rem, calc(1rem + env(safe-area-inset-right)))
-      var(--spacing-lg)
+    padding: max(1.5rem, calc(1rem + env(safe-area-inset-top)))
+      max(1.25rem, calc(1rem + env(safe-area-inset-right))) var(--spacing-lg)
       max(1.25rem, calc(1rem + env(safe-area-inset-left)));
   }
 
