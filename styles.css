@@ -2498,25 +2498,53 @@ body.back-to-top-visible .floating-actions {
     display: none;
   }
 
-  /* Show hamburger menu as overlay when active */
+  /* Mobile flyout menu anchored to the toggle */
   .nav-menu {
-    position: fixed;
-    top: 65px;
-    left: -100%;
-    width: 100%;
-    height: calc(100vh - 65px);
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 20px;
+    left: auto;
+    width: 320px;
+    max-width: calc(100% - 40px);
     background-color: var(--color-bg-white);
+    border: 1px solid var(--color-border-light);
+    border-radius: var(--radius-lg);
     flex-direction: column;
-    justify-content: start;
-    align-items: center;
-    padding-top: 2rem;
-    transition: left var(--transition-normal);
-    box-shadow: 0 5px 15px rgb(0 0 0 / 10%);
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0.75rem 0.25rem;
+    transition:
+      opacity var(--transition-normal),
+      transform var(--transition-normal),
+      visibility var(--transition-normal);
+    box-shadow: 0 12px 28px rgb(0 0 0 / 12%);
     z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    pointer-events: none;
   }
 
   .nav-menu.active {
-    left: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    padding: 0.25rem 0.5rem;
+    list-style: none;
+    margin: 0;
+  }
+
+  .nav-item {
+    width: 100%;
+    list-style: none;
   }
 
   /* When menu is active, show all items */
@@ -2536,16 +2564,16 @@ body.back-to-top-visible .floating-actions {
 
   /* Adjust menu position when navbar is compact */
   .navbar.compact .nav-menu {
-    top: 55px; /* Smaller top offset when compact */
-    height: calc(100vh - 55px);
+    top: calc(100% + 8px); /* Slightly tighter when compact */
   }
 
   /* Mobile menu link styles */
   .nav-link {
     width: 100%;
-    text-align: center;
-    padding: 1rem 1.5rem;
+    text-align: left;
+    padding: 0.9rem 1rem;
     display: block;
+    border-radius: var(--radius-md);
   }
 
   /* Mobile dropdown menu */
@@ -2553,15 +2581,15 @@ body.back-to-top-visible .floating-actions {
     width: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
+    align-items: stretch;
+    text-align: left;
   }
 
   .nav-link-dropdown {
     width: 100%;
-    justify-content: center;
-    text-align: center;
-    padding: 1rem 1.5rem;
+    justify-content: flex-start;
+    text-align: left;
+    padding: 0.9rem 1rem;
     gap: 0.5rem;
   }
 
@@ -2642,24 +2670,16 @@ body.back-to-top-visible .floating-actions {
     padding: 0.4rem 1.5rem; /* Reduced for compact state */
   }
 
-  /* Mobile: Keep menu full width */
+  /* Keep flyout aligned on very small screens */
   .nav-menu {
-    width: 100% !important;
-    left: -100% !important;
-    border-radius: 0;
-    padding: 2rem 1.5rem;
-    max-width: 100%;
+    right: 12px;
+    max-width: calc(100% - 24px);
+    width: 300px;
+    padding: 0.65rem 0.2rem;
   }
 
-  .nav-menu.active {
-    left: 0 !important;
-    transform: none !important;
-  }
-
-  /* Adjust menu position when navbar is compact */
-  .navbar.compact ~ * .nav-menu,
-  .navbar.compact .nav-menu {
-    top: 55px; /* Smaller top offset when compact */
+  .nav-list {
+    padding: 0.25rem 0.35rem;
   }
 
   .hero-cta {
