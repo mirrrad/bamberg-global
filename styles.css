@@ -2747,3 +2747,26 @@ body.back-to-top-visible .floating-actions {
 section[id] {
   scroll-margin-top: 0;
 }
+
+/* Brand Book Link in Footer */
+.footer-bottom {
+  position: relative;
+}
+
+.brand-book-link {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  color: var(--color-text-muted);
+  transition: color var(--transition-duration);
+}
+
+.brand-book-link:hover,
+.brand-book-link:focus {
+  color: var(--color-primary);
+}
+
+.brand-book-link svg {
+  width: 20px;
+  height: 20px;
+}
