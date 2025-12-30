@@ -63,56 +63,6 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin="anonymous"
     />
-    <style>
-      /* Temporary logo preview grid */
-      .logo-variations-section {
-        padding: var(--spacing-xl) var(--spacing-lg);
-        background: var(--color-bg-light);
-        border-top: 1px solid var(--color-border-light);
-      }
-
-      .logo-variations-header {
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-xs);
-        max-width: 900px;
-        margin: 0 auto var(--spacing-lg);
-        text-align: center;
-      }
-
-      .logo-variations-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-        gap: var(--spacing-md);
-        max-width: 1200px;
-        margin: 0 auto;
-      }
-
-      .logo-variation-card {
-        background: var(--color-bg-white);
-        border: 1px solid var(--color-border-light);
-        border-radius: var(--radius-md);
-        padding: var(--spacing-md);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-        display: flex;
-        flex-direction: column;
-        gap: var(--spacing-sm);
-        align-items: center;
-        text-align: center;
-      }
-
-      .logo-variation-card img {
-        width: 100%;
-        height: auto;
-        object-fit: contain;
-        display: block;
-      }
-
-      .logo-variation-card figcaption {
-        font-size: var(--font-size-body-sm);
-        color: var(--color-text-secondary);
-      }
-    </style>
   </head>
   <body>
     <!-- Shared Header (loaded dynamically) -->
@@ -634,129 +584,6 @@
       </section>
     </main>
 
-    <!-- Logo Variations Preview (temporary) -->
-    <section id="logo-variations" class="logo-variations-section">
-      <div class="logo-variations-header">
-        <h2>Logo Variations Preview</h2>
-        <p style="margin: 0">
-          Quick visual wall of all current logo options from the "logo variations" folder for
-          side-by-side comparison.
-        </p>
-      </div>
-      <div class="logo-variations-grid">
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/original.png"
-            alt="Original Bamberg Global logo"
-            width="387"
-            height="402"
-            loading="lazy"
-          />
-          <figcaption>Original</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-1-modern-minimalist.png"
-            alt="Variant 1 modern minimalist logo"
-            width="1024"
-            height="1024"
-            loading="lazy"
-          />
-          <figcaption>Variant 1 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-2-modern-minimalist.png"
-            alt="Variant 2 modern minimalist logo"
-            width="992"
-            height="1056"
-            loading="lazy"
-          />
-          <figcaption>Variant 2 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-3-modern-minimalist.png"
-            alt="Variant 3 modern minimalist logo"
-            width="992"
-            height="1056"
-            loading="lazy"
-          />
-          <figcaption>Variant 3 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-4-modern-minimalist.png"
-            alt="Variant 4 modern minimalist logo"
-            width="992"
-            height="1056"
-            loading="lazy"
-          />
-          <figcaption>Variant 4 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-5-modern-minimalist.png"
-            alt="Variant 5 modern minimalist logo"
-            width="992"
-            height="1056"
-            loading="lazy"
-          />
-          <figcaption>Variant 5 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-6-modern-minimalist.png"
-            alt="Variant 6 modern minimalist logo"
-            width="992"
-            height="1056"
-            loading="lazy"
-          />
-          <figcaption>Variant 6 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-7-modern-minimalist.png"
-            alt="Variant 7 modern minimalist logo"
-            width="1024"
-            height="1024"
-            loading="lazy"
-          />
-          <figcaption>Variant 7 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-8-modern-minimalist.png"
-            alt="Variant 8 modern minimalist logo"
-            width="992"
-            height="1056"
-            loading="lazy"
-          />
-          <figcaption>Variant 8 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-9-modern-minimalist.png"
-            alt="Variant 9 modern minimalist logo"
-            width="1024"
-            height="1024"
-            loading="lazy"
-          />
-          <figcaption>Variant 9 — Modern minimalist</figcaption>
-        </figure>
-        <figure class="logo-variation-card">
-          <img
-            src="logo variations/variant-10-modern-minimalist.png"
-            alt="Variant 10 modern minimalist logo"
-            width="1024"
-            height="1024"
-            loading="lazy"
-          />
-          <figcaption>Variant 10 — Modern minimalist</figcaption>
-        </figure>
-      </div>
-    </section>
-
     <!-- Shared Footer (loaded dynamically) -->
     <div id="shared-footer"></div>
 
@@ -767,7 +594,7 @@
         "@type": "Organization",
         "name": "Bamberg Global Private Limited",
         "url": "https://www.bambergglobal.com",
-        "logo": "https://www.bambergglobal.com/bamberg%20logo%20vector.png",
+        "logo": "https://www.bambergglobal.com/logo-variant-5.png",
         "description": "Clean-label organic food and Indian coffee exports. India-rooted, globally minded.",
         "address": {
           "@type": "PostalAddress",
@@ -800,7 +627,7 @@
         "@context": "https://schema.org",
         "@type": "LocalBusiness",
         "name": "Bamberg Global",
-        "image": "https://www.bambergglobal.com/bamberg%20logo%20vector.png",
+        "image": "https://www.bambergglobal.com/logo-variant-5.png",
         "description": "Indian Organic Food Brands & Exports - Clean-label organic food and coffee",
         "address": {
           "@type": "PostalAddress",

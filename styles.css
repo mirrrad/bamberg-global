@@ -402,10 +402,10 @@ p {
   display: block;
   height: auto;
   width: auto;
-  max-width: 320px; /* Full original size */
-  max-height: 88px; /* Full original size */
+  max-width: 180px;
+  max-height: 64px;
   object-fit: contain;
-  margin-bottom: -4px; /* Compensate for logo's internal bottom whitespace */
+  margin-bottom: 0;
   vertical-align: middle;
   transition:
     max-width var(--transition-normal),
@@ -436,9 +436,9 @@ p {
 }
 
 .navbar.compact .logo-image {
-  max-width: 156px;
-  max-height: 43px;
-  margin-bottom: -2px; /* Reduced compensation for smaller logo */
+  max-width: 140px;
+  max-height: 44px;
+  margin-bottom: 0;
 }
 
 /* ============================================
@@ -2436,15 +2436,15 @@ body.back-to-top-visible .floating-actions {
 
   /* Logo remains full size on tablet */
   .logo-image {
-    max-width: 320px;
-    max-height: 88px;
-    margin-bottom: -4px; /* Compensate for logo's internal bottom whitespace */
+    max-width: 180px;
+    max-height: 64px;
+    margin-bottom: 0;
   }
 
   .navbar.compact .logo-image {
-    max-width: 156px;
-    max-height: 43px;
-    margin-bottom: -2px; /* Reduced compensation for smaller logo */
+    max-width: 140px;
+    max-height: 44px;
+    margin-bottom: 0;
   }
 
   .nav-menu {
@@ -2600,16 +2600,16 @@ body.back-to-top-visible .floating-actions {
 
   /* Mobile Logo - Full size */
   .logo-image {
-    max-width: 320px; /* Full size on mobile too */
-    max-height: 88px;
-    margin-bottom: -4px; /* Compensate for logo's internal bottom whitespace */
+    max-width: 170px;
+    max-height: 56px;
+    margin-bottom: 0;
   }
 
   /* Mobile Compact State */
   .navbar.compact .logo-image {
-    max-width: 156px;
-    max-height: 43px;
-    margin-bottom: -2px; /* Reduced compensation for smaller logo */
+    max-width: 130px;
+    max-height: 40px;
+    margin-bottom: 0;
   }
 
   .navbar.compact .nav-container {
