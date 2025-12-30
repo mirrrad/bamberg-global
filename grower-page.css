@@ -225,7 +225,7 @@ body {
   left: 0;
   right: 0;
   padding: var(--spacing-lg);
-  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.7) 100%);
+  background: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 70%) 100%);
   color: white;
 }
 
@@ -236,7 +236,7 @@ body {
 }
 
 .image-overlay-text p {
-  color: rgba(255, 255, 255, 0.95);
+  color: rgb(255 255 255 / 95%);
   margin: 0;
   max-width: 600px;
 }
@@ -421,15 +421,15 @@ body {
 
 .taste-bean.active {
   opacity: 1;
-  filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
-    hue-rotate(12deg) brightness(0.55) contrast(1.2);
+  filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%) hue-rotate(12deg)
+    brightness(0.55) contrast(1.2);
 }
 
 .taste-bean.half {
   opacity: 0.6;
   position: relative;
-  filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%)
-    hue-rotate(12deg) brightness(0.55) contrast(1.2);
+  filter: brightness(0) saturate(100%) invert(27%) sepia(89%) saturate(1352%) hue-rotate(12deg)
+    brightness(0.55) contrast(1.2);
 }
 
 .taste-bean.half::after {
@@ -479,8 +479,8 @@ body {
   right: 0;
   bottom: 0;
   padding: var(--spacing-md);
-  background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.75) 100%);
-  color: rgba(255, 255, 255, 0.95);
+  background: linear-gradient(180deg, transparent 0%, rgb(0 0 0 / 75%) 100%);
+  color: rgb(255 255 255 / 95%);
   font-size: var(--font-size-body-sm);
 }
 
@@ -547,14 +547,14 @@ body {
   text-decoration: none;
   transition: all 0.2s ease;
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(139, 69, 19, 0.1);
+  -webkit-tap-highlight-color: rgb(139 69 19 / 10%);
   border-radius: var(--radius-sm);
   background: transparent;
 }
 
 .pdf-link:hover {
   color: var(--color-primary);
-  background: rgba(139, 69, 19, 0.08);
+  background: rgb(139 69 19 / 8%);
   transform: scale(1.05);
 }
 
@@ -597,7 +597,7 @@ body {
   background: linear-gradient(90deg, #6b3410, var(--color-primary));
   border-radius: var(--radius-pill);
   transition: width 0.6s ease;
-  box-shadow: 0 1px 3px rgba(107, 52, 16, 0.2);
+  box-shadow: 0 1px 3px rgb(107 52 16 / 20%);
 }
 
 .lot-card p {
@@ -690,7 +690,7 @@ body {
   min-height: 44px;
   transition: all var(--transition-normal);
   touch-action: manipulation;
-  -webkit-tap-highlight-color: rgba(139, 69, 19, 0.2);
+  -webkit-tap-highlight-color: rgb(139 69 19 / 20%);
   user-select: none;
 }
 
