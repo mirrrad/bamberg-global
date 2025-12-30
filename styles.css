@@ -448,32 +448,21 @@ p {
 .nav-menu {
   display: flex;
   align-items: center;
+  justify-content: flex-end;
+  flex: 1;
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
   gap: 2.25rem;
+  list-style: none;
+  margin: 0;
+  padding: 0;
   transition: gap var(--transition-normal);
 }
 
-/* Ensure nav items are visible by default */
-.nav-item-1,
-.nav-item-2,
-.nav-item-3,
-.nav-item-4,
-.nav-item-5,
-.nav-item-6,
-.nav-item-7 {
-  display: flex; /* Use flex for nav-item-dropdown, block for nav-link */
-}
-
-.nav-link.nav-item-1,
-.nav-link.nav-item-2,
-.nav-link.nav-item-3,
-.nav-link.nav-item-5,
-.nav-link.nav-item-6,
-.nav-link.nav-item-7 {
-  display: block;
-}
-
-/* Slightly reduce gap when compact */
-.navbar.compact .nav-menu {
+.navbar.compact .nav-list {
   gap: 2rem;
 }
 
