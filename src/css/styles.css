@@ -849,7 +849,7 @@ p {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('assets/images/pages/home/about-photo.jpg');
+  background-image: url('/assets/images/pages/home/about-photo.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -910,7 +910,7 @@ p {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('assets/images/pages/home/values-photo.jpg');
+  background-image: url('/assets/images/pages/home/values-photo.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1010,7 +1010,7 @@ p {
 }
 
 .origin-bg-naga {
-  background-image: url('assets/images/pages/nagaland/naga.jpg');
+  background-image: url('/assets/images/pages/nagaland/naga.jpg');
 }
 
 /* Our Growers Carousel */
@@ -1392,7 +1392,7 @@ p {
   padding: 8rem 0;
   position: relative;
   text-align: center;
-  background: url('assets/images/pages/home/quality.jpg');
+  background: url('/assets/images/pages/home/quality.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1627,7 +1627,7 @@ p {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('assets/images/pages/coorg/coorg.jpg');
+  background-image: url('/assets/images/pages/coorg/coorg.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1672,7 +1672,7 @@ p {
 .team {
   padding: 8rem 0;
   position: relative;
-  background: url('assets/images/pages/home/origin-photo.jpg');
+  background: url('/assets/images/pages/home/origin-photo.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1783,7 +1783,7 @@ p {
   position: relative;
   padding: 8rem 0;
   color: white;
-  background: url('assets/images/pages/home/contact.jpg');
+  background: url('/assets/images/pages/home/contact.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
