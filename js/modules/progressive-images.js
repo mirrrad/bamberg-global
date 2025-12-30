@@ -4,7 +4,7 @@
  * images as user scrolls to those sections
  */
 
-import { $, $$, supportsIntersectionObserver } from '../core/utils.js';
+import { $$, supportsIntersectionObserver } from '../core/utils.js';
 
 class ProgressiveImages {
   constructor() {

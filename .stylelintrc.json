@@ -1,9 +1,23 @@
 {
-  "extends": ["stylelint-config-standard", "stylelint-config-prettier"],
+  "extends": ["stylelint-config-standard"],
   "rules": {
     "color-hex-length": "long",
     "declaration-block-no-duplicate-properties": true,
     "declaration-block-no-redundant-longhand-properties": true,
+    "property-no-vendor-prefix": null,
+    "value-keyword-case": [
+      "lower",
+      {
+        "ignoreProperties": ["font-family"],
+        "ignoreKeywords": [
+          "Georgia",
+          "Manrope",
+          "Roboto",
+          "Quicksand",
+          "Kalam"
+        ]
+      }
+    ],
     "selector-max-id": null,
     "selector-class-pattern": null,
     "custom-property-pattern": null,

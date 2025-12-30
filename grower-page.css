@@ -60,6 +60,7 @@ body {
     rgb(0 0 0 / 45%),
     rgb(0 0 0 / 35%)
   ); /* More translucent - reduced opacity */
+
   backdrop-filter: blur(10px);
   color: var(--color-bg-white);
   padding: 2.5rem;
@@ -98,6 +99,7 @@ body {
   margin-bottom: var(--spacing-lg);
   box-shadow: var(--shadow-sm);
   cursor: pointer;
+
   /* Reset button defaults */
   appearance: none;
   -webkit-appearance: none;
@@ -118,10 +120,11 @@ body {
 
 @media (max-width: 768px) {
   .grower-content {
-    padding-top: max(2rem, calc(1.5rem + env(safe-area-inset-top)));
-    padding-left: max(1.5rem, calc(1.5rem + env(safe-area-inset-left)));
-    padding-right: max(1.5rem, calc(1.5rem + env(safe-area-inset-right)));
-    padding-bottom: var(--spacing-xl);
+    padding:
+      max(2rem, calc(1.5rem + env(safe-area-inset-top)))
+      max(1.5rem, calc(1.5rem + env(safe-area-inset-right)))
+      var(--spacing-xl)
+      max(1.5rem, calc(1.5rem + env(safe-area-inset-left)));
   }
 
   .grower-title {
@@ -151,6 +154,7 @@ body {
     margin-left: 0;
   }
 
+
   /* Disable fixed background on mobile for better performance */
   .grower-page {
     background-attachment: scroll;
@@ -159,10 +163,11 @@ body {
 
 @media (max-width: 480px) {
   .grower-content {
-    padding-top: max(1.5rem, calc(1rem + env(safe-area-inset-top)));
-    padding-left: max(1.25rem, calc(1rem + env(safe-area-inset-left)));
-    padding-right: max(1.25rem, calc(1rem + env(safe-area-inset-right)));
-    padding-bottom: var(--spacing-lg);
+    padding:
+      max(1.5rem, calc(1rem + env(safe-area-inset-top)))
+      max(1.25rem, calc(1rem + env(safe-area-inset-right)))
+      var(--spacing-lg)
+      max(1.25rem, calc(1rem + env(safe-area-inset-left)));
   }
 
   .grower-title {

@@ -525,7 +525,6 @@ p {
   position: absolute;
   top: calc(100% + 0.25rem);
   left: 50%;
-  transform: translateX(-50%);
   background: var(--color-bg-white);
   border: 1px solid var(--color-border-light);
   border-radius: var(--radius-md);
@@ -597,6 +596,7 @@ p {
     background var(--transition-normal),
     border-color var(--transition-normal),
     box-shadow var(--transition-normal);
+
   /* Don't transition transform to avoid position shift */
   flex-shrink: 0;
 }
@@ -605,6 +605,7 @@ p {
   background: var(--color-primary);
   border-color: var(--color-primary);
   box-shadow: 0 6px 16px rgb(0 0 0 / 20%);
+
   /* Transform is handled by positioning, don't override it here */
 }
 
@@ -1979,7 +1980,6 @@ p {
   font-weight: 500;
   font-size: 1.2rem;
   line-height: 1.5;
-  word-break: break-word;
   overflow-wrap: break-word;
   hyphens: auto;
 }
@@ -2385,8 +2385,7 @@ body.back-to-top-visible .floating-actions {
   }
 }
 
-/* Back to Top Button */
-/* Center-aligned with floating actions and hamburger menu */
+/* Back to Top Button — center-aligned with floating actions and hamburger menu */
 .back-to-top {
   position: fixed;
   bottom: 24px;
@@ -2461,6 +2460,7 @@ body.back-to-top-visible .floating-actions {
 /* ============================================
    Responsive Design - Mobile
    ============================================ */
+
 /* Standard hamburger menu: Show all items on desktop, hide all on mobile */
 @media (max-width: 1024px) {
   /* Show hamburger menu toggle */
@@ -2703,6 +2703,7 @@ body.back-to-top-visible .floating-actions {
     grid-template-columns: 1fr;
   }
 }
+
 @media (max-width: 480px) {
   .container {
     padding: 0 15px;
