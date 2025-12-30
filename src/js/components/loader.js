@@ -9,7 +9,8 @@
   // Load component HTML into target element
   const loadComponent = async (componentName, targetId) => {
     try {
-      const response = await fetch(`./${componentName}.html`);
+      const componentPath = `/src/js/components/${componentName}.html`;
+      const response = await fetch(componentPath);
       if (!response.ok) {
         throw new Error(`Failed to load ${componentName}: ${response.statusText}`);
       }
