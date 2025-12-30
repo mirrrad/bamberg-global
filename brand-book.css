@@ -145,3 +145,143 @@ h3 {
 .spacing-scale span {
   font-family: Quicksand, sans-serif;
 }
+
+.brand-summary {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 1.5rem;
+  align-items: start;
+  margin-bottom: 3rem;
+}
+
+.meta-panel {
+  border: 1px solid var(--brand-book-border);
+  border-radius: 12px;
+  padding: 1rem;
+  background-color: #fbfaf9;
+  box-shadow: 0 10px 24px rgb(0 0 0 / 8%);
+  display: grid;
+  gap: 0.75rem;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.label {
+  font-size: 0.85rem;
+  color: var(--brand-book-muted);
+  letter-spacing: 0.01em;
+}
+
+.value {
+  font-weight: 600;
+  color: var(--brand-book-text);
+}
+
+.guideline-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0 0;
+  display: grid;
+  gap: 0.4rem;
+}
+
+.guideline-list li {
+  position: relative;
+  padding-left: 1rem;
+}
+
+.guideline-list li::before {
+  content: '•';
+  position: absolute;
+  left: 0;
+  color: #8b4513;
+}
+
+.guideline-list.two-column {
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+  margin: 1.25rem 0 0;
+}
+
+.guideline-card {
+  border: 1px solid var(--brand-book-border);
+  border-radius: 12px;
+  padding: 1.25rem;
+  background: var(--brand-book-bg);
+  box-shadow: 0 10px 24px rgb(0 0 0 / 8%);
+}
+
+.guideline-card h3 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+}
+
+.do-dont {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.do,
+.dont {
+  border-radius: 12px;
+  padding: 1.25rem;
+  border: 1px solid var(--brand-book-border);
+}
+
+.do {
+  background: #f6f1ec;
+}
+
+.dont {
+  background: #fdf4f0;
+}
+
+.usage-table {
+  margin-top: 1rem;
+  border: 1px solid var(--brand-book-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.usage-row {
+  display: grid;
+  grid-template-columns: 140px 1fr;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+}
+
+.usage-row:nth-child(odd) {
+  background: #fbfaf9;
+}
+
+.usage-row:nth-child(even) {
+  background: #fefefe;
+}
+
+.usage-row .label {
+  font-weight: 700;
+  text-transform: uppercase;
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+@media (max-width: 900px) {
+  .brand-summary {
+    grid-template-columns: 1fr;
+  }
+
+  .usage-row {
+    grid-template-columns: 1fr;
+  }
+}

@@ -11,24 +11,103 @@
     <div class="brand-book-container">
       <header class="brand-book-header">
         <h1>Bamberg Global Brand Book</h1>
-        <p>A guide to our visual identity and design principles.</p>
+        <p>A practical guide to our visual identity, behavior, and implementation standards.</p>
       </header>
 
       <main>
+        <section class="brand-summary" id="brand-essence">
+          <div>
+            <h2>Brand Essence</h2>
+            <p>
+              Bamberg Global champions clean-label food and specialty coffee rooted in India,
+              delivered with rigor, traceability, and warmth. Our identity blends agrarian honesty
+              with global polish.
+            </p>
+            <ul class="guideline-list">
+              <li>Promise: clean by design, traceable by default.</li>
+              <li>Personality: grounded, meticulous, partnership-first.</li>
+              <li>Voice: precise, confident, quietly optimistic.</li>
+            </ul>
+          </div>
+          <div class="meta-panel">
+            <div class="meta-item">
+              <span class="label">Primary logo</span>
+              <span class="value">Stacked mark + wordmark</span>
+            </div>
+            <div class="meta-item">
+              <span class="label">Type stack</span>
+              <span class="value">DM Serif Display / Manrope / Quicksand</span>
+            </div>
+            <div class="meta-item">
+              <span class="label">Core colors</span>
+              <span class="value">#8b4513 · #2f2f2f · #ffffff</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="logo">
+          <h2>Logo System</h2>
+          <div class="card-grid">
+            <div class="guideline-card">
+              <h3>Primary</h3>
+              <p>Stacked icon + wordmark. Default for light backgrounds.</p>
+              <ul class="guideline-list">
+                <li>Clearspace: 1x the coffee bean icon height on all sides.</li>
+                <li>Minimum size: 120px width digital, 25mm print.</li>
+                <li>Backgrounds: use brand light or white; avoid busy photos.</li>
+              </ul>
+            </div>
+            <div class="guideline-card">
+              <h3>Secondary</h3>
+              <p>Icon-only circle for favicons, social avatars, and small spaces.</p>
+              <ul class="guideline-list">
+                <li>Minimum size: 24px digital.</li>
+                <li>On dark: invert fill to white or apply 90% white tint.</li>
+              </ul>
+            </div>
+            <div class="guideline-card">
+              <h3>Lockups</h3>
+              <p>Horizontal wordmark for headers where vertical space is limited.</p>
+              <ul class="guideline-list">
+                <li>Padding: 12px top/bottom when placed inside bars.</li>
+                <li>Keep legibility over hero imagery with subtle overlay if needed.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="do-dont">
+            <div class="do">
+              <h4>Do</h4>
+              <ul class="guideline-list">
+                <li>Preserve proportions; scale uniformly.</li>
+                <li>Use approved colors only.</li>
+                <li>Maintain clearspace around the mark.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don’t</h4>
+              <ul class="guideline-list">
+                <li>Distort, stretch, or rotate.</li>
+                <li>Place over low-contrast or noisy backgrounds.</li>
+                <li>Add shadows, outlines, or unapproved colors.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
         <section id="colors">
-          <h2>Colors</h2>
+          <h2>Color System</h2>
           <div class="swatch-grid">
             <div class="color-swatch-wrapper">
               <div class="color-swatch" style="background-color: #8b4513"></div>
               <div class="color-info">
-                <span class="color-name">Primary</span>
+                <span class="color-name">Primary · Saddle Brown</span>
                 <span class="color-hex">#8b4513</span>
               </div>
             </div>
             <div class="color-swatch-wrapper">
               <div class="color-swatch" style="background-color: #2f2f2f"></div>
               <div class="color-info">
-                <span class="color-name">Text</span>
+                <span class="color-name">Text · Deep Charcoal</span>
                 <span class="color-hex">#2f2f2f</span>
               </div>
             </div>
@@ -70,13 +149,14 @@
               </div>
             </div>
           </div>
-          <h3>Floating Action Button Colors</h3>
+
+          <h3>Functional Colors</h3>
           <div class="swatch-grid">
             <div class="color-swatch-wrapper">
-              <div class="color-swatch" style="background-color: #007bff"></div>
+              <div class="color-swatch" style="background-color: #4a90e2"></div>
               <div class="color-info">
                 <span class="color-name">Phone</span>
-                <span class="color-hex">#007bff</span>
+                <span class="color-hex">#4a90e2</span>
               </div>
             </div>
             <div class="color-swatch-wrapper">
@@ -94,33 +174,70 @@
               </div>
             </div>
           </div>
+
+          <div class="usage-table">
+            <div class="usage-row">
+              <span class="label">Ratios</span>
+              <span class="value">Primary browns 30%, neutrals 60%, accents 10% max.</span>
+            </div>
+            <div class="usage-row">
+              <span class="label">Contrast</span>
+              <span class="value"
+                >Maintain 4.5:1 for body text; use overlays on imagery to protect text.</span
+              >
+            </div>
+            <div class="usage-row">
+              <span class="label">States</span>
+              <span class="value"
+                >Hover = +10% brightness; Active = -5% brightness; Focus = 2px outline
+                #8b4513.</span
+              >
+            </div>
+          </div>
         </section>
 
         <section id="typography">
           <h2>Typography</h2>
           <div class="font-specimen">
             <p class="font-dm-serif">DM Serif Display</p>
-            <p class="font-role">Used for headings.</p>
+            <p class="font-role">Headings (H1–H3), hero statements, quotes.</p>
           </div>
           <div class="font-specimen">
             <p class="font-manrope">Manrope</p>
-            <p class="font-role">Used for body text.</p>
+            <p class="font-role">Body, UI labels, paragraphs, tables.</p>
           </div>
           <div class="font-specimen">
             <p class="font-quicksand">Quicksand</p>
-            <p class="font-role">Used for buttons and navigation.</p>
+            <p class="font-role">Buttons, navigation, small accents.</p>
           </div>
           <div class="font-specimen">
             <p class="font-kalam">Kalam</p>
-            <p class="font-role">Used sparingly for decorative text.</p>
+            <p class="font-role">Decorative moments only (sparingly).</p>
+          </div>
+          <div class="usage-table">
+            <div class="usage-row">
+              <span class="label">Scale</span>
+              <span class="value"
+                >H1 2.6–4.8rem · H2 2.8–3.6rem · H3 1.8–2.4rem · Body 1.15rem · Small 0.95rem.</span
+              >
+            </div>
+            <div class="usage-row">
+              <span class="label">Line-height</span>
+              <span class="value">Headings 1.1; body 1.6; buttons/links 1.3.</span>
+            </div>
+            <div class="usage-row">
+              <span class="label">Weights</span>
+              <span class="value">Serif 400; Manrope 300–600; Quicksand 500–700.</span>
+            </div>
           </div>
         </section>
 
         <section id="spacing">
           <h2>Spacing</h2>
           <p>
-            The layout uses a consistent spacing scale. Section padding is typically 6rem-8rem
-            vertically.
+            Use the base scale for margins, padding, and rhythm. Section padding is typically
+            6rem–8rem vertically. Apply consistent grid gutters: 24px desktop, 16px tablet, 12px
+            mobile.
           </p>
           <div class="spacing-scale">
             <div class="spacing-block" style="width: 0.5rem; height: 0.5rem"></div>
@@ -135,6 +252,154 @@
             <span>XL (3rem)</span>
             <div class="spacing-block" style="width: 4rem; height: 4rem"></div>
             <span>XXL (4rem)</span>
+          </div>
+        </section>
+
+        <section id="components">
+          <h2>UI Components</h2>
+          <div class="card-grid">
+            <div class="guideline-card">
+              <h3>Buttons</h3>
+              <ul class="guideline-list">
+                <li>Primary: #8b4513 fill, white text, pill radius 999px.</li>
+                <li>Secondary: outline #8b4513 with 90% white on dark backgrounds.</li>
+                <li>Focus: 2px solid #8b4513 at 30% opacity outside border.</li>
+              </ul>
+            </div>
+            <div class="guideline-card">
+              <h3>Cards</h3>
+              <ul class="guideline-list">
+                <li>Radius 12–16px, shadow 0 10px 24px rgb(0 0 0 / 15%).</li>
+                <li>Padding: 1.5rem–2rem desktop, 1rem mobile.</li>
+                <li>Use neutral backgrounds; avoid overly tinted fills.</li>
+              </ul>
+            </div>
+            <div class="guideline-card">
+              <h3>Navigation</h3>
+              <ul class="guideline-list">
+                <li>Desktop: spaced links with underline on hover.</li>
+                <li>Mobile: anchored flyout below toggle; keep 300–320px width.</li>
+                <li>Dropdowns use shadow and rounded corners; avoid full-width overlays.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="imagery">
+          <h2>Imagery</h2>
+          <div class="do-dont">
+            <div class="do">
+              <h4>Do</h4>
+              <ul class="guideline-list">
+                <li>Use real farm settings, honest processing moments, human connection.</li>
+                <li>Favor natural light and warm browns/greens; keep contrast gentle.</li>
+                <li>Include traceability cues: farm names, elevation, hands at work.</li>
+              </ul>
+            </div>
+            <div class="dont">
+              <h4>Don’t</h4>
+              <ul class="guideline-list">
+                <li>Use over-saturated filters or heavy HDR.</li>
+                <li>Stage artificial props that feel inauthentic.</li>
+                <li>Overlay text without a readable overlay or sufficient contrast.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="usage-table">
+            <div class="usage-row">
+              <span class="label">Orientation</span>
+              <span class="value">Hero: landscape 16:9; Cards: 4:3; Portraits: 3:4.</span>
+            </div>
+            <div class="usage-row">
+              <span class="label">Filters</span>
+              <span class="value">Avoid filters; minor warmth/clarity only.</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="layout">
+          <h2>Layout & Responsiveness</h2>
+          <ul class="guideline-list two-column">
+            <li>Grid: 12-column on desktop (1140–1320px max), 8-column tablet, 4-column mobile.</li>
+            <li>Gutters: 24px desktop, 16px tablet, 12px mobile.</li>
+            <li>Breakpoints: 1024px (tablet), 768px (mobile), 480px (small mobile).</li>
+            <li>Hero: center text, max-width 800px, include subtle gradient overlay.</li>
+            <li>Sections: use clear vertical rhythm; anchor arrows for flow.</li>
+            <li>Floating actions: bottom-right; respect safe areas on mobile.</li>
+          </ul>
+        </section>
+
+        <section id="tone">
+          <h2>Voice & Tone</h2>
+          <div class="card-grid">
+            <div class="guideline-card">
+              <h3>Voice</h3>
+              <ul class="guideline-list">
+                <li>Precise, calm, and partner-focused.</li>
+                <li>Lead with proof (certifications, traceability) before claims.</li>
+                <li>Warm but never flowery; concise sentences.</li>
+              </ul>
+            </div>
+            <div class="guideline-card">
+              <h3>Words to favor</h3>
+              <ul class="guideline-list">
+                <li>Clean-label, traceable, long-term, partnership, stewardship.</li>
+                <li>Lot-level, cupping score, shade-grown, regenerative.</li>
+              </ul>
+            </div>
+            <div class="guideline-card">
+              <h3>Words to avoid</h3>
+              <ul class="guideline-list">
+                <li>Hype, miracle, overnight, cheap, disruptive.</li>
+                <li>Generic superlatives without evidence.</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <section id="accessibility">
+          <h2>Accessibility</h2>
+          <ul class="guideline-list two-column">
+            <li>Contrast: 4.5:1 for body text; 3:1 for large text and icons.</li>
+            <li>
+              Focus: visible focus ring (2px #8b4513 at 30% opacity) on all interactive items.
+            </li>
+            <li>Motion: keep animations under 300ms; respect prefers-reduced-motion.</li>
+            <li>Alt text: describe subject and action; avoid “image of.”</li>
+            <li>Touch targets: minimum 44px height; consistent spacing.</li>
+            <li>Forms: label every field; show inline errors with text + color.</li>
+          </ul>
+        </section>
+
+        <section id="motion">
+          <h2>Motion & Transitions</h2>
+          <ul class="guideline-list">
+            <li>Ease: use standard ease for UI (0.2–0.3s); avoid bounce.</li>
+            <li>Hero overlays: gentle fade/scale under 600ms.</li>
+            <li>Dropdowns: translateY 6–10px with 0.2–0.3s ease, opacity fade.</li>
+            <li>Scroll indicators: subtle loop; keep opacity under 70%.</li>
+          </ul>
+        </section>
+
+        <section id="assets">
+          <h2>Assets & File Usage</h2>
+          <div class="usage-table">
+            <div class="usage-row">
+              <span class="label">Logos</span>
+              <span class="value"
+                >SVG for web; PNG @2x for raster contexts; EPS/PDF for print.</span
+              >
+            </div>
+            <div class="usage-row">
+              <span class="label">Icons</span>
+              <span class="value">Use existing vector set; stroke 1.5–2px; rounded joins.</span>
+            </div>
+            <div class="usage-row">
+              <span class="label">Photography</span>
+              <span class="value"
+                >Export at 1920px hero, 1200px cards; use lazy/progressive loading.</span
+              >
+            </div>
           </div>
         </section>
       </main>
