@@ -793,7 +793,9 @@
             src="naga.jpg"
             alt="Coffee landscape in Nagaland"
             class="full-width-image"
-            loading="lazy"
+            loading="eager"
+            width="5635"
+            height="3875"
           />
           <div class="image-overlay-text">
             <h2>Nagaland, in a cup</h2>
@@ -843,6 +845,8 @@
               src="naga-detail-1.jpg"
               alt="Coffee cherries and processing in Nagaland"
               loading="lazy"
+              width="4000"
+              height="3000"
             />
             <div class="media-caption">Pangti, Wokha — high-altitude shade-grown Arabica.</div>
           </div>
@@ -855,13 +859,21 @@
             alt="Farmers working with coffee"
             class="full-width-image"
             loading="lazy"
+            width="4032"
+            height="3024"
           />
         </div>
 
         <!-- How it tastes section -->
         <div class="split-layout reverse">
           <div class="story-media">
-            <img src="naga-gallery-2.jpg" alt="Coffee tasting and cupping" loading="lazy" />
+            <img
+              src="naga-gallery-2.jpg"
+              alt="Coffee tasting and cupping"
+              loading="lazy"
+              width="3024"
+              height="4032"
+            />
             <div class="media-caption">
               Tasting notes reveal bright citrus, berry sweetness, and chocolate depth.
             </div>
@@ -1034,7 +1046,13 @@
             data-title="Farm-side work"
             data-desc="Farm-side work: harvesting, sorting, and care."
           >
-            <img src="naga-gallery-1.jpg" alt="Farmers sorting coffee cherries" loading="lazy" />
+            <img
+              src="naga-gallery-1.jpg"
+              alt="Farmers sorting coffee cherries"
+              loading="lazy"
+              width="4032"
+              height="3024"
+            />
             <figcaption>Farm-side work: harvesting, sorting, and care.</figcaption>
           </figure>
           <figure
@@ -1043,7 +1061,13 @@
             data-title="Forest shade coffee"
             data-desc="Forest shade + mixed canopy."
           >
-            <img src="naga-gallery-2.jpg" alt="Forest shade coffee plot" loading="lazy" />
+            <img
+              src="naga-gallery-2.jpg"
+              alt="Forest shade coffee plot"
+              loading="lazy"
+              width="3024"
+              height="4032"
+            />
             <figcaption>Forest shade + mixed canopy.</figcaption>
           </figure>
           <figure
@@ -1052,7 +1076,13 @@
             data-title="Doyang River region"
             data-desc="Doyang River region &amp; migration corridor."
           >
-            <img src="naga-gallery-3.jpg" alt="Doyang river landscape" loading="lazy" />
+            <img
+              src="naga-gallery-3.jpg"
+              alt="Doyang river landscape"
+              loading="lazy"
+              width="1631"
+              height="1080"
+            />
             <figcaption>Doyang River region &amp; migration corridor.</figcaption>
           </figure>
           <figure
@@ -1061,7 +1091,13 @@
             data-title="Processing &amp; drying"
             data-desc="Processing / drying moments."
           >
-            <img src="naga-gallery-4.jpg" alt="Coffee drying or processing" loading="lazy" />
+            <img
+              src="naga-gallery-4.jpg"
+              alt="Coffee drying or processing"
+              loading="lazy"
+              width="4000"
+              height="3000"
+            />
             <figcaption>Processing / drying moments.</figcaption>
           </figure>
         </div>
@@ -1398,7 +1434,7 @@
         modalContent.style.backgroundImage = `url('${src}')`;
         if (modalImg) modalImg.src = src;
         if (modalTitle) modalTitle.textContent = title || '';
-        if (modalDesc) modalDesc.innerHTML = ''; // Don't show description, only title
+        if (modalDesc) modalDesc.textContent = desc || '';
         modal.removeAttribute('hidden');
         modal.classList.add('open');
         document.body.style.overflow = 'hidden';
