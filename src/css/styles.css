@@ -1002,7 +1002,7 @@ p {
   left: 0;
   width: 100%;
   height: 100%;
-  background-image: url('origin-photo.jpg');
+  background-image: url('/assets/images/pages/home/origin-photo.jpg');
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
