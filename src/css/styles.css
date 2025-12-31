@@ -1465,8 +1465,9 @@ p {
 }
 
 .cert-card.upcoming {
-  background: #fbfaf9;
-  border: 2px dashed #d8cfc8;
+  background: rgb(255 255 255 / 10%);
+  border: 1px solid rgb(255 255 255 / 20%);
+  backdrop-filter: blur(10px);
   justify-content: center;
 }
 

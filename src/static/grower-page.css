@@ -411,25 +411,25 @@ body {
 .taste-bean {
   width: 20px;
   height: 20px;
-  opacity: 0.3;
+  opacity: 1;
   transition: opacity var(--transition-normal);
   object-fit: contain;
   display: block;
-  fill: var(--color-primary-light);
+  fill: #f4f0e8; /* Cream/Parchment for empty beans */
+  stroke: #6b4a3a; /* Dark brown outline */
+  stroke-width: 0.5;
 }
 
 .taste-bean.active {
   opacity: 1;
-  fill: var(--color-primary);
+  fill: #6b4a3a; /* Dark brown (Coffee/Anchor) for full beans */
+  stroke: #6b4a3a;
 }
 
 .taste-bean.half {
   opacity: 1;
-  -webkit-mask-image: linear-gradient(to right, var(--color-primary) 50%, transparent 50%);
-  mask-image: linear-gradient(to right, var(--color-primary) 50%, transparent 50%);
-  fill: var(
-    --color-bg-white
-  ); /* Fill the whole bean with off-white, mask will cover half with primary */
+  fill: #b8704e; /* Light brown (Clay/Accent) for half beans */
+  stroke: #b8704e;
 }
 
 .gallery-grid {
