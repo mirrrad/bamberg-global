@@ -422,9 +422,9 @@ body {
   display: block;
 }
 
-/* Default: Empty beans - cream with dark brown outline */
+/* Default: Empty beans - darker beige with dark brown outline */
 .taste-bean svg path {
-  fill: #f4f0e8; /* Cream/Parchment */
+  fill: #d8cfc8; /* Darker beige for better visibility */
   stroke: #6b4a3a; /* Dark brown outline */
   stroke-width: 0.5;
 }
