@@ -27,6 +27,15 @@
           html = html.replace(/href="index\.html#/g, 'href="#');
         }
 
+        // Update current year in footer
+        if (componentName === 'footer') {
+          const currentYear = new Date().getFullYear();
+          html = html.replace(
+            /<span id="current-year">\d{4}<\/span>/,
+            `<span id="current-year">${currentYear}</span>`
+          );
+        }
+
         // Fix header links for index.html (use # instead of index.html#)
         if (componentName === 'header' && isIndexPage) {
           html = html.replace(/href="index\.html#/g, 'href="#');
