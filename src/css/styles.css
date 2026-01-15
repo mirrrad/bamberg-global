@@ -2178,7 +2178,8 @@ p {
 }
 
 .footer-cin,
-.footer-gstin {
+.footer-gstin,
+.footer-fssai {
   display: inline-block;
 }
 

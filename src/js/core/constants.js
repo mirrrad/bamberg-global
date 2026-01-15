@@ -22,14 +22,14 @@ export const CONFIG = {
   // Grower pages configuration
   GROWERS: {
     NAGALAND: {
-      src: 'assets/images/pages/nagaland/naga.jpg',
+      src: '/assets/images/pages/nagaland/naga.jpg',
       title: 'Naga Arabica',
-      page: 'nagaland.html',
+      page: 'src/pages/nagaland.html',
     },
     COORG: {
-      src: 'assets/images/pages/coorg/coorg.jpg',
+      src: '/assets/images/pages/coorg/coorg.jpg',
       title: 'Coorg — Cumbour Plantation',
-      page: 'coorg.html',
+      page: 'src/pages/coorg.html',
     },
   },
 

@@ -1,4 +1,4 @@
-# Codex
+# AI Readme
 
 This file serves as a central directory for all Markdown documentation within the repository. Its purpose is to provide any agent interacting with the codebase a clear map of where to find relevant information.
 
