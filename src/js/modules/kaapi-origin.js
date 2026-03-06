@@ -4,25 +4,25 @@
  */
 
 function initKaapiOrigin() {
-    const shapes = document.querySelectorAll('.ko-geo-block');
+  const shapes = document.querySelectorAll('.ko-geo-block');
 
-    if (shapes.length === 0) return;
+  if (shapes.length === 0) return;
 
-    document.addEventListener('mousemove', (e) => {
-        const x = e.clientX / window.innerWidth;
-        const rotate = (x * 30) - 15;
+  document.addEventListener('mousemove', (e) => {
+    const x = e.clientX / window.innerWidth;
+    const rotate = x * 30 - 15;
 
-        shapes.forEach((shape) => {
-            shape.style.transform = `rotate(${rotate}deg)`;
-        });
+    shapes.forEach((shape) => {
+      shape.style.transform = `rotate(${rotate}deg)`;
     });
+  });
 }
 
 // Initialize when DOM is ready
 if (document.readyState === 'loading') {
-    document.addEventListener('DOMContentLoaded', initKaapiOrigin);
+  document.addEventListener('DOMContentLoaded', initKaapiOrigin);
 } else {
-    initKaapiOrigin();
+  initKaapiOrigin();
 }
 
 export default initKaapiOrigin;
