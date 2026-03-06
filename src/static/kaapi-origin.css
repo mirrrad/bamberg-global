@@ -7,451 +7,451 @@
 *,
 *::before,
 *::after {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 html {
-    scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 body {
-    -webkit-font-smoothing: antialiased;
-    -moz-osx-font-smoothing: grayscale;
-    overflow-x: hidden;
-    width: 100vw;
-    min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  width: 100vw;
+  min-height: 100vh;
 }
 
 /* ---------- Page-scoped variables ---------- */
 .kaapi-origin {
-    --ko-noise-color: #000000;
-    --ko-bg: #f2f0e9;
-    --ko-text: #1a1a1a;
+  --ko-noise-color: #000000;
+  --ko-bg: #f2f0e9;
+  --ko-text: #1a1a1a;
 
-    /* Colour spectrum */
-    --ko-sun: #FFB700;
-    --ko-orange: #FF5E00;
-    --ko-coral: #FF4D4D;
-    --ko-pink: #FF8FB1;
-    --ko-magenta: #E05297;
-    --ko-purple: #9B5DE5;
-    --ko-indigo: #5E60CE;
-    --ko-blue: #0096FF;
-    --ko-teal: #007F94;
-    --ko-deep: #004E64;
+  /* Colour spectrum */
+  --ko-sun: #ffb700;
+  --ko-orange: #ff5e00;
+  --ko-coral: #ff4d4d;
+  --ko-pink: #ff8fb1;
+  --ko-magenta: #e05297;
+  --ko-purple: #9b5de5;
+  --ko-indigo: #5e60ce;
+  --ko-blue: #0096ff;
+  --ko-teal: #007f94;
+  --ko-deep: #004e64;
 
-    --ko-spacing: 1.5rem;
-    --ko-font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    --ko-font-mono: 'Courier New', Courier, monospace;
+  --ko-spacing: 1.5rem;
+  --ko-font-display: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --ko-font-mono: 'Courier New', Courier, monospace;
 
-    /* Override page-level body styles */
-    background-color: var(--ko-bg);
-    color: var(--ko-text);
-    font-family: var(--ko-font-display);
+  /* Override page-level body styles */
+  background-color: var(--ko-bg);
+  color: var(--ko-text);
+  font-family: var(--ko-font-display);
 }
 
 /* ---------- Noise overlay ---------- */
 .ko-noise-overlay {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.08;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.08;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
 }
 
 /* ---------- Layout frame ---------- */
 .ko-layout-frame {
-    display: grid;
-    grid-template-columns: 3rem 1fr 3rem;
-    min-height: 100vh;
+  display: grid;
+  grid-template-columns: 3rem 1fr 3rem;
+  min-height: 100vh;
 }
 
 .ko-margin-col {
-    position: sticky;
-    top: 0;
-    height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 100;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
 }
 
 .ko-margin-text {
-    writing-mode: vertical-rl;
-    text-orientation: mixed;
-    transform: rotate(180deg);
-    font-family: var(--ko-font-mono);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
-    text-transform: uppercase;
-    font-weight: 700;
-    color: var(--ko-text);
-    opacity: 0.8;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+  transform: rotate(180deg);
+  font-family: var(--ko-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-weight: 700;
+  color: var(--ko-text);
+  opacity: 0.8;
 }
 
 .ko-main-content {
-    padding: var(--ko-spacing) 0;
-    max-width: 1200px;
-    margin: 0 auto;
-    width: 100%;
+  padding: var(--ko-spacing) 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
 }
 
 /* ---------- Page header ---------- */
 .ko-page-header {
-    padding: 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+  padding: 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .ko-brand {
-    font-weight: 900;
-    font-size: 1.2rem;
-    letter-spacing: -0.05em;
-    font-family: var(--ko-font-display);
+  font-weight: 900;
+  font-size: 1.2rem;
+  letter-spacing: -0.05em;
+  font-family: var(--ko-font-display);
 }
 
 .ko-est {
-    font-family: var(--ko-font-mono);
-    font-size: 0.75rem;
+  font-family: var(--ko-font-mono);
+  font-size: 0.75rem;
 }
 
 /* ---------- Hero grid ---------- */
 .ko-hero-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 1rem;
-    margin-bottom: 6rem;
-    padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-bottom: 6rem;
+  padding: 0 2rem;
 }
 
 .ko-hero-title {
-    grid-column: 1 / -1;
-    font-size: 5vw;
-    line-height: 0.9;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: -0.02em;
-    margin-bottom: 2rem;
-    color: var(--ko-text);
-    position: relative;
-    z-index: 10;
-    font-family: var(--ko-font-display);
+  grid-column: 1 / -1;
+  font-size: 5vw;
+  line-height: 0.9;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: -0.02em;
+  margin-bottom: 2rem;
+  color: var(--ko-text);
+  position: relative;
+  z-index: 10;
+  font-family: var(--ko-font-display);
 }
 
 .ko-hero-subtitle {
-    grid-column: 1 / 3;
-    font-family: var(--ko-font-mono);
-    font-size: 1rem;
-    line-height: 1.6;
-    margin-bottom: 2rem;
+  grid-column: 1 / 3;
+  font-family: var(--ko-font-mono);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 2rem;
 }
 
 /* ---------- Geometric blocks ---------- */
 .ko-geo-block {
-    aspect-ratio: 1;
-    position: relative;
-    overflow: hidden;
-    transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
+  aspect-ratio: 1;
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 .ko-geo-block:hover {
-    transform: scale(0.95);
+  transform: scale(0.95);
 }
 
 .ko-shape {
-    width: 100%;
-    height: 100%;
-    transition: all 0.4s ease;
+  width: 100%;
+  height: 100%;
+  transition: all 0.4s ease;
 }
 
 .ko-shape-semicircle-up {
-    background: linear-gradient(to bottom, var(--ko-sun), var(--ko-orange));
-    border-radius: 50% 50% 0 0;
+  background: linear-gradient(to bottom, var(--ko-sun), var(--ko-orange));
+  border-radius: 50% 50% 0 0;
 }
 
 .ko-shape-semicircle-down {
-    background: linear-gradient(to bottom, var(--ko-coral), var(--ko-magenta));
-    border-radius: 0 0 50% 50%;
+  background: linear-gradient(to bottom, var(--ko-coral), var(--ko-magenta));
+  border-radius: 0 0 50% 50%;
 }
 
 .ko-shape-semicircle-left {
-    background: linear-gradient(to right, var(--ko-purple), var(--ko-indigo));
-    border-radius: 50% 0 0 50%;
+  background: linear-gradient(to right, var(--ko-purple), var(--ko-indigo));
+  border-radius: 50% 0 0 50%;
 }
 
 .ko-shape-semicircle-right {
-    background: linear-gradient(to left, var(--ko-blue), var(--ko-teal));
-    border-radius: 0 50% 50% 0;
+  background: linear-gradient(to left, var(--ko-blue), var(--ko-teal));
+  border-radius: 0 50% 50% 0;
 }
 
 .ko-shape-circle {
-    background: radial-gradient(circle at center, var(--ko-pink), var(--ko-magenta));
-    border-radius: 50%;
+  background: radial-gradient(circle at center, var(--ko-pink), var(--ko-magenta));
+  border-radius: 50%;
 }
 
 .ko-shape-quarter {
-    background: var(--ko-deep);
-    border-radius: 0 100% 0 0;
+  background: var(--ko-deep);
+  border-radius: 0 100% 0 0;
 }
 
 .ko-shape-leaf {
-    background: var(--ko-sun);
-    border-radius: 50% 0 50% 0;
+  background: var(--ko-sun);
+  border-radius: 50% 0 50% 0;
 }
 
 .ko-shape-leaf-alt {
-    background: var(--ko-teal);
-    border-radius: 0 50% 0 50%;
+  background: var(--ko-teal);
+  border-radius: 0 50% 0 50%;
 }
 
 /* ---------- Section title ---------- */
 .ko-section-title {
-    font-size: 2rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    margin: 6rem 0 2rem 2rem;
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-    font-family: var(--ko-font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin: 6rem 0 2rem 2rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  font-family: var(--ko-font-display);
 }
 
 .ko-section-title::before {
-    content: '';
-    display: block;
-    width: 20px;
-    height: 20px;
-    background: var(--ko-orange);
-    border-radius: 50% 50% 0 0;
-    flex-shrink: 0;
+  content: '';
+  display: block;
+  width: 20px;
+  height: 20px;
+  background: var(--ko-orange);
+  border-radius: 50% 50% 0 0;
+  flex-shrink: 0;
 }
 
 /* ---------- Product grid ---------- */
 .ko-product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 2px;
-    padding: 0 2rem;
-    margin-bottom: 4rem;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  padding: 0 2rem;
+  margin-bottom: 4rem;
 }
 
 .ko-product-card {
-    background: #fff;
-    padding: 2rem;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    text-align: center;
-    border: 1px solid rgba(0, 0, 0, 0.05);
-    transition: all 0.3s ease;
-    position: relative;
+  background: #fff;
+  padding: 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  transition: all 0.3s ease;
+  position: relative;
 }
 
 .ko-product-card:hover {
-    border-color: var(--ko-magenta);
-    z-index: 2;
+  border-color: var(--ko-magenta);
+  z-index: 2;
 }
 
 .ko-product-visual {
-    width: 120px;
-    height: 120px;
-    margin-bottom: 2rem;
-    position: relative;
+  width: 120px;
+  height: 120px;
+  margin-bottom: 2rem;
+  position: relative;
 }
 
 .ko-product-label {
-    font-family: var(--ko-font-mono);
-    font-size: 0.7rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: #666;
-    margin-bottom: 0.5rem;
+  font-family: var(--ko-font-mono);
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666;
+  margin-bottom: 0.5rem;
 }
 
 .ko-product-name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin: 0 0 1rem 0;
-    line-height: 1.1;
-    font-family: var(--ko-font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 1rem 0;
+  line-height: 1.1;
+  font-family: var(--ko-font-display);
 }
 
 .ko-product-notes {
-    font-family: var(--ko-font-mono);
-    font-size: 0.75rem;
-    color: #777;
-    margin-bottom: 1.5rem;
+  font-family: var(--ko-font-mono);
+  font-size: 0.75rem;
+  color: #777;
+  margin-bottom: 1.5rem;
 }
 
 .ko-btn-geo {
-    display: inline-block;
-    padding: 1rem 2rem;
-    background: var(--ko-text);
-    color: #fff;
-    text-decoration: none;
-    font-family: var(--ko-font-mono);
-    font-size: 0.8rem;
-    text-transform: uppercase;
-    border-radius: 2rem;
-    transition: background 0.3s;
-    border: none;
-    cursor: pointer;
+  display: inline-block;
+  padding: 1rem 2rem;
+  background: var(--ko-text);
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--ko-font-mono);
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  border-radius: 2rem;
+  transition: background 0.3s;
+  border: none;
+  cursor: pointer;
 }
 
 .ko-btn-geo:hover {
-    background: var(--ko-indigo);
+  background: var(--ko-indigo);
 }
 
 /* ---------- Origin map ---------- */
 .ko-origin-map {
-    background: var(--ko-deep);
-    color: #fff;
-    padding: 6rem 2rem;
-    position: relative;
-    overflow: hidden;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4rem;
-    align-items: center;
+  background: var(--ko-deep);
+  color: #fff;
+  padding: 6rem 2rem;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
 }
 
 .ko-map-graphic {
-    width: 400px;
-    height: 400px;
-    background: linear-gradient(to bottom, var(--ko-pink), var(--ko-blue));
-    border-radius: 50%;
-    position: relative;
-    animation: ko-pulse 8s infinite alternate;
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(to bottom, var(--ko-pink), var(--ko-blue));
+  border-radius: 50%;
+  position: relative;
+  animation: ko-pulse 8s infinite alternate;
 }
 
 .ko-map-dot {
-    position: absolute;
-    width: 12px;
-    height: 12px;
-    background: #fff;
-    border-radius: 50%;
-    box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
-    cursor: pointer;
-    transition: transform 0.2s;
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2);
+  cursor: pointer;
+  transition: transform 0.2s;
 }
 
 .ko-map-dot:hover {
-    transform: scale(1.5);
-    background: var(--ko-sun);
+  transform: scale(1.5);
+  background: var(--ko-sun);
 }
 
 .ko-map-content h2 {
-    font-size: 3rem;
-    margin-bottom: 1.5rem;
-    line-height: 1;
-    font-family: var(--ko-font-display);
-    font-weight: 800;
+  font-size: 3rem;
+  margin-bottom: 1.5rem;
+  line-height: 1;
+  font-family: var(--ko-font-display);
+  font-weight: 800;
 }
 
 .ko-map-content p {
-    font-family: var(--ko-font-mono);
-    opacity: 0.8;
-    line-height: 1.6;
-    max-width: 400px;
+  font-family: var(--ko-font-mono);
+  opacity: 0.8;
+  line-height: 1.6;
+  max-width: 400px;
 }
 
 .ko-btn-geo--light {
-    background: #fff;
-    color: var(--ko-deep);
+  background: #fff;
+  color: var(--ko-deep);
 }
 
 .ko-btn-geo--light:hover {
-    background: var(--ko-sun);
-    color: var(--ko-deep);
+  background: var(--ko-sun);
+  color: var(--ko-deep);
 }
 
 @keyframes ko-pulse {
-    0% {
-        transform: scale(1);
-        filter: blur(0px);
-    }
+  0% {
+    transform: scale(1);
+    filter: blur(0px);
+  }
 
-    100% {
-        transform: scale(1.02);
-        filter: blur(2px);
-    }
+  100% {
+    transform: scale(1.02);
+    filter: blur(2px);
+  }
 }
 
 /* ---------- Footer ---------- */
 .ko-footer {
-    padding: 4rem 2rem;
-    border-top: 1px solid rgba(0, 0, 0, 0.1);
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
+  padding: 4rem 2rem;
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
 }
 
 .ko-footer-logo {
-    font-weight: 900;
-    font-size: 1.5rem;
-    letter-spacing: -0.05em;
-    font-family: var(--ko-font-display);
+  font-weight: 900;
+  font-size: 1.5rem;
+  letter-spacing: -0.05em;
+  font-family: var(--ko-font-display);
 }
 
 .ko-footer-links a {
-    display: block;
-    color: var(--ko-text);
-    text-decoration: none;
-    font-family: var(--ko-font-mono);
-    font-size: 0.8rem;
-    margin-bottom: 0.5rem;
-    text-transform: uppercase;
+  display: block;
+  color: var(--ko-text);
+  text-decoration: none;
+  font-family: var(--ko-font-mono);
+  font-size: 0.8rem;
+  margin-bottom: 0.5rem;
+  text-transform: uppercase;
 }
 
 .ko-footer-links a:hover {
-    color: var(--ko-indigo);
+  color: var(--ko-indigo);
 }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 768px) {
-    .ko-hero-grid {
-        grid-template-columns: 1fr 1fr;
-    }
+  .ko-hero-grid {
+    grid-template-columns: 1fr 1fr;
+  }
 
-    .ko-hero-title {
-        font-size: 8vw;
-    }
+  .ko-hero-title {
+    font-size: 8vw;
+  }
 
-    .ko-hero-subtitle {
-        grid-column: 1 / -1;
-    }
+  .ko-hero-subtitle {
+    grid-column: 1 / -1;
+  }
 
-    .ko-product-grid {
-        grid-template-columns: 1fr;
-    }
+  .ko-product-grid {
+    grid-template-columns: 1fr;
+  }
 
-    .ko-layout-frame {
-        grid-template-columns: 1fr;
-    }
+  .ko-layout-frame {
+    grid-template-columns: 1fr;
+  }
 
-    .ko-margin-col {
-        display: none;
-    }
+  .ko-margin-col {
+    display: none;
+  }
 
-    .ko-origin-map {
-        grid-template-columns: 1fr;
-        text-align: center;
-    }
+  .ko-origin-map {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
 
-    .ko-map-graphic {
-        margin: 0 auto;
-        width: 300px;
-        height: 300px;
-    }
+  .ko-map-graphic {
+    margin: 0 auto;
+    width: 300px;
+    height: 300px;
+  }
 
-    .ko-map-content p {
-        margin: 0 auto;
-    }
+  .ko-map-content p {
+    margin: 0 auto;
+  }
 }
