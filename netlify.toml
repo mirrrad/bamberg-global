@@ -6,6 +6,22 @@
   to = "/favicon/favicon.ico?v=2"
   status = 301
 
+# ── kavaru.co ──
+# Serve the Kavaru brand page for all requests from kavaru.co
+# Static assets (CSS/JS/images) are served normally (force=false default)
+[[redirects]]
+  from = "/"
+  to = "/src/pages/kavaru.html"
+  status = 200
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/*"
+  to = "/src/pages/kavaru.html"
+  status = 200
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+# ── bambergglobal.com ──
 # Serve legacy /pages/* to the new structure under /src/pages/*
 [[redirects]]
   from = "/pages/*"
