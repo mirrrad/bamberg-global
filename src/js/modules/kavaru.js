@@ -1,9 +1,9 @@
 /**
- * Kaapi Origin — Interactive behaviour
+ * Kavaru — Interactive behaviour
  * Mouse-move parallax for hero geometric blocks
  */
 
-function initKaapiOrigin() {
+function initKavaru() {
   const shapes = document.querySelectorAll('.ko-geo-block');
 
   if (shapes.length === 0) return;
@@ -20,9 +20,9 @@ function initKaapiOrigin() {
 
 // Initialize when DOM is ready
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', initKaapiOrigin);
+  document.addEventListener('DOMContentLoaded', initKavaru);
 } else {
-  initKaapiOrigin();
+  initKavaru();
 }
 
-export default initKaapiOrigin;
+export default initKavaru;
