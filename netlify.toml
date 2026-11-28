@@ -66,3 +66,9 @@
   for = "/*.{woff,woff2,ttf,eot}"
   [headers.values]
     Cache-Control = "public, max-age=31536000, immutable"
+
+# Allow Zoho Commerce site builder to fetch brand/origin images
+[[headers]]
+  for = "/assets/*"
+  [headers.values]
+    Access-Control-Allow-Origin = "https://commerce.zoho.in"
