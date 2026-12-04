@@ -6,6 +6,11 @@
 (function () {
   'use strict';
 
+  // True on kavaru.co (and on the /kavaru-index.html preview page)
+  const isKavaruSite = () =>
+    /(^|\.)kavaru\.co$/.test(window.location.hostname) ||
+    window.location.pathname.startsWith('/kavaru-index');
+
   // Load component HTML into target element
   const loadComponent = async (componentName, targetId) => {
     try {
@@ -40,6 +45,24 @@
         if (componentName === 'header' && isIndexPage) {
           html = html.replace(/href="index\.html#/g, 'href="#');
           html = html.replace(/href="index\.html"/g, 'href="#"');
+        }
+
+        // kavaru.co: swap in the KAVARU logo and add a Shop link (bambergglobal.com unchanged)
+        if (componentName === 'header' && isKavaruSite()) {
+          html = html
+            .replace(
+              /src="\/assets\/images\/logos\/bamberg-og-logo\.png"/,
+              'src="https://lyra.zohoecommerce.com/60098124143/settings-images/logo-1795854360008.png"'
+            )
+            .replace('alt="Bamberg Global"', 'alt="KAVARU"')
+            .replace('aria-label="Bamberg Global - Home"', 'aria-label="KAVARU - Home"')
+            .replace('class="logo-image"', 'class="logo-image logo-kavaru" style="filter:brightness(0)"')
+            .replace('width="1044"', 'width="800"')
+            .replace('height="239"', 'height="184"')
+            .replace(
+              /(<a href="(?:\/)?#home" class="nav-link" data-nav-link>Home<\/a>\s*<\/li>)/,
+              '$1\n        <li class="nav-item">\n          <a href="/#shop" class="nav-link" data-nav-link>Shop</a>\n        </li>'
+            );
         }
 
         target.innerHTML = html;

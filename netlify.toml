@@ -7,17 +7,116 @@
   status = 301
 
 # ── kavaru.co ──
-# Serve the Kavaru brand page for all requests from kavaru.co
-# Static assets (CSS/JS/images) are served normally (force=false default)
+# Home page = Bamberg site + Shop section + KAVARU logo (kavaru-index.html).
+# Old Zoho store paths move to shop.kavaru.co. Static assets are served normally.
+[[redirects]]
+  from = "/products/*"
+  to = "https://shop.kavaru.co/products/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/collections/*"
+  to = "https://shop.kavaru.co/collections/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/page/*"
+  to = "https://shop.kavaru.co/page/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/categories/*"
+  to = "https://shop.kavaru.co/categories/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/cart"
+  to = "https://shop.kavaru.co/cart"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/checkout"
+  to = "https://shop.kavaru.co/checkout"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/checkout/*"
+  to = "https://shop.kavaru.co/checkout/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/account"
+  to = "https://shop.kavaru.co/account"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/account/*"
+  to = "https://shop.kavaru.co/account/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/signin"
+  to = "https://shop.kavaru.co/signin"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/signup"
+  to = "https://shop.kavaru.co/signup"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/search"
+  to = "https://shop.kavaru.co/search"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/search/*"
+  to = "https://shop.kavaru.co/search/:splat"
+  status = 301
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
 [[redirects]]
   from = "/"
-  to = "/src/pages/kavaru.html"
+  to = "/kavaru-index.html"
   status = 200
+  force = true
+  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
+
+[[redirects]]
+  from = "/index.html"
+  to = "/kavaru-index.html"
+  status = 200
+  force = true
   conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/*"
-  to = "/src/pages/kavaru.html"
+  to = "/kavaru-index.html"
   status = 200
   conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
@@ -45,7 +144,7 @@
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "geolocation=(), microphone=(), camera=()"
     Strict-Transport-Security = "max-age=31536000; includeSubDomains; preload"
-    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org; frame-src 'none';"
+    Content-Security-Policy = "default-src 'self'; script-src 'self' 'unsafe-inline' https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lyra.zohoecommerce.com https://*.tile.openstreetmap.org https://unpkg.com; connect-src 'self' https://*.tile.openstreetmap.org; frame-src 'none';"
 
 [[headers]]
   for = "/*.css"
