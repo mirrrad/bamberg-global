@@ -6,10 +6,8 @@
 (function () {
   'use strict';
 
-  // True on kavaru.co (and on the /kavaru-index.html preview page)
-  const isKavaruSite = () =>
-    /(^|\.)kavaru\.co$/.test(window.location.hostname) ||
-    window.location.pathname.startsWith('/kavaru-index');
+  // KAVARU branding everywhere except a bambergglobal.com host (kept for safety)
+  const isKavaruSite = () => !/(^|\.)bambergglobal\.com$/.test(window.location.hostname);
 
   // Load component HTML into target element
   const loadComponent = async (componentName, targetId) => {

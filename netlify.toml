@@ -6,7 +6,7 @@
   to = "/favicon/favicon.ico?v=2"
   status = 301
 
-# ── kavaru.co ──
+# ── kavaru.co (the only website; bambergglobal.com is email-only) ──
 # Home page = Bamberg site + Shop section + KAVARU logo (kavaru-index.html).
 # Old Zoho store paths move to shop.kavaru.co. Static assets are served normally.
 [[redirects]]
@@ -14,114 +14,92 @@
   to = "https://shop.kavaru.co/products/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/collections/*"
   to = "https://shop.kavaru.co/collections/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/page/*"
   to = "https://shop.kavaru.co/page/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/categories/*"
   to = "https://shop.kavaru.co/categories/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/cart"
   to = "https://shop.kavaru.co/cart"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/checkout"
   to = "https://shop.kavaru.co/checkout"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/checkout/*"
   to = "https://shop.kavaru.co/checkout/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/account"
   to = "https://shop.kavaru.co/account"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/account/*"
   to = "https://shop.kavaru.co/account/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/signin"
   to = "https://shop.kavaru.co/signin"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/signup"
   to = "https://shop.kavaru.co/signup"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/search"
   to = "https://shop.kavaru.co/search"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/search/*"
   to = "https://shop.kavaru.co/search/:splat"
   status = 301
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/"
   to = "/kavaru-index.html"
   status = 200
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
 [[redirects]]
   from = "/index.html"
   to = "/kavaru-index.html"
   status = 200
   force = true
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
 
-[[redirects]]
-  from = "/*"
-  to = "/kavaru-index.html"
-  status = 200
-  conditions = { Host = ["kavaru.co", "www.kavaru.co"] }
-
-# ── bambergglobal.com ──
-# Serve legacy /pages/* to the new structure under /src/pages/*
+# Legacy /pages/* paths map to /src/pages/*
 [[redirects]]
   from = "/pages/*"
   to = "/src/pages/:splat"
@@ -129,8 +107,10 @@
 
 [[redirects]]
   from = "/*"
-  to = "/index.html"
+  to = "/kavaru-index.html"
   status = 200
+
+
 
 [build.environment]
   NODE_VERSION = "18"
