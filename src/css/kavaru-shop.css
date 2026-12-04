@@ -132,3 +132,8 @@
     max-width: 420px;
   }
 }
+
+/* Team: one underline only (styles.css draws a border on both the role paragraph and its link) */
+.team-member p.role {
+  border-bottom: none;
+}
