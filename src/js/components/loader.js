@@ -50,13 +50,13 @@
           html = html
             .replace(
               /src="\/assets\/images\/logos\/bamberg-og-logo\.png"/,
-              'src="https://lyra.zohoecommerce.com/60098124143/settings-images/logo-1795854360008.png"'
+              'src="/assets/images/logos/kavaru-horizontal.svg"'
             )
             .replace('alt="Bamberg Global"', 'alt="KAVARU"')
             .replace('aria-label="Bamberg Global - Home"', 'aria-label="KAVARU - Home"')
-            .replace('class="logo-image"', 'class="logo-image logo-kavaru" style="filter:brightness(0)"')
-            .replace('width="1044"', 'width="800"')
-            .replace('height="239"', 'height="184"')
+            .replace('class="logo-image"', 'class="logo-image logo-kavaru"')
+            .replace('width="1044"', 'width="780"')
+            .replace('height="239"', 'height="186"')
             .replace(
               /(<a href="(?:\/)?#home" class="nav-link" data-nav-link>Home<\/a>\s*<\/li>)/,
               '$1\n        <li class="nav-item">\n          <a href="/#shop" class="nav-link" data-nav-link>Shop</a>\n        </li>'

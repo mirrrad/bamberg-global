@@ -117,10 +117,9 @@
   margin: 2rem auto 0;
 }
 
-/* KAVARU logo in the shared header (white source logo shown dark on the light navbar) */
+/* KAVARU logo in the shared header */
 .logo-image.logo-kavaru {
-  filter: brightness(0);
-  max-height: 44px;
+  max-height: 52px;
 }
 
 @media (width <= 768px) {
