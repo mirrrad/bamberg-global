@@ -82,6 +82,13 @@
     border-radius: 999px;
     padding: 0 1rem;
   }
+  /* Header logo: same olive SVG as kavaru.co (swapped in by Footer Code; content: hides the old PNG at once) */
+  html body header.header-bar img.logo-height {
+    content: url('https://kavaru.co/assets/images/logos/kavaru-horizontal-olive.svg');
+    height: 48px !important;
+    width: auto !important;
+    max-width: 220px;
+  }
   html body #desktopSearchIcon,
   html body #searchIcon,
   html body #profileIcon {
@@ -164,5 +171,10 @@
     .kv-footer .footer-content {
       grid-template-columns: 1fr;
     }
+  }
+  /* Add to bag: olive like kavaru.co buttons */
+  html body button[data-add-to-cart] {
+    background: #384026 !important;
+    color: #fef9e3 !important;
   }
 </style>
