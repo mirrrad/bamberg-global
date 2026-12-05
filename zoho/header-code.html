@@ -238,3 +238,21 @@
     color: #fef9e3 !important;
   }
 </style>
+
+<!-- Kavaru: desktop nav right-aligned next to Cart, like kavaru.co (Dec 2026) -->
+<style>
+  @media (min-width: 1024px) {
+    html body header.header-bar nav.absolute.left-1\/2 {
+      position: static !important;
+      transform: none !important;
+      left: auto !important;
+      margin-left: auto !important;
+      pointer-events: auto !important;
+      flex: 0 0 auto !important;
+    }
+    html body header.header-bar nav.lg\:justify-end {
+      flex: 0 0 auto !important;
+      margin-left: 28px !important;
+    }
+  }
+</style>
