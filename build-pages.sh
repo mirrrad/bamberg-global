@@ -8,6 +8,7 @@ rm -rf dist && mkdir dist
 cp -R assets src dist/
 [ -d favicon ] && cp -R favicon dist/ || true
 for f in *.png *.ico *.webmanifest robots.txt sitemap.xml; do [ -f "$f" ] && cp "$f" dist/; done
+cp assets/images/favicons/favicon.ico dist/favicon.ico
 cp kavaru-index.html dist/index.html
 cp -R src/pages dist/pages
 cp github-pages/404.html dist/404.html
