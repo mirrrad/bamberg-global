@@ -1,3 +1,28 @@
+<!-- Kavaru: shop home (/ and /home) goes to the main site (Dec 2026).
+     Zoho's 301 Redirect setting only allows internal destinations, so this is done in script. -->
+<script>
+  (function () {
+    if (window.top !== window.self) return;
+    var H = 'https://kavaru.co/';
+    var p = location.pathname.replace(/\/+$/, '');
+    if ((p === '' || p === '/home') && location.hostname === 'shop.kavaru.co') {
+      location.replace(H);
+      return;
+    }
+    function fix() {
+      document
+        .querySelectorAll(
+          'a[href="/"],a[href="/home"],a[href="https://shop.kavaru.co"],a[href="https://shop.kavaru.co/"],a[href="https://shop.kavaru.co/home"]'
+        )
+        .forEach(function (a) {
+          a.href = H;
+        });
+    }
+    if (document.readyState !== 'loading') fix();
+    else document.addEventListener('DOMContentLoaded', fix);
+    new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
+  })();
+</script>
 <!-- KAVARU brand layer for shop.kavaru.co. Source: github.com/mirrrad/bamberg-global zoho/header-code.html -->
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

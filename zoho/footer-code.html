@@ -110,29 +110,3 @@
     display: none !important;
   }
 </style>
-
-<!-- Kavaru: shop home goes to the main site (Dec 2026).
-     Zoho's 301 Redirect setting only allows internal destinations, so this is done in script. -->
-<script>
-  (function () {
-    if (window.top !== window.self) return;
-    var H = 'https://kavaru.co/';
-    var p = location.pathname.replace(/\/+$/, '');
-    if ((p === '' || p === '/home') && location.hostname === 'shop.kavaru.co') {
-      location.replace(H);
-      return;
-    }
-    function fix() {
-      document
-        .querySelectorAll(
-          'a[href="/"],a[href="/home"],a[href="https://shop.kavaru.co"],a[href="https://shop.kavaru.co/"],a[href="https://shop.kavaru.co/home"]'
-        )
-        .forEach(function (a) {
-          a.href = H;
-        });
-    }
-    if (document.readyState !== 'loading') fix();
-    else document.addEventListener('DOMContentLoaded', fix);
-    new MutationObserver(fix).observe(document.documentElement, { childList: true, subtree: true });
-  })();
-</script>
