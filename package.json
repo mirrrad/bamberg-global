@@ -1,7 +1,7 @@
 {
   "name": "bamberg-global",
   "version": "1.0.0",
-  "description": "KAVARU website (www.kavaru.co), by Bamberg Global Private Limited",
+  "description": "KAVARU website (kavaru.co), by Bamberg Global Private Limited",
   "private": true,
   "scripts": {
     "lint": "eslint . --ext .js --ignore-path .gitignore",

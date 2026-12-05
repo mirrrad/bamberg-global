@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>KAVARU</title>
+    <script>
+      // Old Zoho store paths now live on shop.kavaru.co; anything else goes home.
+      (function () {
+        var p = location.pathname;
+        var shop =
+          /^\/(products|collections|page|categories|checkout|account|search)(\/|$)|^\/(cart|signin|signup)\/?$/;
+        if (shop.test(p)) {
+          location.replace('https://shop.kavaru.co' + p + location.search + location.hash);
+        } else if (p === '/favicon.ico') {
+          location.replace('/assets/images/favicons/favicon.ico');
+        } else {
+          location.replace('/');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <p>Redirecting to <a href="https://kavaru.co/">kavaru.co</a>…</p>
+  </body>
+</html>
