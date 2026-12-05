@@ -1,3 +1,38 @@
+<!-- Kavaru favicon: same icon as kavaru.co (Dec 2026) -->
+<link
+  rel="icon"
+  type="image/svg+xml"
+  href="https://kavaru.co/assets/images/favicons/favicon.svg?v=2"
+  class="kv-favicon"
+/>
+<link
+  rel="icon"
+  type="image/png"
+  sizes="96x96"
+  href="https://kavaru.co/assets/images/favicons/favicon-96x96.png?v=2"
+  class="kv-favicon"
+/>
+<link
+  rel="apple-touch-icon"
+  sizes="180x180"
+  href="https://kavaru.co/assets/images/favicons/apple-touch-icon.png?v=2"
+  class="kv-favicon"
+/>
+<script>
+  (function () {
+    function f() {
+      document
+        .querySelectorAll(
+          'link[rel~="icon"]:not(.kv-favicon),link[rel="apple-touch-icon"]:not(.kv-favicon)'
+        )
+        .forEach(function (l) {
+          l.remove();
+        });
+    }
+    f();
+    document.addEventListener('DOMContentLoaded', f);
+  })();
+</script>
 <!-- Kavaru: shop home (/ and /home) goes to the main site (Dec 2026).
      Zoho's 301 Redirect setting only allows internal destinations, so this is done in script. -->
 <script>
