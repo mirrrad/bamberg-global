@@ -1,0 +1,85 @@
+<!-- KAVARU footer for shop.kavaru.co: swaps Zoho's footer for the kavaru.co one. Source: zoho/footer-code.html -->
+<template id="kv-footer-tpl">
+  <div class="kv-container">
+    <div class="footer-content">
+      <div class="footer-section kv-footer-brand">
+        <a href="https://kavaru.co/" aria-label="KAVARU - Home">
+          <img
+            src="https://kavaru.co/assets/images/logos/kavaru-horizontal-ivory.svg"
+            alt="KAVARU"
+            width="780"
+            height="186"
+            class="kv-footer-logo"
+            loading="lazy"
+          />
+        </a>
+        <ul>
+          <li><a href="https://wa.me/918848421012">WhatsApp +91 88484 21012</a></li>
+          <li><a href="mailto:contact@bambergglobal.com">contact@bambergglobal.com</a></li>
+          <li><a href="https://www.instagram.com/kavaru.co">Instagram @kavaru.co</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Shop</h4>
+        <ul>
+          <li><a href="https://shop.kavaru.co/collections/all-products">All coffee</a></li>
+          <li>
+            <a href="https://shop.kavaru.co/products/naga-arabica-medium-roast"
+              >Naga Arabica, Medium</a
+            >
+          </li>
+          <li>
+            <a href="https://shop.kavaru.co/products/naga-arabica-light-medium-roast"
+              >Naga Arabica, Light-Medium</a
+            >
+          </li>
+          <li><a href="https://shop.kavaru.co/cart">Cart</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>About</h4>
+        <ul>
+          <li><a href="https://kavaru.co/#about">Our Story</a></li>
+          <li><a href="https://kavaru.co/#values">Values</a></li>
+          <li><a href="https://kavaru.co/#growers">Origins</a></li>
+          <li><a href="https://kavaru.co/#team">Team</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>Help &amp; Policies</h4>
+        <ul>
+          <li><a href="https://kavaru.co/#contact">Contact Us</a></li>
+          <li><a href="https://shop.kavaru.co/page/shipping-policy">Shipping Policy</a></li>
+          <li><a href="https://shop.kavaru.co/page/refund-policy">Refund &amp; Cancellation</a></li>
+          <li>
+            <a href="https://shop.kavaru.co/page/terms-and-conditions">Terms &amp; Conditions</a>
+          </li>
+          <li><a href="https://shop.kavaru.co/page/privacy-policy">Privacy Policy</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>
+        CIN: U10790KL2025PTC097843 <span class="footer-separator">|</span> GSTIN: 32AAOCB0337L1ZP
+        <span class="footer-separator">|</span> FSSAI: 21326157000012
+      </p>
+      <p>
+        &copy; 2026 Bamberg Global Private Limited. KAVARU is a brand of Bamberg Global Private
+        Limited.
+      </p>
+    </div>
+  </div>
+</template>
+<script>
+  (function () {
+    function swap() {
+      var f = document.getElementById('section-section_footer');
+      var t = document.getElementById('kv-footer-tpl');
+      if (!f || !t || f.classList.contains('kv-footer')) return;
+      f.classList.add('kv-footer');
+      f.innerHTML = t.innerHTML;
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap);
+    else swap();
+  })();
+</script>

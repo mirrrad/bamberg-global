@@ -1,0 +1,168 @@
+<!-- KAVARU brand layer for shop.kavaru.co. Source: github.com/mirrrad/bamberg-global zoho/header-code.html -->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@300;400;500;600&display=swap"
+/>
+<style id="kv-brand">
+  html:root {
+    --kv-olive: #384026;
+    --kv-olive-dark: #2a301c;
+    --kv-orange: #dc8c4d;
+    --kv-ivory: #fef9e3;
+    --kv-ink: #0e0e0e;
+    --primary-font: Nohemi, Outfit;
+    --secondary-font: Inter;
+    --background-color-primary: #fef9e3;
+    --background-color: #fef9e3;
+    --background-color-secondary: #384026;
+    --btn-primary-color: #384026;
+    --btn-primary-text-color: #fef9e3;
+    --btn-primary-hover-color: #dc8c4d;
+    --btn-primary-hover-text-color: #0e0e0e;
+    --btn-secondary-hover-color: #384026;
+    --btn-tertiary-hover-color: #384026;
+    --btn-border-color: #384026;
+    --border-color-primary: #ece5c8;
+    --border-color: #ece5c8;
+    --border-color-secondary: #ddd5b4;
+    --heading-text-color: #1f2214;
+    --color-heading: #1f2214;
+    --color-primary: #1f2214;
+    --body-text-color: #2c3120;
+    --color-text: #2c3120;
+  }
+  html body {
+    background-color: #fef9e3;
+    font-family:
+      Inter,
+      -apple-system,
+      system-ui,
+      sans-serif;
+    font-weight: 300;
+  }
+  html body h1,
+  html body h2,
+  html body h3,
+  html body h4,
+  html body .primary-font,
+  html body [class*='heading'] {
+    font-family: Nohemi, Outfit, system-ui, sans-serif !important;
+    font-weight: 400;
+    letter-spacing: -0.01em;
+  }
+  /* Announcement strip */
+  html body #header-announcement-bar,
+  html body #header-announcement-bar * {
+    background: #384026 !important;
+    color: #fef9e3 !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-size: 0.85rem;
+  }
+  /* Header: ivory bar, olive links, orange hover, Cart as an outlined pill */
+  html body header.header-bar {
+    background: #fef9e3 !important;
+    color: #384026 !important;
+    border-bottom: 1px solid #ece5c8;
+  }
+  html body header.header-bar a,
+  html body header.header-bar button {
+    color: #384026 !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-weight: 500;
+    letter-spacing: 0.02em;
+  }
+  html body header.header-bar a:hover {
+    color: #dc8c4d !important;
+    text-shadow: none !important;
+  }
+  html body header.header-bar a[href$='/cart'] {
+    border: 1.5px solid #384026;
+    border-radius: 999px;
+    padding: 0 1rem;
+  }
+  html body #desktopSearchIcon,
+  html body #searchIcon,
+  html body #profileIcon {
+    display: none !important;
+  }
+  /* Footer (replaced by the kavaru.co footer in Footer Code) */
+  html body footer#section-section_footer.kv-footer {
+    background: #384026 !important;
+    color: #fef9e3;
+    padding: 4rem 0 1.5rem;
+    font-family: Inter, system-ui, sans-serif;
+    font-weight: 300;
+  }
+  .kv-footer .kv-container {
+    max-width: 1160px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .kv-footer .footer-content {
+    display: grid;
+    grid-template-columns: 1.4fr repeat(3, 1fr);
+    gap: 2rem 3rem;
+    margin-bottom: 2.25rem;
+  }
+  .kv-footer h4 {
+    font:
+      500 0.8rem/1.4 Inter,
+      system-ui,
+      sans-serif !important;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #dc8c4d;
+    margin: 0 0 0.9rem;
+  }
+  .kv-footer ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .kv-footer li {
+    margin-bottom: 0.35rem;
+    font-size: 0.95rem;
+    line-height: 1.8;
+  }
+  .kv-footer a {
+    color: rgb(254 249 227 / 88%) !important;
+    text-decoration: none;
+  }
+  .kv-footer a:hover {
+    color: #dc8c4d !important;
+  }
+  .kv-footer .kv-footer-logo {
+    display: block;
+    width: 180px;
+    height: auto;
+    margin-bottom: 1.25rem;
+  }
+  .kv-footer .footer-bottom {
+    border-top: 1px solid rgb(254 249 227 / 18%);
+    padding-top: 2rem;
+    text-align: center;
+  }
+  .kv-footer .footer-bottom p {
+    color: rgb(254 249 227 / 75%);
+    font-size: 0.82rem;
+    margin: 0 0 0.4rem;
+  }
+  .kv-footer .footer-content {
+    text-align: left;
+  }
+  .kv-footer > .kv-ig {
+    display: none !important;
+  }
+  @media (max-width: 900px) {
+    .kv-footer .footer-content {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (max-width: 560px) {
+    .kv-footer .footer-content {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

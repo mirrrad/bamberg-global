@@ -1,0 +1,197 @@
+/*
+ * KAVARU brand layer (Red10x brand pack, Nov 2026).
+ * Loaded last on every kavaru.co page. The same tokens are used in the
+ * shop.kavaru.co Header Code so both sites look the same.
+ * html:root beats the plain :root in styles.css, which loads async.
+ */
+html:root {
+  --kv-olive: #384026;
+  --kv-olive-dark: #2a301c;
+  --kv-orange: #dc8c4d;
+  --kv-blue: #4bafda;
+  --kv-ink: #0e0e0e;
+  --kv-gold: #a37c00;
+  --kv-ivory: #fef9e3;
+  --kv-grey: #dbdbdb;
+
+  --color-primary: var(--kv-olive);
+  --color-primary-hover: var(--kv-olive-dark);
+  --color-primary-light: #5d6a40;
+  --color-text-primary: #1f2214;
+  --color-text-secondary: #2c3120;
+  --color-bg-lightest: var(--kv-ivory);
+  --color-bg-lighter: #fffcef;
+  --color-border-light: #ece5c8;
+  --color-border-lighter: #ddd5b4;
+  --color-email: var(--kv-orange);
+  --color-email-hover: #c97a3c;
+
+  /* Nohemi is the brand header font; Outfit stands in until a Nohemi web licence is in place. */
+  --font-serif: Nohemi, Outfit, system-ui, sans-serif;
+  --font-sans: Inter, -apple-system, 'SF Pro Text', system-ui, 'Segoe UI', sans-serif;
+  --font-accent: Inter, -apple-system, 'SF Pro Text', system-ui, sans-serif;
+}
+
+html body {
+  font-family: var(--font-sans);
+  font-weight: 300;
+  background-color: var(--kv-ivory);
+}
+
+html body h1,
+html body h2,
+html body h3,
+html body h4 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+html body strong,
+html body b,
+html body .btn-primary,
+html body .btn-secondary,
+html body .btn-outline,
+html body .nav-link,
+html body .eyebrow {
+  font-weight: 500;
+}
+
+/* Announcement strip */
+html body .kv-announce {
+  background: var(--kv-olive);
+  color: var(--kv-ivory);
+  text-align: center;
+  font: 400 0.85rem/1 var(--font-sans);
+  letter-spacing: 0.02em;
+  padding: 0.6rem 1rem;
+}
+
+html body .kv-announce a {
+  color: var(--kv-ivory);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  margin-left: 0.35rem;
+}
+
+/* Header */
+html body .navbar {
+  background-color: var(--kv-ivory);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+html body .logo-image.logo-kavaru {
+  max-height: 52px;
+}
+
+html body .nav-link {
+  font-family: var(--font-sans);
+  color: var(--kv-olive);
+  font-size: 0.98rem;
+  letter-spacing: 0.02em;
+}
+
+html body .nav-link:hover {
+  color: var(--kv-orange);
+}
+
+html body .nav-link::after {
+  background-color: var(--kv-orange);
+}
+
+html body .nav-link-cart {
+  border: 1.5px solid var(--kv-olive);
+  border-radius: 999px;
+  padding: 0.2rem 1rem;
+  min-height: 34px;
+}
+
+html body .nav-link-cart::after {
+  display: none;
+}
+
+html body .nav-link-cart:hover {
+  background: var(--kv-olive);
+  color: var(--kv-ivory);
+}
+
+html body .dropdown-menu {
+  background: var(--kv-ivory);
+}
+
+/* Buttons: olive, orange on hover */
+html body .btn-primary {
+  background-color: var(--kv-olive);
+  border-color: var(--kv-olive);
+  color: var(--kv-ivory);
+}
+
+html body .btn-primary:hover {
+  background-color: var(--kv-orange);
+  border-color: var(--kv-orange);
+  color: var(--kv-ink);
+}
+
+/* Footer */
+html body .footer.kv-footer {
+  background-color: var(--kv-olive);
+  color: var(--kv-ivory);
+  padding: 4rem 0 1.5rem;
+}
+
+html body .kv-footer .footer-content {
+  grid-template-columns: 1.4fr repeat(3, 1fr);
+  gap: 2rem 3rem;
+}
+
+html body .kv-footer .footer-section h4 {
+  font-family: var(--font-sans);
+  font-weight: 500;
+  font-size: 0.8rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--kv-orange);
+}
+
+html body .kv-footer .footer-section ul li {
+  margin-bottom: 0.35rem;
+  font-size: 0.95rem;
+}
+
+html body .kv-footer .footer-section ul li a,
+html body .kv-footer .footer-section:last-child ul li a {
+  color: rgb(254 249 227 / 88%);
+  font-weight: 300;
+}
+
+html body .kv-footer .footer-section ul li a:hover {
+  color: var(--kv-orange);
+}
+
+html body .kv-footer-logo {
+  display: block;
+  width: 180px;
+  height: auto;
+  margin-bottom: 1.25rem;
+}
+
+html body .kv-footer .footer-bottom {
+  border-top-color: rgb(254 249 227 / 18%);
+}
+
+html body .kv-footer .footer-bottom p {
+  color: rgb(254 249 227 / 75%);
+  font-size: 0.82rem;
+}
+
+@media (width <= 900px) {
+  html body .kv-footer .footer-content {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (width <= 560px) {
+  html body .kv-footer .footer-content {
+    grid-template-columns: 1fr;
+  }
+}

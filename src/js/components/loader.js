@@ -6,9 +6,6 @@
 (function () {
   'use strict';
 
-  // KAVARU branding everywhere except a bambergglobal.com host (kept for safety)
-  const isKavaruSite = () => !/(^|\.)bambergglobal\.com$/.test(window.location.hostname);
-
   // Load component HTML into target element
   const loadComponent = async (componentName, targetId) => {
     try {
@@ -43,24 +40,6 @@
         if (componentName === 'header' && isIndexPage) {
           html = html.replace(/href="index\.html#/g, 'href="#');
           html = html.replace(/href="index\.html"/g, 'href="#"');
-        }
-
-        // kavaru.co: swap in the KAVARU logo and add a Shop link (bambergglobal.com unchanged)
-        if (componentName === 'header' && isKavaruSite()) {
-          html = html
-            .replace(
-              /src="\/assets\/images\/logos\/bamberg-og-logo\.png"/,
-              'src="/assets/images/logos/kavaru-horizontal.svg"'
-            )
-            .replace('alt="Bamberg Global"', 'alt="KAVARU"')
-            .replace('aria-label="Bamberg Global - Home"', 'aria-label="KAVARU - Home"')
-            .replace('class="logo-image"', 'class="logo-image logo-kavaru"')
-            .replace('width="1044"', 'width="780"')
-            .replace('height="239"', 'height="186"')
-            .replace(
-              /(<a href="(?:\/)?#home" class="nav-link" data-nav-link>Home<\/a>\s*<\/li>)/,
-              '$1\n        <li class="nav-item">\n          <a href="/#shop" class="nav-link" data-nav-link>Shop</a>\n        </li>'
-            );
         }
 
         target.innerHTML = html;
