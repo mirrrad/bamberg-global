@@ -1,0 +1,179 @@
+<!-- KAVARU: elegant product page (kv-pdp). Appended to the END of Zoho Footer Code. Source: zoho/product-page.html -->
+<style id="kv-pdp">
+  .product-details{padding-top:28px}
+  @media(min-width:1024px){
+    .product-details .page-max-width>.flex{gap:72px !important}
+    .product-details .page-max-width>.flex>div:last-child{position:sticky;top:110px}
+  }
+  .product-details__stage{background:#f4ecca;border-radius:0 !important}
+  .product-details__thumbs{gap:12px !important}
+  .product-details__thumb{background:#f4ecca !important;border:1px solid transparent !important;border-radius:0 !important;opacity:.65;transition:opacity .2s,border-color .2s}
+  .product-details__thumb.is-selected,.product-details__thumb:hover{opacity:1;border-color:#384026 !important}
+  .product-details__nav{background:rgb(254 249 227 / 92%) !important;color:#384026 !important;box-shadow:0 1px 8px rgb(14 14 14 / 12%)}
+  .product-details nav[aria-label=Breadcrumb]{display:none !important}
+  .kv-eyebrow-pdp,.kv-story p.kv-eyebrow-pdp{margin:0;font:600 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#dc8c4d}
+  html body .product-details h1{font-size:clamp(34px,4vw,54px) !important;line-height:1.04 !important;color:#384026 !important;letter-spacing:-.02em}
+  .product-details h1 .kv-h1-sub{display:block;margin-top:14px;font:500 13px/1.5 Inter,system-ui,sans-serif !important;letter-spacing:.16em;text-transform:uppercase;color:#a37c00}
+  html body .product-details__short-description{color:#2c3120 !important;font-style:normal !important;text-transform:none !important;font-family:Inter,system-ui,sans-serif !important;font-weight:300 !important;font-size:16px !important;line-height:1.65 !important;max-width:46ch}
+  .kv-notes{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+  .kv-notes-label{width:100%;font:500 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a37c00;margin-bottom:2px}
+  .kv-notes span:not(.kv-notes-label){border:1px solid rgb(56 64 38 / 28%);color:#384026;padding:6px 14px;border-radius:999px;font:400 13px/1.3 Inter,system-ui,sans-serif;text-transform:capitalize}
+  html body .product-details .currentPrice{font-family:Nohemi,Outfit,system-ui,sans-serif !important;font-size:34px !important;color:#384026 !important}
+  .kv-price-note{margin:6px 0 0;font:300 13px/1.4 Inter,system-ui,sans-serif;color:#6b6f5a}
+  html body .product-details [data-add-to-cart]{background:#384026 !important;color:#fef9e3 !important;border-radius:0 !important;letter-spacing:.16em;font-size:13px !important;transition:background .2s}
+  html body .product-details [data-add-to-cart]:hover{background:#dc8c4d !important;color:#0e0e0e !important}
+  html body .kv-wa-btn[data-kv=pdp]{background:transparent !important;color:#384026 !important;border:1px solid #384026 !important;letter-spacing:.16em;font-size:13px;font-weight:500;transition:background .2s,color .2s}
+  html body .kv-wa-btn[data-kv=pdp] svg{fill:#25D366}
+  html body .kv-wa-btn[data-kv=pdp]:hover{background:#384026 !important;color:#fef9e3 !important;opacity:1}
+  .product-details__qty{border-color:rgb(56 64 38 / 35%) !important;border-radius:0 !important}
+  .kv-trust{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px;padding-top:22px;border-top:1px solid #ece5c8}
+  .kv-trust div{display:flex;gap:10px;align-items:flex-start;font:400 12.5px/1.45 Inter,system-ui,sans-serif;color:#2c3120}
+  .kv-trust svg{width:20px;height:20px;flex:none;fill:none;stroke:#dc8c4d;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+  .kv-hide{display:none !important}
+  .kv-story{background:#f4ecca;padding:88px 24px;margin-top:88px}
+  .kv-story-in{max-width:1160px;margin:0 auto;display:grid;grid-template-columns:1.1fr 1fr;gap:80px;align-items:start}
+  html body .kv-story h2{margin:14px 0 22px;font-size:clamp(28px,3.4vw,42px) !important;line-height:1.12;color:#384026 !important}
+  .kv-story p{margin:0 0 1em;font:300 16.5px/1.75 Inter,system-ui,sans-serif;color:#2c3120}
+  .kv-story .kv-care{margin-top:28px;padding-top:22px;border-top:1px solid rgb(56 64 38 / 18%);font-size:13.5px;color:#5b6147}
+  .kv-specs{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:18px;border-top:1px solid rgb(56 64 38 / 18%)}
+  .kv-specs div{padding:16px 0;border-bottom:1px solid rgb(56 64 38 / 18%)}
+  .kv-specs span{display:block;margin-bottom:4px;font:500 11px/1.4 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#a37c00}
+  .kv-specs b{font:400 17px/1.35 Nohemi,Outfit,system-ui,sans-serif;color:#384026}
+  @media(max-width:1023px){
+    .kv-story{padding:56px 20px;margin-top:56px}
+    .kv-story-in{grid-template-columns:1fr;gap:40px}
+  }
+  @media(max-width:520px){
+    .kv-trust{grid-template-columns:1fr;gap:12px}
+    html body .product-details [data-add-to-cart],html body .kv-wa-btn[data-kv=pdp]{letter-spacing:.06em;font-size:12.5px !important}
+  }
+</style>
+<script>
+  (function () {
+    var ICONS = {
+      truck: '<path d="M3 6h11v10H3z"/><path d="M14 9h4l3 3v4h-7"/><circle cx="7" cy="17.5" r="1.8"/><circle cx="17" cy="17.5" r="1.8"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      chat: '<path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/>',
+    };
+    function svg(n) {
+      return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[n] + '</svg>';
+    }
+    function el(tag, cls, html) {
+      var e = document.createElement(tag);
+      if (cls) e.className = cls;
+      if (html != null) e.innerHTML = html;
+      return e;
+    }
+    function esc(s) {
+      return String(s).replace(/[&<>"]/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+      });
+    }
+    function parse(html) {
+      var d = document.createElement('div');
+      d.innerHTML = html || '';
+      var lines = (d.innerText || d.textContent || '')
+        .split(/\n+/)
+        .map(function (s) { return s.trim(); })
+        .filter(Boolean);
+      if (lines.length < 2) {
+        lines = [];
+        d.querySelectorAll('div,p').forEach(function (x) {
+          var t = x.textContent.trim();
+          if (t && !x.querySelector('div,p')) lines.push(t);
+        });
+      }
+      var out = { facts: [], story: [], care: [], notes: '' };
+      var seenFact = false;
+      lines.forEach(function (l) {
+        var m = l.match(/^([A-Za-z][A-Za-z ]{1,20}):\s*(.+)$/);
+        if (m) {
+          seenFact = true;
+          if (/tasting notes/i.test(m[1])) out.notes = m[2];
+          else out.facts.push([m[1], m[2]]);
+        } else (seenFact ? out.care : out.story).push(l);
+      });
+      return out;
+    }
+    function fact(facts, key) {
+      for (var i = 0; i < facts.length; i++) if (facts[i][0].toLowerCase() === key) return facts[i][1];
+      return '';
+    }
+    function build() {
+      var main = document.querySelector('#section-section_main[data-product-detail-page]');
+      var p = window.product_data;
+      if (!main || !p || main.classList.contains('kv-pdp')) return;
+      var h1 = main.querySelector('h1');
+      var price = main.querySelector('[data-ru-price-wrap]');
+      if (!h1 || !price) return;
+      main.classList.add('kv-pdp');
+      var info = parse(p.description);
+      var origin = fact(info.facts, 'origin');
+      var region = origin ? origin.split(',').pop().trim() : '';
+
+      // Eyebrow + split title (h1 text stays the same for SEO)
+      h1.parentNode.insertBefore(
+        el('p', 'kv-eyebrow-pdp', 'Single origin' + (region ? ' &middot; ' + esc(region) : '')),
+        h1
+      );
+      var t = h1.textContent.trim();
+      var i = t.search(/\s[–-]\s/);
+      if (i > 0) h1.innerHTML = esc(t.slice(0, i)) + ' <span class="kv-h1-sub">' + esc(t.slice(i + 3)) + '</span>';
+
+      // Short description: drop the repeated tasting-notes sentence; show notes as chips
+      var sd = main.querySelector('.product-details__short-description');
+      var notes = info.notes;
+      if (sd) {
+        var m = sd.textContent.match(/tasting notes:\s*([^.]+)/i);
+        if (!notes && m) notes = m[1];
+        if (notes) sd.textContent = sd.textContent.replace(/\s*tasting notes:[^.]*\.?/i, '').trim();
+      }
+      if (notes) {
+        var chips = el('div', 'kv-notes', '<span class="kv-notes-label">Tasting notes</span>');
+        notes.split(/,|\band\b/).forEach(function (n) {
+          n = n.trim();
+          if (n) chips.appendChild(el('span', '', esc(n)));
+        });
+        (sd ? sd.parentNode : price.parentNode).appendChild(chips);
+      }
+      price.appendChild(el('p', 'kv-price-note', 'Incl. GST &middot; Free shipping across India'));
+
+      // Trust row under the buy buttons
+      var buy = main.querySelector('[data-quantity]');
+      if (buy) {
+        var tr = el('div', 'kv-trust');
+        tr.innerHTML =
+          '<div>' + svg('truck') + '<span>Free shipping across India</span></div>' +
+          '<div>' + svg('clock') + '<span>Ships within 2 working days</span></div>' +
+          '<div>' + svg('chat') + '<span>Order on WhatsApp, pay by UPI</span></div>';
+        buy.appendChild(tr);
+      }
+
+      // Origin story + specs, replacing the Description accordion
+      var acc = document.querySelector('section.product-info[data-product-info]');
+      if (info.story.length || info.facts.length) {
+        var specs = info.facts
+          .map(function (f) { return '<div><span>' + esc(f[0]) + '</span><b>' + esc(f[1]) + '</b></div>'; })
+          .join('');
+        var s = el('section', 'kv-story');
+        s.innerHTML =
+          '<div class="kv-story-in"><div>' +
+          '<p class="kv-eyebrow-pdp">The Origin Story</p>' +
+          '<h2>' + (origin ? 'From ' + esc(origin) + '.' : 'From where it begins.') + '</h2>' +
+          info.story.map(function (x) { return '<p>' + esc(x) + '</p>'; }).join('') +
+          (info.care.length ? '<p class="kv-care">' + info.care.map(esc).join(' ') + '</p>' : '') +
+          '</div><div><p class="kv-eyebrow-pdp">The Details</p><div class="kv-specs">' + specs + '</div></div></div>';
+        var host = main.closest('section.section') || main;
+        host.parentNode.insertBefore(s, host.nextSibling);
+        if (acc) {
+          var accHost = acc.closest('section.section') || acc;
+          accHost.classList.add('kv-hide');
+          acc.classList.add('kv-hide');
+        }
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+    else build();
+    window.addEventListener('load', build);
+  })();
+</script>
