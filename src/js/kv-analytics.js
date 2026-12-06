@@ -11,7 +11,7 @@
   'use strict';
 
   const GA_ID = 'G-5XF7QHN7NQ';
-  const META_PIXEL_ID = ''; // Set when the Meta Pixel exists.
+  const META_PIXEL_ID = '1710790467342989'; // Meta dataset "Kavaru website and shop"
   const PRIVACY_URL = 'https://shop.kavaru.co/page/privacy-policy';
   const COOKIE = 'kv_consent';
 
