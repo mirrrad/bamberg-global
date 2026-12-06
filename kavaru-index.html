@@ -30,6 +30,8 @@
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Kavaru" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="Kavaru — Single-Origin Indian Coffee" />
     <meta
       property="og:description"
@@ -37,6 +39,9 @@
     />
     <meta property="og:url" content="https://kavaru.co/" />
     <meta property="og:image" content="https://kavaru.co/assets/images/logos/kavaru-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kavaru" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -1048,58 +1053,51 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Bamberg Global Private Limited",
-        "url": "https://kavaru.co",
-        "logo": "https://kavaru.co/assets/images/logos/kavaru-og.png",
-        "description": "Kavaru single-origin Indian coffee, marketed by Bamberg Global Private Limited.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Thuravoor",
-          "addressRegion": "Alappuzha",
-          "addressCountry": "IN"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+91-88484-21012",
-          "contactType": "Customer Service",
-          "email": "contact@bambergglobal.com"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/bamberg-global",
-          "https://www.instagram.com/kavaru.co"
-        ],
-        "foundingDate": "2025",
-        "legalName": "Bamberg Global Private Limited",
-        "taxID": "GSTIN: 32AAOCB0337L1ZP",
-        "identifier": {
-          "@type": "PropertyValue",
-          "name": "CIN",
-          "value": "U10790KL2025PTC097843"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "Kavaru",
-        "image": "https://kavaru.co/assets/images/logos/kavaru-og.png",
-        "description": "Single-origin Indian coffee, roasted in small batches.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Thuravoor",
-          "addressRegion": "Alappuzha",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "9.757629019099083",
-          "longitude": "76.31779143641334"
-        },
-        "url": "https://kavaru.co",
-        "telephone": "+91-88484-21012",
-        "priceRange": "$$"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kavaru.co/#organization",
+            "name": "Kavaru",
+            "legalName": "Bamberg Global Private Limited",
+            "url": "https://kavaru.co/",
+            "logo": "https://kavaru.co/assets/images/logos/kavaru-og.png",
+            "description": "Single-origin Indian coffee, roasted in small batches.",
+            "foundingDate": "2025-10-14",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "4/123A, Sreenivasam, NH66",
+              "addressLocality": "Thuravoor",
+              "addressRegion": "Kerala",
+              "postalCode": "688532",
+              "addressCountry": "IN"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-88484-21012",
+              "contactType": "customer service",
+              "email": "contact@bambergglobal.com",
+              "areaServed": "IN"
+            },
+            "sameAs": [
+              "https://www.instagram.com/kavaru.co",
+              "https://www.linkedin.com/company/bamberg-global/"
+            ],
+            "vatID": "32AAOCB0337L1ZP",
+            "identifier": {
+              "@type": "PropertyValue",
+              "name": "CIN",
+              "value": "U10790KL2025PTC097843"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kavaru.co/#website",
+            "name": "Kavaru",
+            "url": "https://kavaru.co/",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://kavaru.co/#organization" }
+          }
+        ]
       }
     </script>
 
