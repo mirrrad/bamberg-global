@@ -207,6 +207,39 @@
             '@type': 'OfferShippingDetails',
             shippingRate: { '@type': 'MonetaryAmount', value: 0, currency: 'INR' },
             shippingDestination: { '@type': 'DefinedRegion', addressCountry: 'IN' },
+            deliveryTime: {
+              '@type': 'ShippingDeliveryTime',
+              handlingTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 0,
+                maxValue: 2,
+                unitCode: 'DAY',
+              },
+              transitTime: {
+                '@type': 'QuantitativeValue',
+                minValue: 3,
+                maxValue: 7,
+                unitCode: 'DAY',
+              },
+              cutoffTime: '14:00:00+05:30',
+              businessDays: {
+                '@type': 'OpeningHoursSpecification',
+                dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'].map(
+                  function (x) {
+                    return 'https://schema.org/' + x;
+                  }
+                ),
+              },
+            },
+          };
+          o.hasMerchantReturnPolicy = {
+            '@type': 'MerchantReturnPolicy',
+            applicableCountry: 'IN',
+            returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+            merchantReturnDays: 7,
+            returnFees: 'https://schema.org/FreeReturn',
+            refundType: 'https://schema.org/FullRefund',
+            merchantReturnLink: 'https://shop.kavaru.co/page/refund-policy',
           };
         });
         s.textContent = JSON.stringify(d);
