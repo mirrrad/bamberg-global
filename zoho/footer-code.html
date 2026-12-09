@@ -1,4 +1,5 @@
-<!-- KAVARU footer for shop.kavaru.co: swaps Zoho's footer for the kavaru.co one. Source: zoho/footer-code.html -->
+<!-- KAVARU footer for shop.kavaru.co: swaps Zoho's footer for the kavaru.co one. Source: zoho/footer-code.html
+     In Zoho this is APPENDED after the existing Footer Code (hero styling, WhatsApp ordering, SEO fixes). Never replace that code. -->
 <template id="kv-footer-tpl">
   <div class="kv-container">
     <div class="footer-content">
@@ -84,8 +85,19 @@
       f.classList.add('kv-footer');
       f.innerHTML = t.innerHTML;
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', swap);
-    else swap();
+    function logo() {
+      document.querySelectorAll('header.header-bar img.logo-height').forEach(function (i) {
+        i.removeAttribute('srcset');
+        i.src = 'https://kavaru.co/assets/images/logos/kavaru-horizontal-olive.svg';
+        i.alt = 'Kavaru';
+      });
+    }
+    function run() {
+      swap();
+      logo();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
   })();
 </script>
 
