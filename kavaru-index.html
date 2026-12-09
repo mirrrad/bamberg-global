@@ -4,43 +4,50 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="format-detection" content="telephone=no" />
-    <title>KAVARU — Single-Origin Indian Coffee</title>
+    <title>Kavaru — Single-Origin Indian Coffee</title>
     <meta
       name="description"
-      content="Single-origin Indian coffee from KAVARU. Naga Arabica from Pangti village, Nagaland, roasted in small batches. Free shipping across India."
+      content="Single-origin Indian coffee from Kavaru. Naga Arabica from Nagaland and Coorg Robusta from Karnataka, roasted in small batches. Free shipping across India."
     />
+    <!-- Analytics + cookie consent (shared with the shop) -->
+    <script src="/src/js/kv-analytics.js?v=1"></script>
     <link rel="canonical" href="https://kavaru.co/" />
 
     <!-- Favicons -->
     <link
       rel="icon"
       type="image/png"
-      href="/assets/images/favicons/favicon-96x96.png"
+      href="/assets/images/favicons/favicon-96x96.png?v=2"
       sizes="96x96"
     />
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicons/favicon.svg" />
-    <link rel="shortcut icon" href="/assets/images/favicons/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicons/favicon.svg?v=2" />
+    <link rel="shortcut icon" href="/assets/images/favicons/favicon.ico?v=2" />
     <link
       rel="apple-touch-icon"
       sizes="180x180"
-      href="/assets/images/favicons/apple-touch-icon.png"
+      href="/assets/images/favicons/apple-touch-icon.png?v=2"
     />
-    <meta name="apple-mobile-web-app-title" content="KAVARU" />
-    <link rel="manifest" href="/assets/images/favicons/site.webmanifest" />
+    <meta name="apple-mobile-web-app-title" content="Kavaru" />
+    <link rel="manifest" href="/assets/images/favicons/site.webmanifest?v=2" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="KAVARU — Single-Origin Indian Coffee" />
+    <meta property="og:site_name" content="Kavaru" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:title" content="Kavaru — Single-Origin Indian Coffee" />
     <meta
       property="og:description"
       content="Single-origin Indian coffee, roasted in small batches. Shop online with free shipping across India."
     />
     <meta property="og:url" content="https://kavaru.co/" />
     <meta property="og:image" content="https://kavaru.co/assets/images/logos/kavaru-og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Kavaru" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="KAVARU — Single-Origin Indian Coffee" />
+    <meta name="twitter:title" content="Kavaru — Single-Origin Indian Coffee" />
     <meta
       name="twitter:description"
       content="Single-origin Indian coffee, roasted in small batches. Shop online with free shipping across India."
@@ -69,7 +76,10 @@
       rel="preload"
       as="style"
       href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500&family=Inter:wght@300;400;500;600&family=Kalam:wght@300;400;700&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
+      onload="
+        this.onload = null;
+        this.rel = 'stylesheet';
+      "
     />
     <noscript>
       <link
@@ -422,7 +432,7 @@
     <link rel="stylesheet" href="src/css/kavaru-shop.css?v=2" />
     <link rel="stylesheet" href="/src/css/kavaru-brand.css?v=1" />
     <!-- Load full stylesheet asynchronously -->
-    <link rel="stylesheet" href="src/css/styles.css" media="print" onload="this.media='all'" />
+    <link rel="stylesheet" href="src/css/styles.css" media="print" onload="this.media = 'all'" />
     <!-- Noscript fallback -->
     <noscript><link rel="stylesheet" href="src/css/styles.css" /></noscript>
     <!-- Leaflet CSS for OpenStreetMap -->
@@ -511,7 +521,7 @@
               >
                 <img
                   src="https://lyra.zohoecommerce.com/60098124143/product-images/4404065000000034515-Kavaru%20Naga%20Arabica%20Coffee%20Pouch%20Light%20Medium%20Front-w1024.webp"
-                  alt="KAVARU Naga Arabica Light-Medium Roast, 250 g pouch"
+                  alt="Kavaru Naga Arabica Light-Medium Roast, 250 g pouch"
                   width="1024"
                   height="1024"
                   loading="lazy"
@@ -546,7 +556,7 @@
               >
                 <img
                   src="https://lyra.zohoecommerce.com/60098124143/product-images/4404065000000034525-Kavaru%20Naga%20Arabica%20Coffee%20Pouch%20Medium%20Front-w1024.webp"
-                  alt="KAVARU Naga Arabica Medium Roast, 250 g pouch"
+                  alt="Kavaru Naga Arabica Medium Roast, 250 g pouch"
                   width="1024"
                   height="1024"
                   loading="lazy"
@@ -574,6 +584,40 @@
                 >
               </div>
             </article>
+            <article class="shop-card">
+              <a
+                class="shop-card-media"
+                href="https://shop.kavaru.co/products/coorg-robusta-medium-roast"
+              >
+                <img
+                  src="/assets/images/products/coorg-robusta/kavaru-coorg-robusta-front-w768.webp"
+                  alt="Kavaru Coorg Robusta Medium Roast, 250 g pouch"
+                  width="768"
+                  height="1024"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </a>
+              <div class="shop-card-body">
+                <h3>
+                  <a href="https://shop.kavaru.co/products/coorg-robusta-medium-roast"
+                    >Coorg Robusta – Medium Roast</a
+                  >
+                </h3>
+                <p>
+                  Monsooned, whole bean, 250 g. Notes of dark chocolate, roasted nuts and cocoa.
+                </p>
+                <div class="shop-card-price">
+                  <span class="price">₹700</span>
+                  <span class="mrp">MRP ₹749</span>
+                </div>
+                <a
+                  class="btn-primary"
+                  href="https://shop.kavaru.co/products/coorg-robusta-medium-roast"
+                  >Coming soon</a
+                >
+              </div>
+            </article>
           </div>
           <p class="shop-note">Free shipping across India</p>
         </div>
@@ -588,7 +632,10 @@
           <div class="about-content">
             <div class="about-text">
               <h2>About Us</h2>
-              <p>Single-origin speciality coffee roasted in small batches.</p>
+              <p>
+                We're building Kavaru as a home for honest, long-term agri-food ventures from India
+                to the world.
+              </p>
               <a href="#values" class="btn-secondary btn-translucent">Our Values</a>
             </div>
           </div>
@@ -620,7 +667,7 @@
       <section id="growers" class="growers-simple">
         <div class="container">
           <div class="growers-header">
-            <h2>Our Growers — Rooted in India</h2>
+            <h2>Our Growers</h2>
             <p>Smallholder and estate partners growing traceable, shade-grown coffee.</p>
           </div>
           <div class="growers-grid">
@@ -1045,58 +1092,51 @@
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Bamberg Global Private Limited",
-        "url": "https://kavaru.co",
-        "logo": "https://kavaru.co/assets/images/logos/kavaru-og.png",
-        "description": "KAVARU single-origin Indian coffee, marketed by Bamberg Global Private Limited.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Thuravoor",
-          "addressRegion": "Alappuzha",
-          "addressCountry": "IN"
-        },
-        "contactPoint": {
-          "@type": "ContactPoint",
-          "telephone": "+91-88484-21012",
-          "contactType": "Customer Service",
-          "email": "contact@bambergglobal.com"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/bamberg-global",
-          "https://www.instagram.com/kavaru.co"
-        ],
-        "foundingDate": "2025",
-        "legalName": "Bamberg Global Private Limited",
-        "taxID": "GSTIN: 32AAOCB0337L1ZP",
-        "identifier": {
-          "@type": "PropertyValue",
-          "name": "CIN",
-          "value": "U10790KL2025PTC097843"
-        }
-      }
-    </script>
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        "name": "KAVARU",
-        "image": "https://kavaru.co/assets/images/logos/kavaru-og.png",
-        "description": "Single-origin Indian coffee, roasted in small batches.",
-        "address": {
-          "@type": "PostalAddress",
-          "addressLocality": "Thuravoor",
-          "addressRegion": "Alappuzha",
-          "addressCountry": "IN"
-        },
-        "geo": {
-          "@type": "GeoCoordinates",
-          "latitude": "9.757629019099083",
-          "longitude": "76.31779143641334"
-        },
-        "url": "https://kavaru.co",
-        "telephone": "+91-88484-21012",
-        "priceRange": "$$"
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://kavaru.co/#organization",
+            "name": "Kavaru",
+            "legalName": "Bamberg Global Private Limited",
+            "url": "https://kavaru.co/",
+            "logo": "https://kavaru.co/assets/images/logos/kavaru-og.png",
+            "description": "Single-origin Indian coffee, roasted in small batches.",
+            "foundingDate": "2025-10-14",
+            "address": {
+              "@type": "PostalAddress",
+              "streetAddress": "4/123A, Sreenivasam, NH66",
+              "addressLocality": "Thuravoor",
+              "addressRegion": "Kerala",
+              "postalCode": "688532",
+              "addressCountry": "IN"
+            },
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "telephone": "+91-88484-21012",
+              "contactType": "customer service",
+              "email": "contact@bambergglobal.com",
+              "areaServed": "IN"
+            },
+            "sameAs": [
+              "https://www.instagram.com/kavaru.co",
+              "https://www.linkedin.com/company/bamberg-global/"
+            ],
+            "vatID": "32AAOCB0337L1ZP",
+            "identifier": {
+              "@type": "PropertyValue",
+              "name": "CIN",
+              "value": "U10790KL2025PTC097843"
+            }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://kavaru.co/#website",
+            "name": "Kavaru",
+            "url": "https://kavaru.co/",
+            "inLanguage": "en-IN",
+            "publisher": { "@id": "https://kavaru.co/#organization" }
+          }
+        ]
       }
     </script>
 

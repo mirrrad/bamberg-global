@@ -4,10 +4,10 @@
   <div class="kv-container">
     <div class="footer-content">
       <div class="footer-section kv-footer-brand">
-        <a href="https://kavaru.co/" aria-label="KAVARU - Home">
+        <a href="https://kavaru.co/" aria-label="Kavaru - Home">
           <img
             src="https://kavaru.co/assets/images/logos/kavaru-horizontal-ivory.svg"
-            alt="KAVARU"
+            alt="Kavaru"
             width="780"
             height="186"
             class="kv-footer-logo"
@@ -32,6 +32,11 @@
           <li>
             <a href="https://shop.kavaru.co/products/naga-arabica-light-medium-roast"
               >Naga Arabica, Light-Medium</a
+            >
+          </li>
+          <li>
+            <a href="https://shop.kavaru.co/products/coorg-robusta-medium-roast"
+              >Coorg Robusta, Medium</a
             >
           </li>
           <li><a href="https://shop.kavaru.co/cart">Cart</a></li>
@@ -65,7 +70,7 @@
         <span class="footer-separator">|</span> FSSAI: 21326157000012
       </p>
       <p>
-        &copy; 2026 Bamberg Global Private Limited. KAVARU is a brand of Bamberg Global Private
+        &copy; 2026 Bamberg Global Private Limited. Kavaru is a brand of Bamberg Global Private
         Limited.
       </p>
     </div>
@@ -84,7 +89,7 @@
       document.querySelectorAll('header.header-bar img.logo-height').forEach(function (i) {
         i.removeAttribute('srcset');
         i.src = 'https://kavaru.co/assets/images/logos/kavaru-horizontal-olive.svg';
-        i.alt = 'KAVARU';
+        i.alt = 'Kavaru';
       });
     }
     function run() {
@@ -95,6 +100,7 @@
     else run();
   })();
 </script>
+
 <!-- KAVARU brand match: overrides for the older rules above -->
 <style>
   #section-section_header img.logo-height {
@@ -108,5 +114,18 @@
   }
   .kv-footer .kv-ig {
     display: none !important;
+  }
+</style>
+
+<!-- KAVARU: product page subtitle, calm olive instead of red italic (6 Dec 2026) -->
+<style>
+  html body .product-details__short-description {
+    color: #5b6147 !important;
+    font-style: normal !important;
+    text-transform: none !important;
+    font-family: Inter, system-ui, sans-serif !important;
+    font-weight: 300 !important;
+    font-size: 15px !important;
+    line-height: 1.6 !important;
   }
 </style>
