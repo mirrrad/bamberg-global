@@ -186,6 +186,24 @@
   .kv-hide {
     display: none !important;
   }
+  html body .product-details [data-out-of-stock].kv-soon {
+    background: #384026 !important;
+    color: #fef9e3 !important;
+    opacity: 1 !important;
+    border-radius: 0 !important;
+    letter-spacing: 0.16em;
+    font-size: 13px !important;
+    cursor: default !important;
+  }
+  .kv-soon-note {
+    margin: 10px 0 0;
+    text-align: center;
+    font:
+      400 13px/1.4 Inter,
+      system-ui,
+      sans-serif;
+    color: #6b6f5a;
+  }
   .kv-story {
     background: #f4ecca;
     padding: 88px 24px;
@@ -327,6 +345,19 @@
         if (facts[i][0].toLowerCase() === key) return facts[i][1];
       return '';
     }
+    // Coming soon: product id -> launch line. Remove the entry once stock is added in Zoho.
+    var COMING_SOON = {
+      '4404065000000096001': 'Launching end of January 2027',
+    };
+    function comingSoon() {
+      var p = window.product_data;
+      if (!p || p.available || !COMING_SOON.hasOwnProperty(String(p.id))) return;
+      var btn = document.querySelector('.product-details [data-out-of-stock]');
+      if (!btn || btn.classList.contains('kv-soon')) return;
+      btn.classList.add('kv-soon');
+      btn.textContent = 'Coming soon';
+      btn.parentNode.appendChild(el('p', 'kv-soon-note', esc(COMING_SOON[String(p.id)])));
+    }
     function build() {
       var main = document.querySelector('#section-section_main[data-product-detail-page]');
       var p = window.product_data;
@@ -418,8 +449,12 @@
         }
       }
     }
-    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
-    else build();
-    window.addEventListener('load', build);
+    function run() {
+      build();
+      comingSoon();
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', run);
+    else run();
+    window.addEventListener('load', run);
   })();
 </script>
