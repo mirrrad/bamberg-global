@@ -41,10 +41,7 @@ class App {
         // Update aria-label if it contains the email
         const ariaLabel = link.getAttribute('aria-label');
         if (ariaLabel && ariaLabel.includes('@')) {
-          link.setAttribute(
-            'aria-label',
-            ariaLabel.replace(/contact@kavaru\.co/g, decoded)
-          );
+          link.setAttribute('aria-label', ariaLabel.replace(/contact@kavaru\.co/g, decoded));
         }
       }
     });
