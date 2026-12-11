@@ -43,7 +43,7 @@ class App {
         if (ariaLabel && ariaLabel.includes('@')) {
           link.setAttribute(
             'aria-label',
-            ariaLabel.replace(/contact@bambergglobal\.com/g, decoded)
+            ariaLabel.replace(/contact@kavaru\.co/g, decoded)
           );
         }
       }

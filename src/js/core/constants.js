@@ -64,7 +64,7 @@ export const CONFIG = {
   // Contact information
   CONTACT: {
     PHONE: '+918848421012',
-    EMAIL: 'contact@bambergglobal.com',
+    EMAIL: 'contact@kavaru.co',
     WHATSAPP: '918848421012',
   },
 };
