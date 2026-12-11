@@ -38,3 +38,6 @@ docs/refactor/bundle-report/
 # Temporary
 *.tmp
 .cache/
+
+# Local dev server logs
+nohup.out
