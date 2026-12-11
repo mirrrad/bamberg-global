@@ -5,7 +5,14 @@
 # to shop.kavaru.co and everything else to the home page.
 set -e
 rm -rf dist && mkdir dist
-cp -R assets src dist/
+# Publish only what the public site uses (allowlist). Internal notes, brand
+# templates, the brand book and dev logs stay in the repo but are not served.
+mkdir -p dist/assets dist/assets/documents dist/src
+cp -R assets/images dist/assets/
+cp -R assets/documents/cupping-results dist/assets/documents/
+cp -R src/css src/js src/styles src/pages dist/src/
+mkdir -p dist/src/static && for f in src/static/*.css; do case "$f" in *brand-book*) ;; *) cp "$f" dist/src/static/ ;; esac; done
+mkdir -p dist/src/feeds && cp src/feeds/*.csv dist/src/feeds/
 [ -d favicon ] && cp -R favicon dist/ || true
 for f in *.png *.ico *.webmanifest robots.txt sitemap.xml; do [ -f "$f" ] && cp "$f" dist/; done
 cp assets/images/favicons/favicon.ico dist/favicon.ico
