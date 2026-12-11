@@ -182,3 +182,13 @@ This project follows a logical and organized folder structure to improve maintai
         ├── components.css
         └── tokens.css
 ```
+
+## Shop analytics script: keep two copies in sync (Dec 2026)
+
+The shop (Zoho Header Code) no longer loads `https://kavaru.co/src/js/kv-analytics.js`. It runs an inline copy, so a push to this repo can never change code on shop.kavaru.co by itself (security audit finding F1).
+
+Whenever `src/js/kv-analytics.js` changes, in the same pull request:
+
+1. Run `sh scripts/build-zoho-analytics.sh` and commit `zoho/kv-analytics-inline.html`. CI (`zoho-sync` job) fails if you forget.
+2. After the PR is merged, in Zoho Commerce: Settings > Online Store > Code > Header Code, replace the block that starts with `<!-- Kavaru analytics + cookie notice: inline copy` with the new file contents, Save, then Online Store > "Update Now".
+3. Check a shop page: no request to `kavaru.co/src/js/kv-analytics.js`, the cookie banner shows for a new visitor, and the comment's sha256 matches the repo.
