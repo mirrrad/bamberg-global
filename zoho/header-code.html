@@ -256,11 +256,18 @@
     }
   }
 </style>
-<!-- Kavaru SEO: enrich Zoho product structured data + social tags (6 Dec 2026) -->
+<!-- Kavaru SEO: enrich Zoho product structured data + social tags (6 Dec 2026, updated 11 Dec) -->
 <script>
   (function () {
+    // SKUs from src/feeds/meta-catalog.csv. Brand-assigned, so also used as mpn.
+    var SKU = {
+      '/products/naga-arabica-medium-roast': 'KAV-NAGA-M-250',
+      '/products/naga-arabica-light-medium-roast': 'KAV-NAGA-LM-250',
+      '/products/coorg-robusta-medium-roast': 'KAV-COORG-ROB-M-250',
+    };
     function run() {
-      var url = location.origin + location.pathname;
+      var path = location.pathname.replace(/\/+$/, '');
+      var url = location.origin + path;
       function meta(prop, val) {
         var m = document.querySelector('meta[property="' + prop + '"]');
         if (!m) {
@@ -287,10 +294,16 @@
           d.name = n.slice(0, (n.length - 1) / 2);
         else if (h && n.slice(0, h) === n.slice(h)) d.name = n.slice(0, h);
         d.brand = { '@type': 'Brand', name: 'Kavaru' };
+        if (SKU[path]) {
+          if (!d.sku) d.sku = SKU[path];
+          if (!d.mpn) d.mpn = d.sku;
+        }
+        if (!d.url) d.url = url;
         var offers = [].concat(d.offers || []);
         offers.forEach(function (o) {
           if (o.availability && o.availability.indexOf('http') !== 0)
             o.availability = 'https://schema.org/' + o.availability;
+          if (!o.url) o.url = url;
           o.itemCondition = 'https://schema.org/NewCondition';
           o.seller = { '@type': 'Organization', name: 'Bamberg Global Private Limited' };
           o.shippingDetails = {
@@ -327,6 +340,7 @@
             applicableCountry: 'IN',
             returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
             merchantReturnDays: 7,
+            returnMethod: 'https://schema.org/ReturnByMail',
             returnFees: 'https://schema.org/FreeReturn',
             refundType: 'https://schema.org/FullRefund',
             merchantReturnLink: 'https://shop.kavaru.co/page/refund-policy',
