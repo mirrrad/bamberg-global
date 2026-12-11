@@ -6,7 +6,23 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
+  zoho-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Check the shop's inline analytics copy matches src/js/kv-analytics.js
+        run: |
+          sh scripts/build-zoho-analytics.sh
+          if ! git diff --quiet -- zoho/kv-analytics-inline.html; then
+            echo "::error::src/js/kv-analytics.js changed but zoho/kv-analytics-inline.html was not rebuilt. Run scripts/build-zoho-analytics.sh, commit, and paste the new block into Zoho Header Code."
+            exit 1
+          fi
+          grep -q 'kv-analytics.js?v=' zoho/header-code.html && { echo "::error::zoho/header-code.html still loads kv-analytics.js from kavaru.co"; exit 1; } || true
+
   lint:
     runs-on: ubuntu-latest
     

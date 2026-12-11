@@ -1,7 +1,8 @@
 /*
  * Kavaru analytics + cookie consent, shared by kavaru.co and shop.kavaru.co.
- * The shop loads this file from https://kavaru.co/src/js/kv-analytics.js via Zoho Header Code,
- * so one change here updates both sites.
+ * kavaru.co loads this file directly. The shop runs an INLINE COPY in Zoho Header Code
+ * (zoho/kv-analytics-inline.html), so a push here can never change shop code on its own.
+ * After any change: run scripts/build-zoho-analytics.sh and paste the result into Zoho.
  *
  * - Google Analytics 4 (G-5XF7QHN7NQ) with Consent Mode v2: storage is denied until the visitor accepts.
  * - Meta Pixel: loads only after consent, once META_PIXEL_ID is set.
