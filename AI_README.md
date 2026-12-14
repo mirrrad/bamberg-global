@@ -88,18 +88,7 @@ This project follows a logical and organized folder structure to improve maintai
 │   │       └── letterhead.html
 │   ├── documents/
 │   │   ├── docs/
-│   │   └── cupping-results/
-│   │       ├── coorg/
-│   │       │   ├── mm-arabica-a.pdf
-│   │       │   ├── mm-arabica-aa.pdf
-│   │       │   ├── mm-arabica-pb.pdf
-│   │       │   ├── mm-robusta-a.pdf
-│   │       │   ├── mm-robusta-aa.pdf
-│   │       │   └── mm-robusta-pb.pdf
-│   │       └── nagaland/
-│   │           ├── naga-arabica-a.pdf
-│   │           ├── naga-arabica-aa.pdf
-│   │           └── naga-arabica-pb.pdf
+│   │   └── (cupping PDFs removed Dec 2026; kept privately in Drive for wholesale)
 │   └── images/
 │       ├── favicons/
 │       │   ├── apple-touch-icon.png
