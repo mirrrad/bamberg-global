@@ -9,7 +9,6 @@ rm -rf dist && mkdir dist
 # templates, the brand book and dev logs stay in the repo but are not served.
 mkdir -p dist/assets dist/assets/documents dist/src
 cp -R assets/images dist/assets/
-cp -R assets/documents/cupping-results dist/assets/documents/
 cp -R src/css src/js src/styles src/pages dist/src/
 mkdir -p dist/src/static && for f in src/static/*.css; do case "$f" in *brand-book*) ;; *) cp "$f" dist/src/static/ ;; esac; done
 mkdir -p dist/src/feeds && cp src/feeds/*.csv dist/src/feeds/
