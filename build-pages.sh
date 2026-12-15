@@ -13,7 +13,7 @@ cp -R src/css src/js src/styles src/pages dist/src/
 mkdir -p dist/src/static && for f in src/static/*.css; do case "$f" in *brand-book*) ;; *) cp "$f" dist/src/static/ ;; esac; done
 mkdir -p dist/src/feeds && cp src/feeds/*.csv dist/src/feeds/
 [ -d favicon ] && cp -R favicon dist/ || true
-for f in *.png *.ico *.webmanifest robots.txt sitemap.xml; do [ -f "$f" ] && cp "$f" dist/; done
+for f in *.png *.ico *.webmanifest robots.txt sitemap.xml llms.txt; do [ -f "$f" ] && cp "$f" dist/; done
 cp assets/images/favicons/favicon.ico dist/favicon.ico
 cp kavaru-index.html dist/index.html
 cp -R src/pages dist/pages

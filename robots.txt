@@ -1,4 +1,29 @@
+# kavaru.co: every crawler may read the whole site.
+# AI search and assistant crawlers are named so the choice is explicit.
+
 User-agent: *
 Allow: /
 
+# ChatGPT search, ChatGPT user fetches, OpenAI training
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+Allow: /
+
+# Claude search, Claude user fetches, Anthropic training
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: ClaudeBot
+Allow: /
+
+# Google (Search, Gemini), Bing (Copilot, ChatGPT search results), Perplexity, Apple
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: PerplexityBot
+User-agent: Applebot
+User-agent: Applebot-Extended
+Allow: /
+
 Sitemap: https://kavaru.co/sitemap.xml
+Sitemap: https://shop.kavaru.co/sitemap.xml
