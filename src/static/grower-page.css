@@ -229,6 +229,15 @@ body {
   color: white;
 }
 
+.photo-credit {
+  position: absolute;
+  right: var(--spacing-sm);
+  bottom: var(--spacing-xs);
+  z-index: 1;
+  font-size: 0.7rem;
+  color: rgb(255 255 255 / 75%);
+}
+
 .image-overlay-text h2 {
   color: white;
   margin-bottom: var(--spacing-sm);
