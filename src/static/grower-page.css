@@ -832,3 +832,69 @@ body {
     padding: 1rem var(--spacing-lg);
   }
 }
+
+/* Buying guide */
+.guide-table-wrap {
+  overflow-x: auto;
+  margin: var(--spacing-md) 0;
+}
+
+.guide-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: var(--font-size-body-sm);
+  color: var(--color-text-secondary);
+}
+
+.guide-table caption {
+  text-align: left;
+  color: var(--color-text-muted);
+  padding-bottom: var(--spacing-xs);
+}
+
+.guide-table th,
+.guide-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.75rem 0.75rem 0.75rem 0;
+  border-bottom: 1px solid var(--color-border-lighter);
+}
+
+.guide-table th {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}
+
+.guide-page .section-title {
+  margin-bottom: var(--spacing-sm);
+}
+
+.guide-page .text-section ul,
+.guide-page .text-section ol {
+  margin: 0 0 var(--spacing-md);
+  padding-left: var(--spacing-md);
+}
+
+.guide-page .text-section li {
+  margin-bottom: var(--spacing-xs);
+}
+
+.guide-page .content-section a:not(.btn-primary) {
+  color: var(--color-primary);
+}
+
+.guide-note {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-body-sm);
+}
+
+@media (max-width: 480px) {
+  .guide-table {
+    font-size: 0.85rem;
+  }
+
+  .guide-table th,
+  .guide-table td {
+    padding-right: 0.5rem;
+  }
+}
