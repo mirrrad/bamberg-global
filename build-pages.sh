@@ -18,6 +18,7 @@ cp assets/images/favicons/favicon.ico dist/favicon.ico
 cp kavaru-index.html dist/index.html
 cp -R src/pages dist/pages
 cp github-pages/404.html dist/404.html
+mkdir -p dist/ig && cp github-pages/ig.html dist/ig/index.html
 echo "kavaru.co" > dist/CNAME
 touch dist/.nojekyll
 echo "dist/ ready: $(find dist -type f | wc -l) files"

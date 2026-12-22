@@ -1,4 +1,4 @@
-<!-- Kavaru analytics + cookie notice: inline copy of src/js/kv-analytics.js (sha256 9a38ba403e3f). -->
+<!-- Kavaru analytics + cookie notice: inline copy of src/js/kv-analytics.js (sha256 19648abb7623). -->
 <!-- Do not edit here. Change src/js/kv-analytics.js, run scripts/build-zoho-analytics.sh, paste into Zoho. -->
 <script>
 /*
@@ -9,6 +9,9 @@
  *
  * - Google Analytics 4 (G-5XF7QHN7NQ) with Consent Mode v2: storage is denied until the visitor accepts.
  * - Meta Pixel: loads only after consent, once META_PIXEL_ID is set.
+ * - Shop ecommerce events: Zoho's storefront pushes GTM-style objects ({event: 'purchase', ecommerce})
+ *   into dataLayer. gtag.js ignores those, so forwardZohoEvent() re-sends them as GA4 events.
+ *   Zoho's own Meta Purchase call throws (it uses an undeclared variable), so we send Purchase too.
  * - The choice is saved in a cookie on .kavaru.co, so it carries across both sites.
  */
 (function () {
@@ -50,9 +53,81 @@
   });
   gtag('js', new Date());
   gtag('config', GA_ID, { cookie_domain: 'auto' });
+
+  // Zoho Commerce ecommerce events (see header comment). Only these names are forwarded.
+  const ZOHO_EVENTS = [
+    'view_item',
+    'view_item_list',
+    'select_item',
+    'view_search_results',
+    'add_to_cart',
+    'remove_from_cart',
+    'view_cart',
+    'begin_checkout',
+    'add_shipping_info',
+    'add_payment_info',
+    'purchase',
+  ];
+
+  function sendMetaPurchase(p) {
+    if (typeof window.fbq !== 'function' || !p.transaction_id) return;
+    const items = Array.isArray(p.items) ? p.items : [];
+    window.fbq(
+      'track',
+      'Purchase',
+      {
+        value: Number(p.value) || 0,
+        currency: p.currency || 'INR',
+        content_type: 'product',
+        content_ids: items.map(function (i) {
+          return i.item_id;
+        }),
+        num_items: items.length,
+      },
+      { eventID: 'kv-purchase-' + p.transaction_id }
+    );
+  }
+
+  function forwardZohoEvent(o) {
+    if (!o || typeof o !== 'object' || typeof o.length === 'number') return; // gtag() pushes arguments
+    if (ZOHO_EVENTS.indexOf(o.event) < 0 || o.__kvSent) return;
+    o.__kvSent = true;
+    const params = Object.assign({}, o.ecommerce || {});
+    if (o.event === 'purchase') {
+      // The payment status page can be reloaded: send each order once per browser.
+      const key = 'kv_purchase_' + params.transaction_id;
+      try {
+        if (localStorage.getItem(key)) return;
+        localStorage.setItem(key, '1');
+      } catch (e) {
+        /* storage blocked: GA4 still de-duplicates on transaction_id */
+      }
+      params.value = Number(params.value) || 0;
+      sendMetaPurchase(params);
+    }
+    params.send_to = GA_ID;
+    gtag('event', o.event, params);
+  }
+
+  function hookDataLayer() {
+    const dl = window.dataLayer;
+    if (dl.push.__kv) return;
+    const prev = dl.push;
+    const hooked = function () {
+      const r = prev.apply(dl, arguments);
+      for (let i = 0; i < arguments.length; i++) forwardZohoEvent(arguments[i]);
+      return r;
+    };
+    hooked.__kv = true;
+    dl.push = hooked;
+  }
+  window.dataLayer.forEach(forwardZohoEvent);
+  hookDataLayer();
+
   const s = document.createElement('script');
   s.async = true;
   s.src = 'https://www.googletagmanager.com/gtag/js?id=' + GA_ID;
+  s.onload = hookDataLayer; // gtag.js swaps dataLayer.push for its own; hook it again
   document.head.appendChild(s);
 
   function loadPixel() {
