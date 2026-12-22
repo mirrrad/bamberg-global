@@ -238,6 +238,7 @@ body {
   color: rgb(255 255 255 / 75%);
 }
 
+.image-overlay-text h1,
 .image-overlay-text h2 {
   color: white;
   margin-bottom: var(--spacing-sm);
@@ -270,6 +271,21 @@ body {
   max-width: 800px;
   margin: 0 auto;
   padding: var(--spacing-lg) var(--spacing-lg);
+}
+
+.text-section h3 {
+  margin-top: var(--spacing-md);
+}
+
+.origin-products {
+  list-style: none;
+  padding: 0;
+  margin: var(--spacing-sm) 0 var(--spacing-md);
+  text-align: center;
+}
+
+.origin-products li {
+  margin-bottom: var(--spacing-xs, 0.5rem);
 }
 
 .text-section-wide {
