@@ -195,3 +195,35 @@ html body .kv-footer .footer-bottom p {
     grid-template-columns: 1fr;
   }
 }
+
+/* Hero CTAs: the pill goes on "Shop now"; "Learn more" is a quiet text link */
+html body .hero-cta {
+  align-items: center;
+}
+
+html body .hero-cta .btn-primary {
+  background-color: var(--kv-ivory);
+  border-color: var(--kv-ivory);
+  color: var(--kv-olive);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 35%);
+}
+
+html body .hero-cta .btn-primary:hover {
+  background-color: var(--kv-orange);
+  border-color: var(--kv-orange);
+  color: var(--kv-ink);
+}
+
+html body .hero-cta .hero-link {
+  padding: 12px 8px;
+  font-family: var(--font-sans);
+  font-weight: 500;
+  color: var(--kv-ivory);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-shadow: 0 1px 3px rgb(0 0 0 / 60%);
+}
+
+html body .hero-cta .hero-link:hover {
+  color: var(--kv-orange);
+}
