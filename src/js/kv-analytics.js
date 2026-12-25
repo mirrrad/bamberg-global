@@ -8,7 +8,8 @@
  * - Meta Pixel: loads only after consent, once META_PIXEL_ID is set.
  * - Shop ecommerce events: Zoho's storefront pushes GTM-style objects ({event: 'purchase', ecommerce})
  *   into dataLayer. gtag.js ignores those, so forwardZohoEvent() re-sends them as GA4 events.
- *   Zoho's own Meta Purchase call throws (it uses an undeclared variable), so we send Purchase too.
+ *   Zoho's own Meta Purchase call can throw (it uses an undeclared variable), so we send Purchase too.
+ *   When Zoho's call does work, dedupePurchase() drops the second copy (seen on a real order, 24 Dec 2026).
  * - The choice is saved in a cookie on .kavaru.co, so it carries across both sites.
  */
 (function () {
@@ -80,6 +81,7 @@
           return i.item_id;
         }),
         num_items: items.length,
+        order_id: p.transaction_id,
       },
       { eventID: 'kv-purchase-' + p.transaction_id }
     );
@@ -127,6 +129,29 @@
   s.onload = hookDataLayer; // gtag.js swaps dataLayer.push for its own; hook it again
   document.head.appendChild(s);
 
+  // Let each order's Purchase through once, whether we or Zoho send it. One page load is one order,
+  // and localStorage covers reloads of the payment status page. A Proxy (not a wrapper function)
+  // keeps fbq's own properties, which fbevents.js reads and writes.
+  function dedupePurchase(fbq) {
+    let sent = false;
+    return new Proxy(fbq, {
+      apply: function (target, self, args) {
+        if (args[1] === 'Purchase') {
+          if (sent) return undefined;
+          sent = true;
+          const key = 'kv_meta_purchase_' + ((args[2] && args[2].order_id) || '');
+          try {
+            if (localStorage.getItem(key)) return undefined;
+            if (args[2] && args[2].order_id) localStorage.setItem(key, '1');
+          } catch (e) {
+            /* storage blocked: still once per page load */
+          }
+        }
+        return Reflect.apply(target, self, args);
+      },
+    });
+  }
+
   function loadPixel() {
     if (!META_PIXEL_ID || window.fbq) return;
     /* eslint-disable */
@@ -147,6 +172,7 @@
       s.parentNode.insertBefore(t, s);
     })(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
     /* eslint-enable */
+    window.fbq = window._fbq = dedupePurchase(window.fbq);
     window.fbq('init', META_PIXEL_ID);
     window.fbq('track', 'PageView');
   }
