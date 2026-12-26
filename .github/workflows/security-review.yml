@@ -1,0 +1,36 @@
+name: Security Review
+
+# Claude reviews every pull request for security problems and comments on the PR.
+# Needs the repository secret CLAUDE_API_KEY (an Anthropic Console API key).
+# Runs only for PRs from this repository: pull requests from forks get no secrets.
+
+on:
+  pull_request:
+
+permissions:
+  pull-requests: write # to leave review comments
+  contents: read
+
+concurrency:
+  group: security-review-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  security:
+    if: github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      # Skip quietly (no failure email) until the CLAUDE_API_KEY secret is added.
+      - id: key
+        run: echo "ok=${{ secrets.CLAUDE_API_KEY != '' }}" >> "$GITHUB_OUTPUT"
+      - if: steps.key.outputs.ok == 'true'
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 2
+      - if: steps.key.outputs.ok == 'true'
+        uses: anthropics/claude-code-security-review@a0362462011c6751cb518d56f8343738fa10e960 # main, 26 Dec 2026
+        with:
+          comment-pr: true
+          claude-api-key: ${{ secrets.CLAUDE_API_KEY }}
+          exclude-directories: assets/images,node_modules
