@@ -27,7 +27,7 @@
   "devDependencies": {
     "eslint": "^8.57.0",
     "eslint-config-prettier": "^9.1.0",
-    "html-validate": "^8.7.3",
+    "html-validate": "^11.30.0",
     "prettier": "^3.2.5",
     "stylelint": "^16.26.1",
     "stylelint-config-prettier": "^9.0.5",
