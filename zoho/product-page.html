@@ -313,8 +313,9 @@
       });
     }
     function parse(html) {
-      var d = document.createElement('div');
-      d.innerHTML = html || '';
+      // DOMParser builds an inert document: scripts never run and images never load,
+      // so a pasted product description can't execute anything on the page.
+      var d = new DOMParser().parseFromString(html || '', 'text/html').body;
       var lines = (d.innerText || d.textContent || '')
         .split(/\n+/)
         .map(function (s) {
