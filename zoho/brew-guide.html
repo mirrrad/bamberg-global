@@ -1,0 +1,414 @@
+<!-- KAVARU BREW GUIDE START: one brew guide per coffee on its shop product page. Append to the END of the Zoho Migrated Footer Code snippet. Source: zoho/brew-guide.html -->
+<style id="kv-brew-css">
+  .kv-brew {
+    padding: 88px 24px;
+    background: #fef9e3;
+  }
+  .kv-brew * {
+    box-sizing: border-box;
+  }
+  .kv-brew-in {
+    max-width: 1160px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  html body .kv-brew h2 {
+    margin: 14px 0 18px;
+    font-size: clamp(28px, 3.4vw, 42px) !important;
+    line-height: 1.12;
+    color: #384026 !important;
+  }
+  .kv-brew p {
+    margin: 0;
+    font:
+      300 16.5px/1.7 Inter,
+      system-ui,
+      sans-serif;
+    color: #2c3120;
+  }
+  .kv-brew .kv-brew-eyebrow {
+    font:
+      600 12px/1.4 Inter,
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: #dc8c4d;
+  }
+  .kv-brew .kv-brew-group {
+    margin: 26px 0 10px;
+    font:
+      500 11px/1.4 Inter,
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7d5f00;
+  }
+  .kv-brew-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  html body .kv-brew-tabs button {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 44px;
+    padding: 8px 16px 8px 12px;
+    border: 1px solid rgb(56 64 38 / 35%);
+    border-radius: 999px;
+    background: transparent;
+    color: #384026;
+    font:
+      400 14px/1.3 Inter,
+      system-ui,
+      sans-serif;
+    cursor: pointer;
+  }
+  html body .kv-brew-tabs button:hover {
+    border-color: #384026;
+  }
+  html body .kv-brew-tabs button[aria-selected='true'] {
+    background: #384026;
+    border-color: #384026;
+    color: #fef9e3;
+  }
+  .kv-brew-tabs button:focus-visible {
+    outline: 2px solid #dc8c4d;
+    outline-offset: 2px;
+  }
+  .kv-brew svg {
+    width: 22px;
+    height: 22px;
+    flex: none;
+    fill: none;
+    stroke: currentcolor;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .kv-brew-card {
+    background: #f4ecca;
+    padding: 36px 40px;
+  }
+  html body .kv-brew-card h3 {
+    margin: 0;
+    font-size: 26px !important;
+    line-height: 1.2;
+    color: #384026 !important;
+  }
+  .kv-brew-card dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+    margin: 20px 0 0;
+    border-top: 1px solid rgb(56 64 38 / 18%);
+  }
+  .kv-brew-card dl div {
+    padding: 14px 0;
+    border-bottom: 1px solid rgb(56 64 38 / 18%);
+  }
+  .kv-brew-card dl .kv-brew-wide {
+    grid-column: 1 / -1;
+  }
+  .kv-brew-card dt {
+    margin-bottom: 4px;
+    font:
+      500 11px/1.4 Inter,
+      system-ui,
+      sans-serif;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: #7d5f00;
+  }
+  .kv-brew-card dd {
+    margin: 0;
+    font:
+      400 17px/1.35 Nohemi,
+      Outfit,
+      system-ui,
+      sans-serif;
+    color: #384026;
+  }
+  .kv-brew-card ol {
+    margin: 22px 0 0;
+    padding: 0 0 0 22px;
+    list-style: decimal;
+    font:
+      300 16px/1.6 Inter,
+      system-ui,
+      sans-serif;
+    color: #2c3120;
+  }
+  .kv-brew-card li {
+    padding-left: 6px;
+    margin-bottom: 8px;
+  }
+  .kv-brew .kv-brew-fix {
+    margin-top: 28px;
+    padding-top: 20px;
+    border-top: 1px solid rgb(56 64 38 / 18%);
+    font-size: 14.5px;
+  }
+  .kv-brew-fix span {
+    display: block;
+  }
+  .kv-brew-fix b {
+    font-weight: 600;
+  }
+  @media (max-width: 1023px) {
+    .kv-brew {
+      padding: 56px 20px;
+    }
+    .kv-brew-in {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 28px;
+    }
+    .kv-brew-card {
+      padding: 28px 22px;
+    }
+  }
+</style>
+<script>
+  (function () {
+    // Shared recipes (same numbers as the printed brew guide card in every pack).
+    // grind: what the grounds should look like. The coffee's own setting is added below.
+    var METHODS = {
+      v60: {
+        name: 'V60 pour-over',
+        icon: '<path d="M3 4h18l-6.5 9h-5z"/><path d="M8 14.5h8"/><rect x="7" y="16" width="10" height="6" rx="1.5"/>',
+        coffee: '15 g',
+        water: '240 ml',
+        grind: 'table salt',
+        time: '2:45–3:30 min',
+        steps: [
+          'Pour in 40 ml of the water and wait 30–40 seconds.',
+          'Pour the rest in slow circles.',
+        ],
+      },
+      aero: {
+        name: 'AeroPress',
+        icon: '<path d="M5 2h14M8 2v5M16 2v5"/><rect x="7" y="7" width="10" height="13"/><path d="M4 21.5h16M7 14h10"/>',
+        coffee: '15 g',
+        water: '220 ml',
+        grind: 'table salt',
+        time: '2:00 min',
+        steps: [
+          'Pour in all the water and stir for 10 seconds.',
+          'Leave it for 1 minute 30 seconds.',
+          'Press gently for 30 seconds.',
+        ],
+      },
+      press: {
+        name: 'French press',
+        icon: '<path d="M11 2v4M4 6h14"/><path d="M5 6v15h12V6M17 9h4v9h-4M5 15h12"/>',
+        coffee: '30 g',
+        water: '450 ml',
+        grind: 'sea salt',
+        time: '4:00 min',
+        steps: [
+          'Pour in all the water and wait 4 minutes.',
+          'Break the crust with a spoon and skim off the foam.',
+          'Push the plunger down slowly.',
+        ],
+      },
+      filter: {
+        name: 'South Indian filter',
+        icon: '<path d="M7 5c.5-3 9.5-3 10 0"/><rect x="7" y="5" width="10" height="7"/><path d="M5 13h14"/><rect x="6" y="13" width="12" height="9" rx="1"/>',
+        coffee: '20 g',
+        water: '100 ml',
+        grind: 'fine sugar',
+        temp: 'Just off the boil',
+        time: '10–15 min',
+        steps: [
+          'Put the coffee in the top cup and level it.',
+          'Pour in the water, cover, and let it drip.',
+          'Mix 1 part decoction with 2–3 parts hot milk.',
+        ],
+      },
+      moka: {
+        name: 'Moka pot',
+        icon: '<path d="M6 22h12l-2.5-9h-7zM8.5 13 6 4h12l-2.5 9M6 4 3.5 6l3 2M18 6h3v6h-4M12 4V2"/>',
+        coffee: 'Basket level, no tamping',
+        water: 'Just below the valve',
+        grind: 'fine sugar',
+        temp: 'Start with hot water',
+        time: '4–5 min',
+        steps: [
+          'Fill the base with hot water and the basket with coffee.',
+          'Set it on medium-low heat.',
+          'Take it off the flame when it starts to gurgle.',
+        ],
+      },
+      espresso: {
+        name: 'Espresso machine',
+        icon: '<path d="M3 3h18v6H3zM5 9v13M19 9v13M3 22h18M9 9v2.5h6V9M15 10l3 1"/><rect x="9" y="15" width="6" height="5" rx="1"/>',
+        coffee: '18 g in',
+        water: '36 g out',
+        waterLabel: 'Espresso',
+        grind: 'fine sand',
+        time: '25–30 sec',
+        steps: [
+          'Aim for 36 g in the cup in 25–30 seconds.',
+          'For a cappuccino, add 120 ml of foamed milk. For a latte, add 200 ml.',
+        ],
+      },
+      cold: {
+        name: 'Cold brew',
+        icon: '<path d="M4 3h16l-2 19H6zM5 8h14"/><path d="m8 12 4-1 1 4-4 1zM13 16l3 .5-.5 3-3-.5z"/>',
+        coffee: '60 g',
+        water: '500 ml',
+        grind: 'sea salt',
+        temp: 'Room temperature',
+        time: '12–18 hours in the fridge',
+        steps: [
+          'Stir the coffee into the water and put it in the fridge.',
+          'Strain it after 12–18 hours.',
+          'Mix with the same amount of water or milk.',
+        ],
+      },
+    };
+    // Product id -> this coffee's guide. grind: how it shifts from the card. temp: its end of the card's range.
+    var GUIDES = {
+      // Naga Arabica Light-Medium: one step finer, hotter
+      '4404065000000034515': {
+        title: 'Brewing the Light-Medium.',
+        intro:
+          'This is our lighter roast, so grind it a little finer and use hotter water. A pour-over is a good place to start.',
+        best: ['v60', 'aero', 'press'],
+        rest: ['cold', 'filter', 'moka', 'espresso'],
+        grind: 'A little finer than ',
+        temp: { v60: '94–96°C', aero: '90–92°C', press: '94–95°C', espresso: '93–94°C' },
+      },
+      // Naga Arabica Medium: the card as printed
+      '4404065000000034525': {
+        title: 'Brewing the Medium.',
+        intro:
+          'This roast is easy to brew and tastes good with milk. Try it in a South Indian filter, moka pot or espresso machine first.',
+        best: ['filter', 'moka', 'espresso'],
+        rest: ['press', 'v60', 'aero', 'cold'],
+        grind: 'Like ',
+        temp: { v60: '90–96°C', aero: '85–92°C', press: '92–95°C', espresso: '92–94°C' },
+      },
+      // Coorg Robusta Medium: one step coarser, cooler. Not brewed yet: recheck when the beans arrive.
+      '4404065000000096001': {
+        title: 'Brewing the Coorg Robusta.',
+        intro:
+          'Robusta is bold and can turn bitter, so grind it a little coarser than you would our Arabica. It goes well with milk.',
+        note: 'These are starting recipes. We will fine-tune them when the first roast is ready.',
+        best: ['filter', 'espresso', 'moka'],
+        rest: ['cold', 'press', 'aero', 'v60'],
+        grind: 'A little coarser than ',
+        temp: { v60: '90–92°C', aero: '85–87°C', press: '92–93°C', espresso: '92°C' },
+      },
+    };
+
+    function row(label, value, wide) {
+      return (
+        '<div' +
+        (wide ? ' class="kv-brew-wide"' : '') +
+        '><dt>' +
+        label +
+        '</dt><dd>' +
+        value +
+        '</dd></div>'
+      );
+    }
+    function card(guide, key) {
+      var m = METHODS[key];
+      return (
+        '<h3>' +
+        m.name +
+        '</h3><dl>' +
+        row('Coffee', m.coffee) +
+        row(m.waterLabel || 'Water', m.water) +
+        row('Water temp', m.temp || guide.temp[key]) +
+        row('Time', m.time) +
+        row('Grind', guide.grind + m.grind, true) +
+        '</dl><ol><li>' +
+        m.steps.join('</li><li>') +
+        '</li></ol>'
+      );
+    }
+    function tabs(keys) {
+      return (
+        '<div class="kv-brew-tabs" role="presentation">' +
+        keys
+          .map(function (k) {
+            return (
+              '<button type="button" role="tab" id="kv-brew-tab-' +
+              k +
+              '" data-brew="' +
+              k +
+              '" aria-controls="kv-brew-panel"><svg viewBox="0 0 24 24" aria-hidden="true">' +
+              METHODS[k].icon +
+              '</svg>' +
+              METHODS[k].name +
+              '</button>'
+            );
+          })
+          .join('') +
+        '</div>'
+      );
+    }
+    function build() {
+      var p = window.product_data;
+      var main = document.querySelector('#section-section_main[data-product-detail-page]');
+      if (!p || !main || document.querySelector('.kv-brew')) return;
+      if (!Object.prototype.hasOwnProperty.call(GUIDES, String(p.id))) return;
+      var guide = GUIDES[String(p.id)];
+      var s = document.createElement('section');
+      s.className = 'kv-brew';
+      s.setAttribute('aria-labelledby', 'kv-brew-title');
+      s.innerHTML =
+        '<div class="kv-brew-in"><div><p class="kv-brew-eyebrow">Brew guide</p>' +
+        '<h2 id="kv-brew-title">' +
+        guide.title +
+        '</h2><p>' +
+        guide.intro +
+        '</p><div role="tablist" aria-label="Brewing method">' +
+        '<p class="kv-brew-group" role="presentation">Start with</p>' +
+        tabs(guide.best) +
+        '<p class="kv-brew-group" role="presentation">Other ways</p>' +
+        tabs(guide.rest) +
+        '</div></div><div><div class="kv-brew-card" id="kv-brew-panel" role="tabpanel" tabindex="0"></div>' +
+        '<p class="kv-brew-fix"><span><b>Sour or thin?</b> Grind finer.</span><span><b>Bitter or slow?</b> Grind coarser.</span>' +
+        (guide.note ? '<span>' + guide.note + '</span>' : '') +
+        '</p></div></div>';
+      var buttons = Array.prototype.slice.call(s.querySelectorAll('[data-brew]'));
+      var panel = s.querySelector('#kv-brew-panel');
+      function pick(b, focus) {
+        buttons.forEach(function (x) {
+          x.setAttribute('aria-selected', x === b ? 'true' : 'false');
+          x.tabIndex = x === b ? 0 : -1;
+        });
+        panel.setAttribute('aria-labelledby', b.id);
+        panel.innerHTML = card(guide, b.getAttribute('data-brew'));
+        if (focus) b.focus();
+      }
+      buttons.forEach(function (b, i) {
+        b.addEventListener('click', function () {
+          pick(b);
+        });
+        b.addEventListener('keydown', function (e) {
+          var step = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[e.key];
+          if (!step) return;
+          e.preventDefault();
+          pick(buttons[(i + step + buttons.length) % buttons.length], true);
+        });
+      });
+      pick(buttons[0]);
+      // Below the origin story if it is there, otherwise below the product details.
+      var after = document.querySelector('.kv-story') || main.closest('section.section') || main;
+      after.parentNode.insertBefore(s, after.nextSibling);
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', build);
+    else build();
+    window.addEventListener('load', build);
+  })();
+</script>
+<!-- KAVARU BREW GUIDE END -->
