@@ -208,7 +208,7 @@
       // Phones: one slim row along the bottom edge, so it does not hide the product name.
       '@media (max-width:600px){#kv-consent{left:0;right:0;bottom:0;border-radius:0;flex-wrap:nowrap;gap:10px;' +
       'padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:13px;line-height:1.35}' +
-      '#kv-consent p{flex:1 1 0;min-width:0}' +
+      '#kv-consent p{flex:1 1 0;min-width:0;font:inherit;letter-spacing:normal}' +
       '#kv-consent .kv-btns{flex:none}' +
       '#kv-consent button{padding:0 14px;min-height:40px}' +
       '#kv-consent .kv-long{display:none}#kv-consent .kv-short{display:inline}}';
