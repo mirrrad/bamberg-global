@@ -1,4 +1,4 @@
-<!-- Kavaru analytics + cookie notice: inline copy of src/js/kv-analytics.js (sha256 9e8b94c17f49). -->
+<!-- Kavaru analytics + cookie notice: inline copy of src/js/kv-analytics.js (sha256 8888791197c3). -->
 <!-- Do not edit here. Change src/js/kv-analytics.js, run scripts/build-zoho-analytics.sh, paste into Zoho. -->
 <script>
 /*
@@ -206,7 +206,15 @@
       '#kv-consent button{font:inherit;font-weight:600;border-radius:999px;padding:8px 18px;cursor:pointer;' +
       'border:1px solid #fef9e3}' +
       '#kv-consent .kv-yes{background:#dc8c4d;border-color:#dc8c4d;color:#0e0e0e}' +
-      '#kv-consent .kv-no{background:transparent;color:#fef9e3}';
+      '#kv-consent .kv-no{background:transparent;color:#fef9e3}' +
+      '#kv-consent .kv-short{display:none}' +
+      // Phones: one slim row along the bottom edge, so it does not hide the product name.
+      '@media (max-width:600px){#kv-consent{left:0;right:0;bottom:0;border-radius:0;flex-wrap:nowrap;gap:10px;' +
+      'padding:8px 12px calc(8px + env(safe-area-inset-bottom));font-size:13px;line-height:1.35}' +
+      '#kv-consent p{flex:1 1 0;min-width:0}' +
+      '#kv-consent .kv-btns{flex:none}' +
+      '#kv-consent button{padding:0 14px;min-height:40px}' +
+      '#kv-consent .kv-long{display:none}#kv-consent .kv-short{display:inline}}';
     const st = document.createElement('style');
     st.textContent = css;
     document.head.appendChild(st);
@@ -216,7 +224,8 @@
     box.setAttribute('role', 'region');
     box.setAttribute('aria-label', 'Cookie notice');
     box.innerHTML =
-      '<p>We use cookies to see what works and to improve your visit. ' +
+      '<p><span class="kv-long">We use cookies to see what works and to improve your visit.</span>' +
+      '<span class="kv-short">Cookies show us what works.</span> ' +
       '<a href="' +
       PRIVACY_URL +
       '">Privacy policy</a></p>' +
