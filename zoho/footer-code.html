@@ -71,8 +71,8 @@
       </p>
       <p>4/123A, Sreenivasam, NH66, Thuravoor, Kerala 688532, India</p>
       <p>
-        &copy; 2026 Bamberg Global Private Limited. Kavaru is a brand of Bamberg Global Private
-        Limited.
+        &copy; <span class="kv-year">2026</span> Bamberg Global Private Limited. Kavaru is a brand
+        of Bamberg Global Private Limited.
       </p>
     </div>
   </div>
@@ -85,6 +85,8 @@
       if (!f || !t || f.classList.contains('kv-footer')) return;
       f.classList.add('kv-footer');
       f.innerHTML = t.innerHTML;
+      var y = f.querySelector('.kv-year');
+      if (y) y.textContent = new Date().getFullYear();
     }
     function logo() {
       document.querySelectorAll('header.header-bar img.logo-height').forEach(function (i) {
