@@ -2363,9 +2363,13 @@ body.back-to-top-visible .floating-actions {
     bottom: 76px !important; /* Move up: 16px (button bottom) + 44px (button height) + 12px (gap) + 4px (spacing) = 76px */
   }
 
+  /* Phones: WhatsApp only, so the buttons don't cover the coffee photos */
   .floating-contact,
-  .floating-whatsapp,
   .floating-email {
+    display: none;
+  }
+
+  .floating-whatsapp {
     width: 48px;
     height: 48px;
     flex-shrink: 0;
