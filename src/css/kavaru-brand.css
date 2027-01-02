@@ -74,6 +74,63 @@ html body .kv-announce a {
   margin-left: 0.35rem;
 }
 
+html body .kv-announce p {
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  margin: 0;
+}
+
+/* Two lines take turns in the same spot. Hover or keyboard focus pauses them. */
+html body .kv-announce-rotate {
+  display: grid;
+}
+
+html body .kv-announce-rotate p {
+  grid-area: 1 / 1;
+  animation: kv-announce-turn 12s infinite;
+}
+
+html body .kv-announce-rotate p:nth-child(2) {
+  animation-delay: -6s;
+}
+
+html body .kv-announce-rotate:hover p,
+html body .kv-announce-rotate:focus-within p {
+  animation-play-state: paused;
+}
+
+@keyframes kv-announce-turn {
+  0%,
+  46% {
+    opacity: 1;
+    visibility: visible;
+  }
+
+  50%,
+  96% {
+    opacity: 0;
+    visibility: hidden;
+  }
+
+  100% {
+    opacity: 1;
+    visibility: visible;
+  }
+}
+
+/* No movement: show both lines, one under the other. */
+@media (prefers-reduced-motion: reduce) {
+  html body .kv-announce-rotate {
+    display: block;
+    line-height: 1.5;
+  }
+
+  html body .kv-announce-rotate p {
+    animation: none;
+  }
+}
+
 /* Header */
 html body .navbar {
   background-color: var(--kv-ivory);

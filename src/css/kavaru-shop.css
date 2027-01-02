@@ -99,9 +99,8 @@
   color: var(--color-text-primary);
 }
 
-.shop-card-price .mrp {
+.shop-card-price .price-note {
   color: var(--color-text-muted);
-  text-decoration: line-through;
   font-size: 0.95rem;
 }
 
